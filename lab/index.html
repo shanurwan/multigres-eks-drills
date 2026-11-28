@@ -32,6 +32,7 @@
     <a href="#course">Lab</a>
     <a href="#results">Results</a>
     <a href="#method">How it is measured</a>
+    <a href="#more">More drills</a>
     <a href="#live">Run it yourself</a>
     <a href="https://github.com/shanurwan/multigres-eks-drills">GitHub</a>
   </nav>
@@ -58,11 +59,29 @@
 
     <div class="bench">
       <figure class="stage">
-        <canvas id="scene" aria-label="3D view of the cluster: three zones, each with a gateway, a Postgres pool pod and an etcd member, and the app's connections in front"></canvas>
+        <canvas id="scene" aria-label="3D view of the cluster: three zones, each with a gateway and a Postgres pool pod, the etcd members on the nodes where they ran, and the app's connections in front"></canvas>
         <div id="labels" aria-hidden="true"></div>
         <div class="stage-top">
           <span class="chip" id="clock">ready</span>
-          <span class="chip quiet" id="runpick"></span>
+          <span class="top-right">
+            <span class="chip quiet" id="runpick"></span>
+            <button type="button" class="chip quiet keybtn" id="keybtn" aria-expanded="false" aria-controls="keypanel"><span class="long">How to read this</span><span class="short">Legend</span></button>
+          </span>
+        </div>
+        <div class="key-panel" id="keypanel" hidden>
+          <p class="key-title">What the picture shows</p>
+          <ul>
+            <li><span class="ki"><span class="k ring"></span></span><span class="kt"><b>Gold ring</b>: the primary, the one Postgres that takes writes</span></li>
+            <li><span class="ki"><span class="k cyl"></span></span><span class="kt"><b>Cylinders</b>: Postgres, one per zone. The other two are standbys</span></li>
+            <li><span class="ki"><span class="k box"></span></span><span class="kt"><b>Boxes</b>: gateways, where the app connects</span></li>
+            <li><span class="ki"><span class="k dia"></span></span><span class="kt"><b>Diamonds</b>: etcd, the cluster's topology store, drawn where each member ran</span></li>
+            <li><span class="ki"><span class="k dot ok"></span><span class="k dot bad"></span></span><span class="kt"><b>Dots</b>: writes in flight, green when they succeed, red when they fail</span></li>
+            <li><span class="ki"><span class="k glass"></span></span><span class="kt"><b>Red glass</b>: a zone cut off from the network</span></li>
+            <li><span class="ki"><span class="k dot iso"></span></span><span class="kt"><b>Yellow ball</b>: a second writer inside the cut-off zone</span></li>
+            <li><span class="ki"><span class="k gauge"></span></span><span class="kt"><b>Bar beside the primary</b>: how full its disk is</span></li>
+            <li><span class="ki"></span><span class="kt"><b>Chips at the top</b>: what the cluster reported, next to what the clients actually saw</span></li>
+          </ul>
+          <p class="key-note">The dots are a sample of the recorded counts. Everything else follows the recorded run second by second. Drag to turn the view.</p>
         </div>
         <div class="hud" id="hud" hidden aria-live="off"></div>
         <figcaption>
@@ -72,6 +91,7 @@
             <span><i class="sw bad"></i>failed writes and app errors</span>
             <span><i class="sw amber"></i>Shard not Healthy</span>
             <span><i class="ln iso"></i>writer inside a cut-off zone</span>
+            <span class="jump-hint">Click the chart to jump to any moment</span>
             <span class="speeds" id="speeds" role="group" aria-label="Replay speed"></span>
           </div>
         </figcaption>
@@ -105,6 +125,37 @@
     <div class="take"><h3>Switchovers held the app's queries</h3><p>The gateways held and replayed queries, and the 500 app connections saw 0 errors. The drill writer gives up after 2 s, so one write per worker timed out on its side, and most of those committed anyway.</p></div>
     <div class="take"><h3>Replacing a gateway ends its connections</h3><p>The rolling upgrade replaced the gateway pods, which closed each app connection on them once, as any Postgres proxy would. All 500 were open again 25 s after the upgrade started.</p></div>
     <div class="take"><h3>Run it more than once</h3><p>Two node group upgrades gave 6,288 and 158 app errors. In the first, the new primary landed on the zone 1 node, which also ran the load tool and Auth on 2 vCPUs.</p></div>
+  </div>
+</section>
+
+<section id="more" class="prose">
+  <h2>More from these drills</h2>
+  <p class="center">The lab replays the day-2 operations. The same cluster and harness also covered these, each written up with every run.</p>
+  <div class="more-grid">
+    <a class="more-card" href="https://github.com/shanurwan/multigres-eks-drills/blob/main/failure-drill/failure-drill.md">
+      <span class="more-kicker">Failures</span>
+      <b>A pod, a node, a whole zone lost</b>
+      <span class="more-num">0 of 1,515,719</span>
+      <span>acknowledged writes lost across 10 drills, including a zone outage that took 2 of the 3 etcd members</span>
+    </a>
+    <a class="more-card" href="https://github.com/shanurwan/multigres-eks-drills/tree/main/restore-check">
+      <span class="more-kicker">Backups</span>
+      <b>Do the backups restore, completely?</b>
+      <span class="more-num">3,033,361 of 3,033,361</span>
+      <span>acknowledged writes back from the S3 backup across 25 restores, and point-in-time restore exact to the second</span>
+    </a>
+    <a class="more-card" href="https://github.com/shanurwan/multigres-eks-drills/blob/main/production-scenario/scenario.md">
+      <span class="more-kicker">Clients</span>
+      <b>What a Supabase-style app sees in a failover</b>
+      <span class="more-num">500–6,533 → 2–11</span>
+      <span>client errors per run after a gateway buffer change, in 3 of 4 runs, with Supabase Auth logins measured too</span>
+    </a>
+    <a class="more-card" href="https://github.com/shanurwan/multigres-eks-drills/tree/main/mesh-istio-ambient">
+      <span class="more-kicker">Service mesh</span>
+      <b>Multigres under Istio with strict mTLS</b>
+      <span class="more-num">1.8 → 2.6 ms</span>
+      <span>read latency at p50 inside the mesh, what enrollment needs, and a failover that stalled for 46 minutes</span>
+    </a>
   </div>
 </section>
 

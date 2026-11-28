@@ -121,12 +121,23 @@ function openLesson(i, { focus = true } = {}) {
     <p class="kicker">Lesson ${i + 1} of ${LESSONS.length}</p>
     <h2>${lesson.title}</h2>
     ${lesson.body.map((p) => `<p>${p}</p>`).join("")}
-    <h3>Type this in the terminal</h3>
+    <p class="run-row"><button type="button" class="button run" id="run-lesson">${lesson.key ? "▶ Replay the recorded run" : "▶ Run it"}</button></p>
+    <h3>Or type it in the terminal</h3>
     ${lesson.commands.map((c) => `<code class="type">${c}</code>`).join("")}
     <p class="aside">${lesson.aside}</p>
     <div class="outcome" id="outcome" hidden></div>
     ${fieldNotes(lesson)}`;
   renderLessons();
+  $("run-lesson").addEventListener("click", () => {
+    // Lesson 1 has two commands: run whichever has not been run yet.
+    const cmd = lesson.commands.find((c) => !history.includes(c)) || lesson.commands.at(-1);
+    if (matchMedia("(min-width: 941px)").matches) typeFor(cmd);
+    else {
+      // Phones: run it without focusing the input (no keyboard), and show the picture.
+      execute(cmd);
+      document.querySelector(".stage").scrollIntoView({ block: "start" });
+    }
+  });
   if (S.done.has(lesson.id)) showOutcome(lesson, lastRunFor(lesson));
   if (focus && matchMedia("(min-width: 900px)").matches) $("term-in").focus({ preventScroll: true });
   if (!S.playing) idleScene(lesson);
@@ -265,6 +276,14 @@ function typeFor(command) {
   };
   tick();
 }
+$("keybtn").addEventListener("click", () => {
+  const open = $("keypanel").hidden;
+  $("keypanel").hidden = !open;
+  $("keybtn").setAttribute("aria-expanded", String(open));
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("keypanel").hidden) { $("keypanel").hidden = true; $("keybtn").setAttribute("aria-expanded", "false"); }
+});
 $("hint").addEventListener("click", () => {
   const cmds = LESSONS[S.lesson].commands;
   // Lesson 1 has two commands: type whichever has not been typed yet.
@@ -976,6 +995,7 @@ load().then(() => {
     // Any click or key in the lab hands it to the visitor. Dragging the 3D view does not.
     const takeOver = (e) => {
       if (!tiktok.on) return;
+      if (e.target.closest("#keybtn, #keypanel") || (e.type === "keydown" && e.key === "Escape")) return;
       if (e.type === "keydown" || e.target.closest("button, input, a, #strip, .terminal, .lesson, .lessons")) tiktok.stop();
     };
     $("course").addEventListener("pointerdown", takeOver, true);
