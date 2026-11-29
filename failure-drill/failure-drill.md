@@ -1,6 +1,6 @@
 # Multigres on Amazon EKS across three zones: failure drill results
 
-Multigres (operator `current` build of 26 Nov 2026) was deployed across three availability zones on EKS and broken on purpose while an application wrote through its gateway: the primary's pod killed, its node drained and terminated, a zone drained, and a zone lost outright. Every write was logged and every acknowledged write checked afterwards.
+Multigres (operator `c9ef95f1`, published as `current` on 26 Nov 2026) was deployed across three availability zones on EKS and broken on purpose while an application wrote through its gateway: the primary's pod killed, its node drained and terminated, a zone drained, and a zone lost outright. Every write was logged and every acknowledged write checked afterwards.
 
 ## Summary
 
@@ -9,7 +9,7 @@ Multigres (operator `current` build of 26 Nov 2026) was deployed across three av
 | **Acknowledged writes lost** | **0** of 1,515,719, across 10 drills, including losing a whole zone together with 2 of the 3 global etcd members |
 | **Writes during a zone outage** | uninterrupted: no gap longer than 0.08 s between acknowledged writes |
 | **Failover after a node or instance loss** | about 2 s with no successful write |
-| **Failover after a primary pod crash** | 19.5 s and 19.2 s in two runs, 1.3 s in the third: two detection paths, about 5x apart |
+| **Failover after a primary pod crash** | 19.5 s and 19.2 s in two runs, 1.3 s in the third: two detection paths, promoting about 22 s and 4.2 s after the kill |
 | **Commit latency**, every commit confirmed in a second zone | p50 5 ms, p99 7 to 12 ms |
 
 Four problems found, each with evidence, a workaround and a suggested fix ([findings](findings/README.md)):
@@ -18,7 +18,7 @@ Four problems found, each with evidence, a workaround and a suggested fix ([find
 |---|---|---|
 | **F1** | Pool pods set no `fsGroup`; on EBS the pooler cannot write to its new volume | the default cluster never starts |
 | **F2** | Fixing the spec does not roll the broken pods, because a rollout waits for a primary that cannot exist | a manual pod delete is needed to recover |
-| **F3** | The managed global etcd is not spread across zones by default; 2 of 3 members landed in one zone | losing that zone loses etcd quorum |
+| **F3** | The managed global etcd is not spread across zones by default; 2 of 3 members landed in one zone | losing that zone loses etcd quorum; writes and failover kept working without it (zone outage below, and the [topology-loss run](../day2-operations/weekend-2026-11-28.md)); what else stops without quorum was not measured |
 | **F4** | With F3, draining that zone's node deadlocks on the etcd PodDisruptionBudget | node patching, node group upgrades and scale-in stall in that zone |
 
 And four gaps in the operator's own monitoring during the zone outage, the most important being that **no alert covers the global etcd** and that **the top-level dashboard showed "Progressing" and "0 clusters in error"** while a zone and the etcd quorum were gone ([O1 to O4](findings/O-monitoring-gaps/README.md)).
@@ -105,7 +105,8 @@ Their alerts `MultigresCellGatewayUnavailable` (critical) and `MultigresClusterR
 | Backups to S3 through IRSA (`docs/backup-restore.md`) | **pass**: full backup and WAL archive in S3 with no static keys |
 | A cluster on EKS 1.30+ | needs a default StorageClass (EKS creates none); the admission webhook rejects the cluster with a clear message |
 | Default pool settings on EBS | **fail**: F1 |
-| Gateway through an Elastic IP; online EBS volume growth | not tested in this round |
+| Gateway through an Elastic IP | not tested |
+| Online EBS volume growth | not tested in this round; tested later in [day-2 operations](../day2-operations/blog.md) |
 
 ## Before running Multigres on EKS
 
@@ -125,11 +126,11 @@ Each item is backed by a result above.
 
 - **One node per zone, small instances** (2 vCPU, `m7i-flex`, whose full CPU is not guaranteed all the time), one region, about 400 writes a second. Times are relative; production instances and load will differ.
 - **Few runs per drill:** 3, 3, 2, 1 and 1. Enough to show behaviour and find problems, not to give percentiles. The pod-kill result is bimodal and needs more runs to characterise.
-- **One Multigres build** (operator `current` of 26 Nov 2026, image digest in [`results/_versions/`](results/_versions/)). Multigres is alpha; results hold for this version.
+- **One Multigres build** (operator `c9ef95f1`, published as `current` on 26 Nov 2026, image digest in [`results/_versions/`](results/_versions/)). Multigres is alpha; results hold for this version.
 - **The writer runs inside the cluster** and connects to the gateway Service; clients outside the cluster, behind a load balancer, were not tested.
 - **Shard status is sampled every 6 to 9 seconds**; client-side times come from every write and are exact.
 - **The operator's monitoring stack** ran only during the zone outage drill.
-- Not tested: restores from the S3 backups, operator upgrades on a live cluster, EKS node group version upgrades, Karpenter, a load balancer in front of the gateway, more than one shard.
+- Not tested in this round: restores from the S3 backups, operator upgrades on a live cluster, EKS node group version upgrades, Karpenter, a load balancer in front of the gateway, more than one shard. Restores were tested later in [`restore-check/`](../restore-check/README.md), and operator and node group upgrades in [day-2 operations](../day2-operations/blog.md).
 
 ## Reproduce
 

@@ -1,0 +1,4 @@
+2026/11/28 17:57:46 Starting SupaFirehose on port 8080
+2026/11/28 17:57:46 Connected to database
+2026/11/28 17:57:46 Server listening on http://localhost:8080
+2026/11/28 18:05:06 Connection failed (total failures: 1): failed to connect to `user=postgres database=postgres`: 172.20.166.119:5432 (demo-multigateway): dial error: timeout: dial tcp 172.20.166.119:5432: connect: connection timed out

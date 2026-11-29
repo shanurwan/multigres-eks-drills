@@ -1,0 +1,1 @@
+{"time":"2026-11-28T18:02:39.883825575Z","level":"INFO","msg":"gRPC StopRestoreCommand request","pidfile":"/var/lib/pooler/restore_command.pid","trace_id":"84accc1f94bfd866cc49794ebc388b1a","span_id":"10706779ffb0c28e"}

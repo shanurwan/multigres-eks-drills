@@ -1,0 +1,35 @@
+{
+  "run": "storm-op-upgrade-c500-val2a8365e-2",
+  "attempts": 594870,
+  "acked": 594854,
+  "failed": 0,
+  "ambiguous": 16,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 9,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "13:27:12.628",
+  "last_event": "13:52:12.605",
+  "outages": [
+    {
+      "from": "13:31:21.127",
+      "to": "13:31:23.938",
+      "seconds": 2.810885,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "timeout: context deadline exceeded": 8,
+    "unexpected EOF": 8
+  },
+  "ok_latency_ms": {
+    "p100": 1866,
+    "p50": 5,
+    "p95": 11,
+    "p99": 20
+  }
+}

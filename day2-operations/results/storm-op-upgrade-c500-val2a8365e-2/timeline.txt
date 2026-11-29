@@ -1,0 +1,8 @@
+2026-11-28T13:27:08.051Z writer start (25m)
+2026-11-28T13:28:12.302Z fault: operator upgrade to ghcr.io/multigres/multigres-operator:2a8365eb9f11cd73cc831be4b94d8eaeb39ab2bd@sha256:c2a6b2bf1f2c7772897f770b9592c3145c548d2c2baa27398757145f8156e20e
+2026-11-28T13:28:46.554Z operator: ghcr.io/multigres/multigres-operator:2a8365eb9f11cd73cc831be4b94d8eaeb39ab2bd@sha256:c2a6b2bf1f2c7772897f770b9592c3145c548d2c2baa27398757145f8156e20e
+2026-11-28T13:33:17.332Z rollout settled: images=5b2066d6
+2026-11-28T13:33:17.492Z waiting for the writer to finish
+2026-11-28T13:52:17.731Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-11-28T13:52:21.407Z shard Healthy
+2026-11-28T13:55:35.415Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/day2-operations/results/storm-op-upgrade-c500-val2a8365e-2

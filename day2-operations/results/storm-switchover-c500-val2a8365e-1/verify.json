@@ -1,0 +1,35 @@
+{
+  "run": "storm-switchover-c500-val2a8365e-1",
+  "attempts": 94184,
+  "acked": 94175,
+  "failed": 1,
+  "ambiguous": 8,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 7,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "14:03:41.546",
+  "last_event": "14:07:41.511",
+  "outages": [
+    {
+      "from": "14:04:46.834",
+      "to": "14:04:50.807",
+      "seconds": 3.973136,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "context deadline exceeded": 1,
+    "timeout: context deadline exceeded": 8
+  },
+  "ok_latency_ms": {
+    "p100": 2011,
+    "p50": 5,
+    "p95": 11,
+    "p99": 19
+  }
+}

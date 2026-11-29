@@ -1,0 +1,18 @@
+2026/11/28 21:36:57 Starting SupaFirehose on port 8080
+2026/11/28 21:36:57 Connected to database
+2026/11/28 21:36:57 Server listening on http://localhost:8080
+2026/11/28 21:39:52 Connections: active=498, total_created=1000, total_failed=0
+2026/11/28 21:39:57 Connections: active=499, total_created=2000, total_failed=0
+2026/11/28 21:40:02 Connections: active=499, total_created=3000, total_failed=0
+2026/11/28 21:40:07 Connections: active=500, total_created=4000, total_failed=0
+2026/11/28 21:40:12 Connections: active=498, total_created=5000, total_failed=0
+2026/11/28 21:40:17 Connections: active=497, total_created=6000, total_failed=0
+2026/11/28 21:40:22 Connections: active=497, total_created=7000, total_failed=0
+2026/11/28 21:40:27 Connections: active=498, total_created=8000, total_failed=0
+2026/11/28 21:40:32 Connections: active=500, total_created=9000, total_failed=0
+2026/11/28 21:40:37 Connections: active=499, total_created=10000, total_failed=0
+2026/11/28 21:40:42 Connections: active=499, total_created=11000, total_failed=0
+2026/11/28 21:40:47 Connections: active=498, total_created=12000, total_failed=0
+2026/11/28 21:40:52 Connections: active=499, total_created=13000, total_failed=0
+2026/11/28 21:40:57 Connections: active=500, total_created=14000, total_failed=0
+2026/11/28 21:41:02 Connections: active=498, total_created=15000, total_failed=0

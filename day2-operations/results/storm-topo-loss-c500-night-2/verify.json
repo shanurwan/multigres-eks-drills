@@ -1,0 +1,37 @@
+{
+  "run": "storm-topo-loss-c500-night-2",
+  "attempts": 237982,
+  "acked": 237958,
+  "failed": 18,
+  "ambiguous": 6,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 4,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "20:14:00.155",
+  "last_event": "20:24:00.120",
+  "outages": [
+    {
+      "from": "20:17:01.663",
+      "to": "20:17:05.824",
+      "seconds": 4.160538,
+      "errors_in_window": 24,
+      "first_error": "57P03 database is temporarily unavailable; please retry"
+    }
+  ],
+  "error_kinds": {
+    "57P03 database is temporarily unavailable; please retry": 2,
+    "57P03 no writable primary is currently available": 6,
+    "context deadline exceeded": 10,
+    "timeout: context deadline exceeded": 6
+  },
+  "ok_latency_ms": {
+    "p100": 258,
+    "p50": 6,
+    "p95": 12,
+    "p99": 20
+  }
+}

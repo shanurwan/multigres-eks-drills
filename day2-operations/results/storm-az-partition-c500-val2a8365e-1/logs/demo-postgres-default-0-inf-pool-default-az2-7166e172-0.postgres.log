@@ -1,0 +1,6 @@
+{"time":"2026-11-28T15:30:24.19281197Z","level":"INFO","msg":"gRPC StopRestoreCommand request","pidfile":"/var/lib/pooler/restore_command.pid","trace_id":"05b780a520c3571cd392add2aed5add5","span_id":"7b245d7b88c97fa3"}
+{"time":"2026-11-28T15:30:35.222080898Z","level":"INFO","msg":"gRPC StopRestoreCommand request","pidfile":"/var/lib/pooler/restore_command.pid","trace_id":"03d59375937ca69aec903ac80e52fd06","span_id":"2192ced83812e0f1"}
+{"time":"2026-11-28T15:30:57.350387512Z","level":"INFO","msg":"gRPC StopRestoreCommand request","pidfile":"/var/lib/pooler/restore_command.pid","trace_id":"08b6bd1150773b3dd3c5c93781a14d98","span_id":"8cf6473509645f46"}
+{"time":"2026-11-28T15:31:39.695930669Z","level":"INFO","msg":"gRPC StopRestoreCommand request","pidfile":"/var/lib/pooler/restore_command.pid","trace_id":"080d32e100c9d88146f1b31a50073b34","span_id":"3bb28feb879dbc50"}
+{"time":"2026-11-28T15:33:04.77068144Z","level":"INFO","msg":"gRPC StopRestoreCommand request","pidfile":"/var/lib/pooler/restore_command.pid","trace_id":"49572b834509870db37127822b3f30ab","span_id":"62e175d1e0386267"}
+{"time":"2026-11-28T15:35:50.000776698Z","level":"INFO","msg":"gRPC StopRestoreCommand request","pidfile":"/var/lib/pooler/restore_command.pid","trace_id":"d9b69a51509293de6c51c71cf47a3e90","span_id":"c1f3d6d7472d50b0"}

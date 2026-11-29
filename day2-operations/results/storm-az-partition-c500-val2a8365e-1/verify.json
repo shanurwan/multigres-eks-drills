@@ -1,0 +1,38 @@
+{
+  "run": "storm-az-partition-c500-val2a8365e-1",
+  "attempts": 57911,
+  "acked": 53824,
+  "failed": 4071,
+  "ambiguous": 16,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "15:27:56.441",
+  "last_event": "15:35:56.416",
+  "outages": [
+    {
+      "from": "15:30:05.815",
+      "to": "15:35:50.686",
+      "seconds": 344.870944,
+      "errors_in_window": 4081,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "57P03 database is temporarily unavailable; please retry": 914,
+    "57P03 no writable primary is currently available": 1837,
+    "context deadline exceeded": 208,
+    "i/o timeout": 1112,
+    "timeout: context deadline exceeded": 16
+  },
+  "ok_latency_ms": {
+    "p100": 108,
+    "p50": 5,
+    "p95": 7,
+    "p99": 11
+  }
+}

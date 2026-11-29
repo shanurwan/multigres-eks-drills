@@ -31,7 +31,7 @@ python3 lab/build.py                      # refresh data/runs.json from day2-ope
 python3 -m http.server -d lab 8000        # then open http://localhost:8000
 ```
 
-`?tiktok=1` plays a scripted 40-second vertical tour (1080×1920) of the zone cut-off and the full disk, used for the short video.
+`?tour=1` plays a scripted 40-second guided tour of the zone cut-off and the full disk, sized for a phone screen.
 
 ## Files
 

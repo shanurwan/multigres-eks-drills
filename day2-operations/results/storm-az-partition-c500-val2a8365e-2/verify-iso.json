@@ -1,0 +1,29 @@
+{
+  "run": "storm-az-partition-c500-val2a8365e-2-iso",
+  "attempts": 36052,
+  "acked": 11836,
+  "failed": 24156,
+  "ambiguous": 60,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 4,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "15:50:19.489",
+  "last_event": "15:58:19.439",
+  "outages": null,
+  "error_kinds": {
+    "57P03 database is temporarily unavailable; please retry": 21904,
+    "57P03 no writable primary is currently available": 2076,
+    "context deadline exceeded": 176,
+    "timeout: context deadline exceeded": 60
+  },
+  "ok_latency_ms": {
+    "p100": 41,
+    "p50": 4,
+    "p95": 9,
+    "p99": 13
+  }
+}

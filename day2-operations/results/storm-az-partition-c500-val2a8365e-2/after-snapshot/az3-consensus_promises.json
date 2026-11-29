@@ -1,0 +1,28 @@
+{
+  "termRevocation": {
+    "revokedBelowTerm": "24",
+    "acceptedCoordinatorId": {
+      "component": "MULTIORCH",
+      "cell": "az2",
+      "name": "74rpgw7m"
+    },
+    "coordinatorInitiatedAt": "2026-11-28T15:58:35.795800161Z",
+    "outgoingRule": {
+      "coordinatorTerm": "19"
+    },
+    "recruitIntent": {
+      "replaceDecision": {
+        "coordinatorTerm": "18"
+      },
+      "attempt": "6"
+    }
+  },
+  "recruitBlockedUntil": {
+    "position": {
+      "decision": {
+        "coordinatorTerm": "18"
+      }
+    },
+    "lsn": "0/59286CD0"
+  }
+}

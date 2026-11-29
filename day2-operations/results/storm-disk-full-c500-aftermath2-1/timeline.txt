@@ -1,0 +1,9 @@
+2026-11-28T21:38:23.876Z writer start (25m)
+2026-11-28T21:39:32.186Z fault: fill demo-postgres-default-0-inf-pool-default-az2-7166e172-0's data volume with 12952 MiB, leaving 1 MiB
+2026-11-28T21:58:11.343Z fix: grow the pool volumes to 20Gi through the MultigresCluster
+2026-11-28T21:59:22.060Z pvc data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0 capacity: 20Gi
+2026-11-28T22:05:11.492Z waiting for the writer to finish
+2026-11-28T22:05:15.918Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-11-28T22:05:20.622Z shard Healthy
+2026-11-28T22:05:40.546Z fill file removed
+2026-11-28T22:09:08.143Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/day2-operations/results/storm-disk-full-c500-aftermath2-1

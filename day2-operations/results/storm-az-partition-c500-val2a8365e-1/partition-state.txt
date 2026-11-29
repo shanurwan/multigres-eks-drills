@@ -1,0 +1,1 @@
+subnet=subnet-03123c36bd0749285 orig_acl=acl-0724e1058c9b68509 partition_acl=acl-08ca4e5138228adde (undo: replace the subnet's association back to orig_acl, delete partition_acl)

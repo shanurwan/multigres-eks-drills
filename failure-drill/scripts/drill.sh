@@ -10,6 +10,7 @@
 #   scripts/drill.sh disk-full 1              # fill the primary's volume, then grow it through the MultigresCluster
 #   MG_IMAGE=... PGCTLD_IMAGE=... MULTIADMIN_WEB_IMAGE=... scripts/drill.sh mg-upgrade 1   # newer Multigres images
 #   scripts/drill.sh switchover 1             # a graceful switch-primary on its own
+#   scripts/drill.sh op-upgrade 1             # apply a new operator build over the running one (OP_INSTALL)
 #
 # The writer must already run in a zone the drill does not break (scripts/writer.sh).
 # az-partition also starts a second writer inside the cut-off zone (pod ackcheck-iso), writing
@@ -68,7 +69,7 @@ start_epoch=$(date +%s)
 (
   while :; do
     phase="$(kubectl -n $ns get shard -o jsonpath='{.items[0].status.phase}' 2>/dev/null || echo '?')"
-    ready="$(kubectl -n $ns get pods --no-headers 2>/dev/null | awk '/pool-default/{printf "%s ", $2}')"
+    ready="$(kubectl -n $ns get pods --no-headers 2>/dev/null | awk '/-inf-pool-/{printf "%s ", $2}')"
     echo "$(now) shard=$phase pools_ready=[${ready% }]"
     sleep 2
   done
@@ -160,6 +161,114 @@ case "$drill" in
     until kubectl get nodes -l "topology.k8s.aws/zone-id=$target_zone" --no-headers 2>/dev/null | grep -q ' Ready '; do sleep 5; done
     log "zone $target_zone has a Ready node again"
     ;;
+  operator-down|topo-loss)
+    # operator-down: the operator is scaled to 0, then the primary's pod is force-deleted. Pool
+    # pods are managed by the operator directly (no StatefulSet), so the pod stays gone until the
+    # operator returns after OP_DOWN_HOLD seconds; failover itself is multiorch's job.
+    # topo-loss: with the operator at 0 (so it doesn't scale etcd back), the managed etcd
+    # StatefulSet goes to 1 replica, losing quorum for OP_DOWN_HOLD seconds. With
+    # TOPO_KILL_PRIMARY=1 the primary's pod is also force-deleted 60 s in, to see whether a
+    # failover can happen without the topology store.
+    hold="${OP_DOWN_HOLD:-300}"
+    opdep=multigres-operator-controller-manager
+    restore_operator() {
+      [ "$drill" = topo-loss ] && kubectl -n $ns scale sts demo-global-topo --replicas=3 >> "$out/fault.txt" 2>&1
+      kubectl -n multigres-operator scale deploy $opdep --replicas=1 >> "$out/fault.txt" 2>&1
+      opdown=""
+    }
+    opdown=1
+    trap 'kill $observer 2>/dev/null || true; [ -n "${opdown:-}" ] && restore_operator' EXIT
+    kubectl -n multigres-operator scale deploy $opdep --replicas=0 >> "$out/fault.txt" 2>&1
+    kubectl -n multigres-operator wait pod -l control-plane=controller-manager --for=delete --timeout=2m >/dev/null 2>&1
+    log "operator scaled to 0"
+    if [ "$drill" = operator-down ]; then
+      log "fault: delete primary pod $primary_pod (operator down)"
+      kubectl -n $ns delete pod "$primary_pod" --grace-period=0 --force --wait=false >> "$out/fault.txt" 2>&1
+    else
+      # The operator's StatefulSet has persistentVolumeClaimRetentionPolicy whenScaled: Delete, so
+      # scaling down deletes the members' volumes and they can't rejoin (seen 2026-11-28). Keep the
+      # volumes for this drill; the operator sets its own policy back when it returns.
+      kubectl -n $ns patch sts demo-global-topo --type=merge \
+        -p '{"spec":{"persistentVolumeClaimRetentionPolicy":{"whenScaled":"Retain"}}}' >> "$out/fault.txt" 2>&1
+      log "fault: etcd StatefulSet to 1 replica (quorum lost) for ${hold}s"
+      kubectl -n $ns scale sts demo-global-topo --replicas=1 >> "$out/fault.txt" 2>&1
+    fi
+    end=$(( $(date +%s) + hold )); killed=""
+    while [ "$(date +%s)" -lt "$end" ]; do
+      if [ "$drill" = topo-loss ] && [ "${TOPO_KILL_PRIMARY:-0}" = 1 ] && [ -z "$killed" ] && [ $(( end - $(date +%s) )) -le $(( hold - 60 )) ]; then
+        log "fault: delete primary pod $primary_pod (no topology quorum)"
+        kubectl -n $ns delete pod "$primary_pod" --grace-period=0 --force --wait=false >> "$out/fault.txt" 2>&1; killed=1
+      fi
+      { echo "== $(now)"; kubectl -n $ns get pods --no-headers | awk '/-inf-pool-|global-topo/{print $1, $2, $3}'
+        "$here/scripts/primary.sh" 2>&1; } >> "$out/observe.txt"
+      sleep 10
+    done
+    log "heal: operator back$([ "$drill" = topo-loss ] && echo ', etcd back to 3 replicas')"
+    restore_operator
+    kubectl -n multigres-operator rollout status deploy/$opdep --timeout=5m >> "$out/fault.txt" 2>&1
+    if [ "$drill" = topo-loss ]; then
+      kubectl -n $ns rollout status sts demo-global-topo --timeout=5m >> "$out/fault.txt" 2>&1 \
+        && log "etcd 3 of 3 ready" || log "WARNING: etcd not 3 of 3 ready after 5 min"
+    fi
+    ;;
+  zone-slow)
+    # The zone is slow, not down: on the target zone's node, traffic to the other zones' addresses
+    # gets netem delay or loss, one phase at a time (SLOW_PHASES, "netem args@seconds;..."),
+    # while traffic inside the zone and to the internet is left alone. Egress only, so with the
+    # primary in the zone every commit's round trip to a standby carries the delay once.
+    pnode="$(kubectl get nodes -l "topology.k8s.aws/zone-id=$target_zone" -o jsonpath='{.items[0].metadata.name}')"
+    iid="$(kubectl get node "$pnode" -o jsonpath='{.spec.providerID}' | awk -F/ '{print $NF}')"
+    read -r subnet vpc <<<"$(aws ec2 describe-instances --instance-ids "$iid" --query 'Reservations[0].Instances[0].[SubnetId,VpcId]' --output text)"
+    subnet_cidr="$(aws ec2 describe-subnets --subnet-ids "$subnet" --query 'Subnets[0].CidrBlock' --output text)"
+    vpc_cidr="$(aws ec2 describe-vpcs --vpc-ids "$vpc" --query 'Vpcs[0].CidrBlock' --output text)"
+    phases="${SLOW_PHASES:-delay 20ms@180;delay 100ms@180;loss 5%@180}"
+    np="netem-$n"
+    kubectl -n $ns delete pod "$np" --ignore-not-found --wait=true >/dev/null
+    kubectl -n $ns apply -f - >/dev/null <<YAML
+apiVersion: v1
+kind: Pod
+metadata: {name: $np, namespace: $ns}
+spec:
+  nodeName: $pnode
+  hostNetwork: true
+  restartPolicy: Never
+  tolerations: [{operator: Exists}]
+  containers:
+    - name: tc
+      image: alpine:3.20
+      command: [sh, -c, "apk add --no-cache iproute2-tc >/dev/null && sleep 86400"]
+      securityContext: {privileged: true}
+YAML
+    kubectl -n $ns wait pod/"$np" --for=condition=Ready --timeout=3m >/dev/null
+    until kubectl -n $ns exec "$np" -- sh -c 'command -v tc' >/dev/null 2>&1; do sleep 2; done
+    devs="$(kubectl -n $ns exec "$np" -- sh -c "ip -o link | awk -F': ' '\$2 ~ /^(eth|ens|enp)/{print \$2}' | cut -d@ -f1 | tr '\n' ' '")"
+    [ -n "${devs// /}" ] || { log "no host network devices found on $pnode; not starting"; kubectl -n $ns delete pod "$np" --wait=false >/dev/null; exit 1; }
+    tcx() { kubectl -n $ns exec "$np" -- sh -c "$1"; }
+    heal_slow() {
+      for d in $devs; do tcx "tc qdisc del dev $d root 2>/dev/null" || true; done
+      kubectl -n $ns delete pod "$np" --wait=false >/dev/null 2>&1; np=""
+    }
+    trap 'kill $observer 2>/dev/null || true; [ -n "${np:-}" ] && heal_slow' EXIT
+    # prio: band 1 for the zone's own subnet, band 3 (netem) for the rest of the VPC, the default
+    # band for everything else (internet, the EKS API endpoint outside the VPC range).
+    for d in $devs; do
+      tcx "tc qdisc add dev $d root handle 1: prio bands 3 &&
+           tc qdisc add dev $d parent 1:3 handle 30: netem delay 0ms &&
+           tc filter add dev $d parent 1:0 protocol ip prio 1 u32 match ip dst $subnet_cidr flowid 1:1 &&
+           tc filter add dev $d parent 1:0 protocol ip prio 2 u32 match ip dst $vpc_cidr flowid 1:3" >> "$out/fault.txt" 2>&1
+    done
+    echo "node=$pnode devices=$devs own=$subnet_cidr slowed=$vpc_cidr" >> "$out/fault.txt"
+    for d in $devs; do tcx "tc qdisc show dev $d" | grep -q 'netem' || { log "netem not installed on $d; not starting"; exit 1; }; done
+    IFS=';' read -ra plist <<<"$phases"
+    for ph in "${plist[@]}"; do
+      args="${ph%@*}"; secs="${ph##*@}"
+      log "fault: $target_zone egress to other zones: netem $args for ${secs}s"
+      for d in $devs; do tcx "tc qdisc change dev $d parent 1:3 handle 30: netem $args" >> "$out/fault.txt" 2>&1; done
+      sleep "$secs"
+    done
+    log "heal: netem removed"
+    heal_slow
+    ;;
   az-partition)
     # The zone keeps running but can't reach the rest of the VPC: its subnet gets a network ACL
     # that allows its own subnet and the internet and denies the VPC's other addresses, both ways.
@@ -225,7 +334,7 @@ case "$drill" in
     # DISK_HOLD seconds, then gets the usual fix: a bigger volume through the MultigresCluster
     # (GROW_TO), which the EBS CSI driver expands online. The file is removed after the run.
     leave_mb="${FILL_LEAVE_MB:-64}"; hold="${DISK_HOLD:-180}"; grow_to="${GROW_TO:-15Gi}"
-    size_path=/spec/databases/0/tablegroups/0/shards/0/spec/pools/default/storage/size
+    size_path=/spec/databases/0/tablegroups/0/shards/0/spec/pools/${MG_GROW_POOL:-default}/storage/size
     pexec() { timeout 15 kubectl -n $ns exec "$primary_pod" -c multipooler -- "$@"; }
     avail_mb=$(( $(pexec df -k /var/lib/pooler | awk 'NR==2{print $4}') / 1024 ))
     fill_mb=$(( avail_mb - leave_mb ))
@@ -255,18 +364,59 @@ case "$drill" in
     # A Multigres version upgrade: every component gets newer images (MG_IMAGE, PGCTLD_IMAGE,
     # MULTIADMIN_WEB_IMAGE) through spec.images, and the operator rolls the cluster.
     : "${MG_IMAGE:?MG_IMAGE (ghcr.io/multigres/multigres@sha256:...)}" "${PGCTLD_IMAGE:?PGCTLD_IMAGE}" "${MULTIADMIN_WEB_IMAGE:?MULTIADMIN_WEB_IMAGE}"
+    # With MG_GROW_TO, the pool volumes also grow in the same moment, so a filesystem resize
+    # runs concurrently with the image rollout (multigres/multigres-operator#866).
+    if [ -n "${MG_GROW_TO:-}" ]; then
+      log "fault: grow the pool volumes to $MG_GROW_TO together with the image change"
+      kubectl -n $ns patch multigrescluster demo --type=json \
+        -p "[{\"op\":\"replace\",\"path\":\"/spec/databases/0/tablegroups/0/shards/0/spec/pools/${MG_GROW_POOL:-default}/storage/size\",\"value\":\"$MG_GROW_TO\"}]" >> "$out/fault.txt"
+    fi
     log "fault: upgrade images to $MG_IMAGE and $PGCTLD_IMAGE"
     kubectl -n $ns patch multigrescluster demo --type=merge -p "{\"spec\":{\"images\":{\"multigateway\":\"$MG_IMAGE\",\"multiorch\":\"$MG_IMAGE\",\"multipooler\":\"$MG_IMAGE\",\"multiadmin\":\"$MG_IMAGE\",\"multiadminWeb\":\"$MULTIADMIN_WEB_IMAGE\",\"postgres\":\"$PGCTLD_IMAGE\"}}}" >> "$out/fault.txt"
     # Done when every pooler, gateway and orch pod runs the new image and the shard is Healthy.
     upg_deadline=$(( $(date +%s) + 1500 ))
     while [ "$(date +%s)" -lt "$upg_deadline" ]; do
       old="$(kubectl -n $ns get pods -o jsonpath='{range .items[*]}{.metadata.name} {.spec.containers[*].image} {.spec.initContainers[*].image}{"\n"}{end}' \
-        | grep -E 'multigateway|multiorch|pool-default' | grep -cvF "${MG_IMAGE#*@}" || true)"
-      echo "$(now) pods_on_old_image=$old $(kubectl -n $ns get pods --no-headers | awk '/multigateway|multiorch|pool-default/{printf "%s:%s ", $1, $2}')" >> "$out/rollout.txt"
+        | grep -E 'multigateway|multiorch|-inf-pool-' | grep -cvF "${MG_IMAGE#*@}" || true)"
+      echo "$(now) pods_on_old_image=$old $(kubectl -n $ns get pods --no-headers | awk '/multigateway|multiorch|-inf-pool-/{printf "%s:%s ", $1, $2}')" >> "$out/rollout.txt"
       [ "$old" = 0 ] && kubectl -n $ns get shard -o jsonpath='{.items[0].status.phase}' | grep -q Healthy && break
       sleep 10
     done
     log "rollout: $(tail -1 "$out/rollout.txt" | cut -d' ' -f2)"
+    ;;
+  op-upgrade)
+    # An operator upgrade: the new build's install.yaml (OP_INSTALL) applied over the running
+    # operator with server-side apply, as the README's install command would be used. If the
+    # apply hits multigres/multigres-operator#850, the issue's one-time patch is applied and
+    # the apply repeated. Done when the operator runs the new image, the data plane has
+    # stopped changing for a minute and the Shard is Healthy.
+    : "${OP_INSTALL:?OP_INSTALL, the path to the new install.yaml}"
+    want="$(grep -m1 -oE 'ghcr.io/multigres/multigres-operator[@:][^"[:space:]]+' "$OP_INSTALL")"
+    log "fault: operator upgrade to $want"
+    if ! kubectl apply --server-side -f "$OP_INSTALL" >> "$out/fault.txt" 2>&1; then
+      if grep -q "rollingUpdate: Forbidden" "$out/fault.txt"; then
+        log "apply failed as in #850; applying the one-time strategy patch"
+        kubectl -n multigres-operator patch deploy multigres-operator-controller-manager --type=merge \
+          -p '{"spec":{"strategy":{"type":"Recreate","rollingUpdate":null}}}' >> "$out/fault.txt" 2>&1
+        kubectl apply --server-side -f "$OP_INSTALL" >> "$out/fault.txt" 2>&1 || log "apply failed again (see fault.txt)"
+      else
+        log "apply failed (see fault.txt)"
+      fi
+    fi
+    kubectl -n multigres-operator rollout status deploy/multigres-operator-controller-manager --timeout=5m >> "$out/fault.txt" 2>&1
+    log "operator: $(kubectl -n multigres-operator get deploy multigres-operator-controller-manager -o jsonpath='{.spec.template.spec.containers[0].image}')"
+    upg_deadline=$(( $(date +%s) + 1500 )); last=""; same_since=$(date +%s)
+    while [ "$(date +%s)" -lt "$upg_deadline" ]; do
+      imgs="$(kubectl -n $ns get pods -o jsonpath='{range .items[*]}{.spec.containers[*].image}{"\n"}{end}' | tr ' ' '\n' | sort -u | md5sum | cut -c1-8)"
+      [ "$imgs" != "$last" ] && { last=$imgs; same_since=$(date +%s); }
+      echo "$(now) images=$imgs $(kubectl -n $ns get pods --no-headers | awk '/multigateway|multiorch|-inf-pool-/{printf "%s:%s ", $1, $2}')" >> "$out/rollout.txt"
+      if [ $(( $(date +%s) - same_since )) -ge 60 ] && kubectl -n $ns get shard -o jsonpath='{.items[0].status.phase}' | grep -q Healthy \
+         && ! kubectl -n $ns get pods --no-headers | awk '/multigateway|multiorch|-inf-pool-/{split($2,a,"/"); if (a[1]!=a[2]) bad=1} END{exit !bad}'; then
+        break
+      fi
+      sleep 10
+    done
+    log "rollout settled: $(tail -1 "$out/rollout.txt" | cut -d' ' -f2)"
     ;;
   switchover)
     # A planned switchover on its own: what a node drain or rolling restart asks multiorch for.
@@ -301,7 +451,7 @@ kubectl -n $ns get events --sort-by=.lastTimestamp > "$out/events.txt" 2>&1 || t
 since="$(( $(date +%s) - start_epoch + 60 ))s"
 mkdir -p "$out/logs"
 kubectl -n multigres-operator logs deploy/multigres-operator-controller-manager --since="$since" > "$out/logs/operator.log" 2>&1 || true
-for p in $(kubectl -n $ns get pods --no-headers -o custom-columns=N:.metadata.name | grep -E 'multiorch|multigateway|pool-default'); do
+for p in $(kubectl -n $ns get pods --no-headers -o custom-columns=N:.metadata.name | grep -E 'multiorch|multigateway|-inf-pool-'); do
   for c in $(kubectl -n $ns get pod "$p" -o jsonpath='{.spec.initContainers[*].name} {.spec.containers[*].name}'); do
     kubectl -n $ns logs "$p" -c "$c" --since="$since" > "$out/logs/$p.$c.log" 2>/dev/null || true
     kubectl -n $ns logs "$p" -c "$c" --previous > "$out/logs/$p.$c.previous.log" 2>/dev/null || rm -f "$out/logs/$p.$c.previous.log"

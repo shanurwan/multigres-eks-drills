@@ -1,0 +1,31 @@
+{
+  "run": "storm-az-partition-c500-abOld-1-iso",
+  "attempts": 18228,
+  "acked": 12328,
+  "failed": 5888,
+  "ambiguous": 12,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "17:35:30.924",
+  "last_event": "17:43:30.872",
+  "outages": null,
+  "error_kinds": {
+    "57P03 database is temporarily unavailable; please retry": 667,
+    "57P03 no writable primary is currently available": 4620,
+    "connection refused": 9,
+    "context deadline exceeded": 21,
+    "i/o timeout": 571,
+    "timeout: context deadline exceeded": 12
+  },
+  "ok_latency_ms": {
+    "p100": 51,
+    "p50": 4,
+    "p95": 9,
+    "p99": 19
+  }
+}

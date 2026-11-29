@@ -1,0 +1,10 @@
+deployment.apps/multigres-operator-controller-manager scaled
+statefulset.apps/demo-global-topo patched
+statefulset.apps/demo-global-topo scaled
+Warning: Immediate deletion does not wait for confirmation that the running resource has been terminated. The resource may continue to run on the cluster indefinitely.
+pod "demo-postgres-default-0-inf-pool-default-az1-4b646709-0" force deleted from multigres-demo namespace
+statefulset.apps/demo-global-topo scaled
+deployment.apps/multigres-operator-controller-manager scaled
+Waiting for deployment "multigres-operator-controller-manager" rollout to finish: 0 of 1 updated replicas are available...
+deployment "multigres-operator-controller-manager" successfully rolled out
+statefulset rolling update complete 3 pods at revision demo-global-topo-b8c69b69...

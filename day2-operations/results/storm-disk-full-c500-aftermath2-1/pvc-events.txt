@@ -1,0 +1,5 @@
+LAST SEEN   TYPE     REASON                       OBJECT                                                                               MESSAGE
+6m37s       Normal   ExternalExpanding            persistentvolumeclaim/data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0   waiting for an external controller to expand this PVC
+6m37s       Normal   FileSystemResizeSuccessful   persistentvolumeclaim/data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0   MountVolume.NodeExpandVolume succeeded for volume "pvc-a80065b4-1d7a-44fd-99ae-e46edc4bbfb1" ip-10-42-37-109.ap-southeast-2.compute.internal
+6m56s       Normal   Resizing                     persistentvolumeclaim/data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0   External resizer is resizing volume pvc-a80065b4-1d7a-44fd-99ae-e46edc4bbfb1
+6m48s       Normal   FileSystemResizeRequired     persistentvolumeclaim/data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Require file system resize of volume on node

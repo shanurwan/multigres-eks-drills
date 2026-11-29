@@ -1,0 +1,239 @@
+apiVersion: multigres.com/v1alpha1
+kind: MultigresCluster
+metadata:
+  annotations:
+    multigres.com/applied-images: '{"multigateway":"ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100","multiorch":"ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100","multipooler":"ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100","multiadmin":"ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100","multiadminWeb":"ghcr.io/multigres/multiadmin-web@sha256:2ba329eb81c5dd63e66fe7b4ac51597990e5240decf51db389cdda6e789a3437","postgres":"ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe"}'
+    multigres.com/default-backup-key-prefix: clusters/78881c4e-161b-41f4-909d-d912cb42b818
+    multigres.com/traceparent: 00-9e034ed72c134d9ea1885ad0a4daabdb-a67af63cba4453f8-01
+    multigres.com/traceparent-ts: "1795877996"
+  creationTimestamp: "2026-11-28T13:01:27Z"
+  finalizers:
+  - multigres.com/cluster-cleanup
+  generation: 2
+  name: demo
+  namespace: multigres-demo
+  resourceVersion: "50470"
+  uid: 78881c4e-161b-41f4-909d-d912cb42b818
+spec:
+  backup:
+    filesystem:
+      path: /backups
+      storage:
+        size: 10Gi
+    type: filesystem
+  cells:
+  - name: az1
+    spec:
+      multigateway:
+        buffer:
+          enabled: true
+        clusterViews:
+          enabled: false
+        replicas: 1
+        resources:
+          limits:
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+    zoneId: apse2-az1
+  - name: az2
+    spec:
+      multigateway:
+        buffer:
+          enabled: true
+        clusterViews:
+          enabled: false
+        replicas: 1
+        resources:
+          limits:
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+    zoneId: apse2-az2
+  - name: az3
+    spec:
+      multigateway:
+        buffer:
+          enabled: true
+        clusterViews:
+          enabled: false
+        replicas: 1
+        resources:
+          limits:
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+    zoneId: apse2-az3
+  databases:
+  - backup:
+      s3:
+        bucket: multigres-lab-backups-<account-id>
+        keyPrefix: multigres-demo
+        region: ap-southeast-2
+        serviceAccountName: multigres-backup
+      type: s3
+    default: true
+    name: postgres
+    tablegroups:
+    - default: true
+      name: default
+      shards:
+      - backup:
+          s3:
+            bucket: multigres-lab-backups-<account-id>
+            keyPrefix: multigres-demo
+            region: ap-southeast-2
+            serviceAccountName: multigres-backup
+          type: s3
+        name: 0-inf
+        spec:
+          multiorch:
+            replicas: 1
+            resources:
+              limits:
+                memory: 128Mi
+              requests:
+                cpu: 50m
+                memory: 64Mi
+          pools:
+            default:
+              cells:
+              - az1
+              - az2
+              - az3
+              fsGroup: 999
+              multipooler:
+                resources:
+                  limits:
+                    memory: 256Mi
+                  requests:
+                    cpu: 100m
+                    memory: 128Mi
+              postgres:
+                resources:
+                  limits:
+                    memory: 512Mi
+                  requests:
+                    cpu: 100m
+                    memory: 256Mi
+              replicasPerCell: 1
+              storage:
+                class: multigres-gp3
+                size: 15Gi
+              type: readWrite
+  durabilityPolicy: MULTI_CELL_AT_LEAST_2
+  globalTopoServer:
+    etcd:
+      image: gcr.io/etcd-development/etcd:v3.6.7
+      replicas: 3
+      resources:
+        limits:
+          memory: 512Mi
+        requests:
+          cpu: 100m
+          memory: 256Mi
+      rootPath: /multigres/multigres-demo/demo/global
+      storage:
+        size: 1Gi
+  images:
+    imagePullPolicy: IfNotPresent
+  logLevels:
+    multiadmin: info
+    multigateway: info
+    multiorch: info
+    multipooler: info
+    pgctld: info
+  multiadmin:
+    spec:
+      replicas: 1
+      resources:
+        limits:
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+  multiadminWeb:
+    spec:
+      replicas: 1
+      resources:
+        limits:
+          memory: 128Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+  postgresPasswordSecretRef:
+    key: password
+    name: multigres-admin-password
+  postgresSuperuser: postgres
+  pvcDeletionPolicy:
+    whenDeleted: Delete
+    whenScaled: Delete
+  templateDefaults: {}
+  topologyPruning:
+    enabled: true
+status:
+  cells:
+    az1:
+      gatewayReplicas: 1
+      ready: true
+    az2:
+      gatewayReplicas: 1
+      ready: true
+    az3:
+      gatewayReplicas: 1
+      ready: true
+  conditions:
+  - lastTransitionTime: "2026-11-28T13:01:48Z"
+    message: Operator-managed components use default image set 48ccd7748c1b
+    observedGeneration: 2
+    reason: UpToDate
+    status: "False"
+    type: ImageRolloutPending
+  - lastTransitionTime: "2026-11-28T13:01:58Z"
+    message: Topology server reachable
+    observedGeneration: 2
+    reason: TopoConnected
+    status: "True"
+    type: TopologyReady
+  - lastTransitionTime: "2026-11-28T13:02:24Z"
+    message: Aggregation of cell availability
+    reason: AggregatedStatus
+    status: "True"
+    type: Available
+  databases:
+    postgres:
+      readyShards: 0
+      totalShards: 1
+  images:
+    applied:
+      multiadmin: ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100
+      multiadminWeb: ghcr.io/multigres/multiadmin-web@sha256:2ba329eb81c5dd63e66fe7b4ac51597990e5240decf51db389cdda6e789a3437
+      multigateway: ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100
+      multiorch: ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100
+      multipooler: ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100
+      postgres: ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe
+    appliedRevision: 48ccd7748c1b
+    available:
+      multiadmin: ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100
+      multiadminWeb: ghcr.io/multigres/multiadmin-web@sha256:2ba329eb81c5dd63e66fe7b4ac51597990e5240decf51db389cdda6e789a3437
+      multigateway: ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100
+      multiorch: ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100
+      multipooler: ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100
+      postgres: ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe
+    availableRevision: 48ccd7748c1b
+    effective:
+      multiadmin: ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100
+      multiadminWeb: ghcr.io/multigres/multiadmin-web@sha256:2ba329eb81c5dd63e66fe7b4ac51597990e5240decf51db389cdda6e789a3437
+      multigateway: ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100
+      multiorch: ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100
+      multipooler: ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100
+      postgres: ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe
+    source: defaults
+    updateStrategy: immediate
+  initializedAt: "2026-11-28T13:03:21Z"
+  message: Cluster is degraded
+  observedGeneration: 2
+  phase: Degraded

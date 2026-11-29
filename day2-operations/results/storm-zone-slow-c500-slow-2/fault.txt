@@ -1,0 +1,1 @@
+node=ip-10-42-3-243.ap-southeast-2.compute.internal devices=enp39s0 enp40s0  own=10.42.0.0/20 slowed=10.42.0.0/16

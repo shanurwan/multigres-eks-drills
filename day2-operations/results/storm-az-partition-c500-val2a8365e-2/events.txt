@@ -1,0 +1,56 @@
+LAST SEEN   TYPE      REASON                       OBJECT                                                                MESSAGE
+49m         Normal    Scheduled                    pod/ackcheck                                                          Successfully assigned multigres-demo/ackcheck to ip-10-42-34-238.ap-southeast-2.compute.internal
+46m         Normal    Scheduled                    pod/ackcheck-iso                                                      Successfully assigned multigres-demo/ackcheck-iso to ip-10-42-26-9.ap-southeast-2.compute.internal
+24m         Normal    Scheduled                    pod/ackcheck-iso                                                      Successfully assigned multigres-demo/ackcheck-iso to ip-10-42-26-9.ap-southeast-2.compute.internal
+58m         Normal    Resizing                     persistentvolumeclaim/data-demo-global-topo-0                         External resizer is resizing volume pvc-85d1a531-2248-45f2-9f60-ae16ab316496
+58m         Normal    FileSystemResizeRequired     persistentvolumeclaim/data-demo-global-topo-0                         Require file system resize of volume on node
+56m         Normal    FileSystemResizeSuccessful   pod/demo-global-topo-0                                                MountVolume.NodeExpandVolume succeeded for volume "pvc-85d1a531-2248-45f2-9f60-ae16ab316496" ip-10-42-12-177.ap-southeast-2.compute.internal
+56m         Normal    ExternalExpanding            persistentvolumeclaim/data-demo-global-topo-0                         waiting for an external controller to expand this PVC
+56m         Normal    FileSystemResizeSuccessful   persistentvolumeclaim/data-demo-global-topo-0                         MountVolume.NodeExpandVolume succeeded for volume "pvc-85d1a531-2248-45f2-9f60-ae16ab316496" ip-10-42-12-177.ap-southeast-2.compute.internal
+49m         Normal    Killing                      pod/ackcheck                                                          Stopping container ackcheck
+49m         Normal    Pulling                      pod/ackcheck                                                          Pulling image "alpine:3.20"
+49m         Normal    Pulled                       pod/ackcheck                                                          Successfully pulled image "alpine:3.20" in 3.429s (3.429s including waiting). Image size: 3641182 bytes.
+49m         Normal    Started                      pod/ackcheck                                                          Container started
+49m         Normal    Created                      pod/ackcheck                                                          Container created
+46m         Normal    Started                      pod/ackcheck-iso                                                      Container started
+46m         Normal    Pulled                       pod/ackcheck-iso                                                      Container image "alpine:3.20" already present on machine and can be accessed by the pod
+46m         Normal    Created                      pod/ackcheck-iso                                                      Container created
+43m         Warning   NodeNotReady                 pod/demo-global-topo-2                                                Node is not ready
+43m         Warning   NodeNotReady                 pod/demo-az3-multigateway-9d51cd81-85bb8ddd5-j69vd                    Node is not ready
+43m         Warning   NodeNotReady                 pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Node is not ready
+43m         Warning   NodeNotReady                 pod/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-84d79f724dcd   Node is not ready
+43m         Warning   NodeNotReady                 pod/ackcheck-iso                                                      Node is not ready
+43m         Normal    PhaseChange                  cell/demo-az3-a11fb6ba                                                Transitioned from 'Healthy' to 'Progressing'
+43m         Normal    TaintManagerEviction         pod/ackcheck-iso                                                      Cancelling deletion of Pod multigres-demo/ackcheck-iso
+43m         Normal    TaintManagerEviction         pod/demo-az3-multigateway-9d51cd81-85bb8ddd5-j69vd                    Cancelling deletion of Pod multigres-demo/demo-az3-multigateway-9d51cd81-85bb8ddd5-j69vd
+43m         Normal    TaintManagerEviction         pod/demo-global-topo-2                                                Cancelling deletion of Pod multigres-demo/demo-global-topo-2
+43m         Normal    TaintManagerEviction         pod/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-84d79f724dcd   Cancelling deletion of Pod multigres-demo/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-84d79f724dcd
+43m         Normal    TaintManagerEviction         pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Cancelling deletion of Pod multigres-demo/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0
+43m         Normal    PhaseChange                  cell/demo-az3-a11fb6ba                                                Transitioned from 'Progressing' to 'Healthy'
+42m         Warning   PoolEmpty                    shard/demo-postgres-default-0-inf-bedd096a                            Pool default in cell az1 has 0 ready replicas
+39m         Warning   Unhealthy                    pod/demo-postgres-default-0-inf-multiorch-az1-5175f405-5f7fb76q7qr2   Readiness probe failed: Get "http://10.42.10.17:15300/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+33m         Warning   PoolEmpty                    shard/demo-postgres-default-0-inf-bedd096a                            Pool default in cell az3 has 0 ready replicas
+33m         Normal    PhaseChange                  shard/demo-postgres-default-0-inf-bedd096a                            Transitioned from 'Progressing' to 'Healthy'
+33m         Normal    PhaseChange                  multigrescluster/demo                                                 Transitioned from 'Progressing' to 'Healthy'
+33m         Normal    PhaseChange                  tablegroup/demo-postgres-default-c91a52d0                             Transitioned from 'Progressing' to 'Healthy'
+28m         Warning   Unhealthy                    pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - rejecting connections
+25m         Normal    Killing                      pod/ackcheck-iso                                                      Stopping container ackcheck-iso
+24m         Normal    Started                      pod/ackcheck-iso                                                      Container started
+24m         Normal    Pulled                       pod/ackcheck-iso                                                      Container image "alpine:3.20" already present on machine and can be accessed by the pod
+24m         Normal    Created                      pod/ackcheck-iso                                                      Container created
+21m         Normal    PhaseChange                  tablegroup/demo-postgres-default-c91a52d0                             Transitioned from 'Healthy' to 'Progressing'
+21m         Normal    PhaseChange                  shard/demo-postgres-default-0-inf-bedd096a                            Transitioned from 'Healthy' to 'Progressing'
+21m         Normal    PhaseChange                  toposerver/demo-global-topo                                           Transitioned from 'Healthy' to 'Progressing'
+20m         Warning   PostureCheckFailed           shard/demo-postgres-default-0-inf-bedd096a                            Failed to check postgres posture consistency: listing poolers in cell "az1" for posture check: context deadline exceeded
+20m         Warning   PoolEmpty                    shard/demo-postgres-default-0-inf-bedd096a                            Pool default in cell az2 has 0 ready replicas
+19m         Warning   Unhealthy                    pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - rejecting connections
+19m         Warning   Unhealthy                    pod/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b7cdc9fmrg4g   Readiness probe failed: Get "http://10.42.43.160:15300/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+19m         Warning   Unhealthy                    pod/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-84d79f724dcd   Readiness probe failed: Get "http://10.42.17.119:15300/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+18m         Warning   Unhealthy                    pod/demo-global-topo-2                                                Readiness probe failed: Get "http://10.42.19.8:2381/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+17m         Warning   FailedApply                  multigrescluster/demo                                                 Failed to reconcile topology: failed to register cell 'az1' in topology: failed to create cell in topology: topo error [3]: deadline exceeded: /multigres/multigres-demo/demo/global/cells/az1/Cell
+17m         Normal    PhaseChange                  multigrescluster/demo                                                 Transitioned from 'Healthy' to 'Progressing'
+17m         Normal    PhaseChange                  toposerver/demo-global-topo                                           Transitioned from 'Progressing' to 'Healthy'
+16m         Warning   Unhealthy                    pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+16m         Normal    PhaseChange                  shard/demo-postgres-default-0-inf-bedd096a                            Transitioned from 'Progressing' to 'Degraded'
+16m         Normal    PhaseChange                  tablegroup/demo-postgres-default-c91a52d0                             Transitioned from 'Progressing' to 'Degraded'
+16m         Normal    PhaseChange                  multigrescluster/demo                                                 Transitioned from 'Progressing' to 'Degraded'

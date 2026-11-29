@@ -1,0 +1,5 @@
+{"time":"2026-11-28T14:42:14.071026263Z","level":"INFO","msg":"gRPC StopRestoreCommand request","pidfile":"/var/lib/pooler/restore_command.pid","trace_id":"e55c6271aedf94f9d9b257eaad8ca23d","span_id":"81097447141c44bc"}
+{"time":"2026-11-28T15:00:29.318329426Z","level":"INFO","msg":"gRPC ReloadConfig request","trace_id":"748a4422efed8a3d515c494fc39676c2","span_id":"45bac35086660450"}
+{"time":"2026-11-28T15:00:29.367540824Z","level":"INFO","msg":"reloading Postgres configuration","data_dir":"/var/lib/pooler/pg_data","trace_id":"748a4422efed8a3d515c494fc39676c2","span_id":"45bac35086660450"}
+server signaled
+{"time":"2026-11-28T15:00:29.370150892Z","level":"INFO","msg":"Postgres configuration reloaded successfully"}

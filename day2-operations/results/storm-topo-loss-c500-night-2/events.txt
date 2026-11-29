@@ -1,0 +1,185 @@
+LAST SEEN   TYPE      REASON                   OBJECT                                                                MESSAGE
+5m20s       Normal    Scheduled                pod/demo-global-topo-2                                                Successfully assigned multigres-demo/demo-global-topo-2 to ip-10-42-29-67.ap-southeast-2.compute.internal
+58m         Normal    Scheduled                pod/demo-global-topo-1                                                Successfully assigned multigres-demo/demo-global-topo-1 to ip-10-42-3-243.ap-southeast-2.compute.internal
+58m         Normal    Scheduled                pod/demo-global-topo-2                                                Successfully assigned multigres-demo/demo-global-topo-2 to ip-10-42-29-67.ap-southeast-2.compute.internal
+5m20s       Normal    Scheduled                pod/demo-global-topo-1                                                Successfully assigned multigres-demo/demo-global-topo-1 to ip-10-42-3-243.ap-southeast-2.compute.internal
+44m         Normal    Scheduled                pod/demo-global-topo-2                                                Successfully assigned multigres-demo/demo-global-topo-2 to ip-10-42-29-67.ap-southeast-2.compute.internal
+55m         Normal    Scheduled                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az2-7166e172-0 to ip-10-42-37-109.ap-southeast-2.compute.internal
+44m         Normal    Scheduled                pod/demo-global-topo-1                                                Successfully assigned multigres-demo/demo-global-topo-1 to ip-10-42-3-243.ap-southeast-2.compute.internal
+45m         Normal    Scheduled                pod/topo-restore-2                                                    Successfully assigned multigres-demo/topo-restore-2 to ip-10-42-29-67.ap-southeast-2.compute.internal
+5m15s       Normal    Scheduled                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az1-4b646709-0 to ip-10-42-3-243.ap-southeast-2.compute.internal
+46m         Normal    Scheduled                pod/topo-fix-2                                                        Successfully assigned multigres-demo/topo-fix-2 to ip-10-42-29-67.ap-southeast-2.compute.internal
+44m         Normal    Scheduled                pod/demo-global-topo-0                                                Successfully assigned multigres-demo/demo-global-topo-0 to ip-10-42-37-109.ap-southeast-2.compute.internal
+48m         Normal    Scheduled                pod/topo-restore-0                                                    Successfully assigned multigres-demo/topo-restore-0 to ip-10-42-37-109.ap-southeast-2.compute.internal
+47m         Normal    Scheduled                pod/topo-fix-1                                                        Successfully assigned multigres-demo/topo-fix-1 to ip-10-42-3-243.ap-southeast-2.compute.internal
+46m         Normal    Scheduled                pod/topo-restore-1                                                    Successfully assigned multigres-demo/topo-restore-1 to ip-10-42-3-243.ap-southeast-2.compute.internal
+49m         Normal    Scheduled                pod/topo-fix-0                                                        Successfully assigned multigres-demo/topo-fix-0 to ip-10-42-37-109.ap-southeast-2.compute.internal
+59m         Normal    Killing                  pod/demo-global-topo-1                                                Stopping container etcd
+59m         Normal    Killing                  pod/demo-global-topo-2                                                Stopping container etcd
+58m         Normal    Provisioning             persistentvolumeclaim/data-demo-global-topo-2                         External provisioner is provisioning volume for claim "multigres-demo/data-demo-global-topo-2"
+58m         Normal    Provisioning             persistentvolumeclaim/data-demo-global-topo-1                         External provisioner is provisioning volume for claim "multigres-demo/data-demo-global-topo-1"
+58m         Normal    ExternalProvisioning     persistentvolumeclaim/data-demo-global-topo-1                         Waiting for a volume to be created either by the external provisioner 'ebs.csi.aws.com' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+58m         Normal    SuccessfulCreate         statefulset/demo-global-topo                                          Create Claim data-demo-global-topo-2 Pod demo-global-topo-2 in StatefulSet demo-global-topo success
+58m         Normal    SuccessfulCreate         statefulset/demo-global-topo                                          Create Claim data-demo-global-topo-1 Pod demo-global-topo-1 in StatefulSet demo-global-topo success
+58m         Normal    ExternalProvisioning     persistentvolumeclaim/data-demo-global-topo-2                         Waiting for a volume to be created either by the external provisioner 'ebs.csi.aws.com' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+58m         Normal    WaitForFirstConsumer     persistentvolumeclaim/data-demo-global-topo-1                         waiting for first consumer to be created before binding
+58m         Normal    WaitForFirstConsumer     persistentvolumeclaim/data-demo-global-topo-2                         waiting for first consumer to be created before binding
+58m         Normal    ProvisioningSucceeded    persistentvolumeclaim/data-demo-global-topo-2                         Successfully provisioned volume pvc-50ac1317-4b5e-4dde-ae49-061f14599178
+58m         Normal    ProvisioningSucceeded    persistentvolumeclaim/data-demo-global-topo-1                         Successfully provisioned volume pvc-c893fe51-59f8-49b3-8b95-fe58f9b781cc
+58m         Normal    SuccessfulAttachVolume   pod/demo-global-topo-1                                                AttachVolume.Attach succeeded for volume "pvc-c893fe51-59f8-49b3-8b95-fe58f9b781cc"
+58m         Normal    SuccessfulAttachVolume   pod/demo-global-topo-2                                                AttachVolume.Attach succeeded for volume "pvc-50ac1317-4b5e-4dde-ae49-061f14599178"
+58m         Normal    Pulling                  pod/demo-global-topo-2                                                Pulling image "gcr.io/etcd-development/etcd:v3.6.7"
+58m         Normal    Killing                  pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Stopping container postgres-exporter
+58m         Normal    Killing                  pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Stopping container multipooler
+58m         Normal    Killing                  pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Stopping container postgres
+58m         Normal    Pulled                   pod/demo-global-topo-2                                                Successfully pulled image "gcr.io/etcd-development/etcd:v3.6.7" in 12.434s (12.434s including waiting). Image size: 22878798 bytes.
+55m         Normal    PodCreated               shard/demo-postgres-default-0-inf-bedd096a                            Created pod demo-postgres-default-0-inf-pool-default-az2-7166e172-0 for pool default
+55m         Normal    PhaseChange              tablegroup/demo-postgres-default-c91a52d0                             Transitioned from 'Healthy' to 'Progressing'
+55m         Normal    Applied                  toposerver/demo-global-topo                                           Applied StatefulSet demo-global-topo
+55m         Normal    PhaseChange              toposerver/demo-global-topo                                           Transitioned from 'Healthy' to 'Degraded'
+55m         Normal    PhaseChange              shard/demo-postgres-default-0-inf-bedd096a                            Transitioned from 'Healthy' to 'Progressing'
+55m         Normal    SuccessfulAttachVolume   pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           AttachVolume.Attach succeeded for volume "pvc-a80065b4-1d7a-44fd-99ae-e46edc4bbfb1"
+55m         Normal    Pulled                   pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Container image "ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe" already present on machine and can be accessed by the pod
+55m         Normal    Created                  pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Container created
+55m         Normal    Started                  pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Container started
+55m         Normal    Created                  pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Container created
+55m         Normal    Pulled                   pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine and can be accessed by the pod
+55m         Normal    Started                  pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Container started
+54m         Warning   Unhealthy                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+54m         Warning   Unhealthy                pod/demo-global-topo-0                                                Readiness probe failed: Get "http://10.42.43.219:2381/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+52m         Normal    Started                  pod/demo-global-topo-1                                                Container started
+52m         Normal    Pulled                   pod/demo-global-topo-1                                                Container image "gcr.io/etcd-development/etcd:v3.6.7" already present on machine and can be accessed by the pod
+52m         Normal    Created                  pod/demo-global-topo-1                                                Container created
+52m         Normal    Created                  pod/demo-global-topo-2                                                Container created
+52m         Normal    Pulled                   pod/demo-global-topo-2                                                Container image "gcr.io/etcd-development/etcd:v3.6.7" already present on machine and can be accessed by the pod
+52m         Normal    Started                  pod/demo-global-topo-2                                                Container started
+50m         Warning   FailedApply              multigrescluster/demo                                                 Failed to reconcile topology: failed to register cell 'az1' in topology: failed to create cell in topology: topo error [3]: deadline exceeded: /multigres/multigres-demo/demo/global/cells/az1/Cell
+50m         Warning   BackOff                  pod/demo-global-topo-1                                                Back-off restarting failed container etcd in pod demo-global-topo-1_multigres-demo(0034aefe-430c-425e-a8ef-06c4e3870947)
+50m         Warning   PostureCheckFailed       shard/demo-postgres-default-0-inf-bedd096a                            Failed to check postgres posture consistency: listing poolers in cell "az1" for posture check: context deadline exceeded
+50m         Warning   PoolEmpty                shard/demo-postgres-default-0-inf-bedd096a                            Pool default in cell az2 has 0 ready replicas
+50m         Warning   FailedApply              multigrescluster/demo                                                 Failed to reconcile topology: failed to register cell 'az1' in topology: failed to create cell in topology: topo error [4]: interrupted: /multigres/multigres-demo/demo/global/cells/az1/Cell
+50m         Warning   PostureCheckFailed       shard/demo-postgres-default-0-inf-bedd096a                            Failed to check postgres posture consistency: listing poolers in cell "az1" for posture check: context canceled
+50m         Warning   BackOff                  pod/demo-global-topo-2                                                Back-off restarting failed container etcd in pod demo-global-topo-2_multigres-demo(1e7443d2-5e27-4223-862a-da8afd86450a)
+49m         Normal    SuccessfulDelete         statefulset/demo-global-topo                                          Delete Pod demo-global-topo-0 in StatefulSet demo-global-topo successful
+49m         Normal    Killing                  pod/demo-global-topo-0                                                Stopping container etcd
+49m         Normal    NoPods                   poddisruptionbudget/demo-global-topo                                  No matching pods found
+49m         Normal    SuccessfulAttachVolume   pod/topo-fix-0                                                        AttachVolume.Attach succeeded for volume "pvc-bd1ac1fa-36c3-4b40-95ea-97abdf9d331a"
+49m         Normal    Started                  pod/topo-fix-0                                                        Container started
+49m         Normal    Created                  pod/topo-fix-0                                                        Container created
+49m         Normal    Pulled                   pod/topo-fix-0                                                        Container image "alpine:3.20" already present on machine and can be accessed by the pod
+48m         Normal    Killing                  pod/topo-fix-0                                                        Stopping container a
+48m         Normal    SuccessfulAttachVolume   pod/topo-restore-0                                                    AttachVolume.Attach succeeded for volume "pvc-bd1ac1fa-36c3-4b40-95ea-97abdf9d331a"
+48m         Normal    Created                  pod/topo-restore-0                                                    Container created
+48m         Normal    Pulled                   pod/topo-restore-0                                                    Container image "gcr.io/etcd-development/etcd:v3.6.7" already present on machine and can be accessed by the pod
+48m         Normal    Started                  pod/topo-restore-0                                                    Container started
+48m         Normal    Started                  pod/topo-restore-0                                                    Container started
+48m         Normal    Created                  pod/topo-restore-0                                                    Container created
+48m         Normal    Pulled                   pod/topo-restore-0                                                    Container image "alpine:3.20" already present on machine and can be accessed by the pod
+47m         Normal    SuccessfulAttachVolume   pod/topo-fix-1                                                        AttachVolume.Attach succeeded for volume "pvc-c893fe51-59f8-49b3-8b95-fe58f9b781cc"
+47m         Normal    Created                  pod/topo-fix-1                                                        Container created
+47m         Normal    Pulled                   pod/topo-fix-1                                                        Container image "alpine:3.20" already present on machine and can be accessed by the pod
+47m         Normal    Started                  pod/topo-fix-1                                                        Container started
+47m         Normal    Killing                  pod/topo-fix-1                                                        Stopping container a
+46m         Normal    SuccessfulAttachVolume   pod/topo-restore-1                                                    AttachVolume.Attach succeeded for volume "pvc-c893fe51-59f8-49b3-8b95-fe58f9b781cc"
+46m         Normal    Created                  pod/topo-restore-1                                                    Container created
+46m         Normal    Pulled                   pod/topo-restore-1                                                    Container image "gcr.io/etcd-development/etcd:v3.6.7" already present on machine and can be accessed by the pod
+46m         Normal    Started                  pod/topo-restore-1                                                    Container started
+46m         Normal    Started                  pod/topo-restore-1                                                    Container started
+46m         Normal    Pulled                   pod/topo-restore-1                                                    Container image "alpine:3.20" already present on machine and can be accessed by the pod
+46m         Normal    Created                  pod/topo-restore-1                                                    Container created
+46m         Normal    SuccessfulAttachVolume   pod/topo-fix-2                                                        AttachVolume.Attach succeeded for volume "pvc-50ac1317-4b5e-4dde-ae49-061f14599178"
+46m         Normal    Started                  pod/topo-fix-2                                                        Container started
+46m         Normal    Created                  pod/topo-fix-2                                                        Container created
+46m         Normal    Pulled                   pod/topo-fix-2                                                        Container image "alpine:3.20" already present on machine and can be accessed by the pod
+45m         Normal    Killing                  pod/topo-fix-2                                                        Stopping container a
+45m         Warning   Unhealthy                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Readiness probe failed: HTTP probe failed with statuscode: 503
+45m         Normal    Pulled                   pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Container image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" already present on machine and can be accessed by the pod
+45m         Normal    Started                  pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Container started
+45m         Normal    Created                  pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Container created
+45m         Normal    SuccessfulAttachVolume   pod/topo-restore-2                                                    AttachVolume.Attach succeeded for volume "pvc-50ac1317-4b5e-4dde-ae49-061f14599178"
+45m         Normal    Created                  pod/topo-restore-2                                                    Container created
+45m         Normal    Started                  pod/topo-restore-2                                                    Container started
+45m         Normal    Created                  pod/topo-restore-2                                                    Container created
+45m         Normal    Pulled                   pod/topo-restore-2                                                    Container image "alpine:3.20" already present on machine and can be accessed by the pod
+45m         Normal    Started                  pod/topo-restore-2                                                    Container started
+45m         Normal    Pulled                   pod/topo-restore-2                                                    Container image "gcr.io/etcd-development/etcd:v3.6.7" already present on machine and can be accessed by the pod
+44m         Normal    SuccessfulCreate         statefulset/demo-global-topo                                          Create Pod demo-global-topo-0 in StatefulSet demo-global-topo successful
+44m         Normal    SuccessfulAttachVolume   pod/demo-global-topo-1                                                AttachVolume.Attach succeeded for volume "pvc-c893fe51-59f8-49b3-8b95-fe58f9b781cc"
+44m         Normal    SuccessfulAttachVolume   pod/demo-global-topo-0                                                AttachVolume.Attach succeeded for volume "pvc-bd1ac1fa-36c3-4b40-95ea-97abdf9d331a"
+44m         Normal    Pulled                   pod/demo-global-topo-1                                                Container image "gcr.io/etcd-development/etcd:v3.6.7" already present on machine and can be accessed by the pod
+44m         Normal    Created                  pod/demo-global-topo-1                                                Container created
+44m         Normal    Started                  pod/demo-global-topo-1                                                Container started
+44m         Normal    SuccessfulAttachVolume   pod/demo-global-topo-2                                                AttachVolume.Attach succeeded for volume "pvc-50ac1317-4b5e-4dde-ae49-061f14599178"
+44m         Normal    Created                  pod/demo-global-topo-0                                                Container created
+44m         Normal    Started                  pod/demo-global-topo-0                                                Container started
+44m         Normal    Pulled                   pod/demo-global-topo-0                                                Container image "gcr.io/etcd-development/etcd:v3.6.7" already present on machine and can be accessed by the pod
+44m         Normal    Created                  pod/demo-global-topo-2                                                Container created
+44m         Normal    Started                  pod/demo-global-topo-2                                                Container started
+44m         Normal    Pulled                   pod/demo-global-topo-2                                                Container image "gcr.io/etcd-development/etcd:v3.6.7" already present on machine and can be accessed by the pod
+43m         Normal    PhaseChange              toposerver/demo-global-topo                                           Transitioned from 'Degraded' to 'Progressing'
+43m         Normal    Applied                  toposerver/demo-global-topo                                           Applied StatefulSet demo-global-topo
+43m         Normal    PhaseChange              multigrescluster/demo                                                 Transitioned from 'Healthy' to 'Progressing'
+43m         Warning   RolePostureMismatch      shard/demo-postgres-default-0-inf-bedd096a                            pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 reports postgres primary but topology role is REPLICA
+43m         Normal    PhaseChange              shard/demo-postgres-default-0-inf-bedd096a                            Transitioned from 'Progressing' to 'Degraded'
+43m         Normal    PhaseChange              toposerver/demo-global-topo                                           Transitioned from 'Progressing' to 'Healthy'
+43m         Normal    PhaseChange              multigrescluster/demo                                                 Transitioned from 'Progressing' to 'Degraded'
+43m         Normal    PhaseChange              tablegroup/demo-postgres-default-c91a52d0                             Transitioned from 'Progressing' to 'Degraded'
+43m         Warning   BackupCheckFailed        shard/demo-postgres-default-0-inf-bedd096a                            Failed to check backup health: querying backups from primary multipooler-az2-p-69f9c303: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 10.42.36.227:15270: connect: connection refused"
+43m         Warning   PoolEmpty                shard/demo-postgres-default-0-inf-bedd096a                            Pool default in cell az2 has 0 ready replicas
+42m         Normal    PhaseChange              tablegroup/demo-postgres-default-c91a52d0                             Transitioned from 'Degraded' to 'Healthy'
+42m         Normal    PhaseChange              multigrescluster/demo                                                 Transitioned from 'Degraded' to 'Healthy'
+42m         Normal    BackupHealthy            shard/demo-postgres-default-0-inf-bedd096a                            Last full backup completed at 2026-11-28T17:01:58Z
+42m         Normal    PhaseChange              shard/demo-postgres-default-0-inf-bedd096a                            Transitioned from 'Degraded' to 'Healthy'
+31m         Normal    Created                  pod/netem-2                                                           Container created
+31m         Normal    Started                  pod/netem-2                                                           Container started
+31m         Normal    Pulled                   pod/netem-2                                                           Container image "alpine:3.20" already present on machine and can be accessed by the pod
+21m         Normal    Killing                  pod/netem-2                                                           Stopping container tc
+9m54s       Normal    Killing                  pod/demo-global-topo-1                                                Stopping container etcd
+9m54s       Normal    SuccessfulDelete         statefulset/demo-global-topo                                          Delete Pod demo-global-topo-1 in StatefulSet demo-global-topo successful
+9m54s       Normal    Killing                  pod/demo-global-topo-2                                                Stopping container etcd
+9m54s       Normal    SuccessfulDelete         statefulset/demo-global-topo                                          Delete Pod demo-global-topo-2 in StatefulSet demo-global-topo successful
+9m19s       Warning   Unhealthy                pod/demo-postgres-default-0-inf-multiorch-az1-5175f405-845849c8p27m   Readiness probe failed: Get "http://10.42.12.190:15300/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+9m18s       Warning   Unhealthy                pod/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b54749pr2wr   Readiness probe failed: Get "http://10.42.24.203:15300/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+9m16s       Warning   Unhealthy                pod/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7nrn5d   Readiness probe failed: Get "http://10.42.43.14:15300/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+8m7s        Normal    Killing                  pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Stopping container multipooler
+8m7s        Normal    Killing                  pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Stopping container postgres
+8m7s        Normal    Killing                  pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Stopping container postgres-exporter
+7m49s       Warning   Unhealthy                pod/demo-global-topo-0                                                Readiness probe failed: Get "http://10.42.43.219:2381/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+5m21s       Normal    SuccessfulCreate         statefulset/demo-global-topo                                          Create Pod demo-global-topo-1 in StatefulSet demo-global-topo successful
+5m21s       Normal    SuccessfulCreate         statefulset/demo-global-topo                                          Create Pod demo-global-topo-2 in StatefulSet demo-global-topo successful
+5m18s       Normal    SuccessfulAttachVolume   pod/demo-global-topo-1                                                AttachVolume.Attach succeeded for volume "pvc-c893fe51-59f8-49b3-8b95-fe58f9b781cc"
+5m18s       Normal    SuccessfulAttachVolume   pod/demo-global-topo-2                                                AttachVolume.Attach succeeded for volume "pvc-50ac1317-4b5e-4dde-ae49-061f14599178"
+5m16s       Normal    PhaseChange              shard/demo-postgres-default-0-inf-bedd096a                            Transitioned from 'Healthy' to 'Progressing'
+5m16s       Normal    PodCreated               shard/demo-postgres-default-0-inf-bedd096a                            Created pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 for pool default
+5m16s       Normal    PhaseChange              tablegroup/demo-postgres-default-c91a52d0                             Transitioned from 'Healthy' to 'Progressing'
+5m16s       Normal    Started                  pod/demo-global-topo-1                                                Container started
+5m16s       Normal    Created                  pod/demo-global-topo-1                                                Container created
+5m16s       Normal    Pulled                   pod/demo-global-topo-1                                                Container image "gcr.io/etcd-development/etcd:v3.6.7" already present on machine and can be accessed by the pod
+5m16s       Normal    Applied                  toposerver/demo-global-topo                                           Applied StatefulSet demo-global-topo
+5m16s       Normal    PhaseChange              toposerver/demo-global-topo                                           Transitioned from 'Healthy' to 'Progressing'
+5m14s       Normal    SuccessfulAttachVolume   pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           AttachVolume.Attach succeeded for volume "pvc-a417319b-d686-49d5-8703-704aed1afa7e"
+5m11s       Normal    Pulled                   pod/demo-global-topo-2                                                Container image "gcr.io/etcd-development/etcd:v3.6.7" already present on machine and can be accessed by the pod
+5m11s       Normal    Started                  pod/demo-global-topo-2                                                Container started
+5m11s       Normal    Created                  pod/demo-global-topo-2                                                Container created
+5m10s       Normal    PhaseChange              multigrescluster/demo                                                 Transitioned from 'Healthy' to 'Progressing'
+5m9s        Warning   RolePostureMismatch      shard/demo-postgres-default-0-inf-bedd096a                            pod demo-postgres-default-0-inf-pool-default-az2-7166e172-0 reports postgres primary but topology role is REPLICA
+5m9s        Normal    PhaseChange              shard/demo-postgres-default-0-inf-bedd096a                            Transitioned from 'Progressing' to 'Degraded'
+5m9s        Normal    PhaseChange              multigrescluster/demo                                                 Transitioned from 'Progressing' to 'Degraded'
+5m9s        Normal    PhaseChange              tablegroup/demo-postgres-default-c91a52d0                             Transitioned from 'Progressing' to 'Degraded'
+5m6s        Normal    PhaseChange              toposerver/demo-global-topo                                           Transitioned from 'Progressing' to 'Healthy'
+5m5s        Normal    Created                  pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Container created
+5m5s        Normal    Pulled                   pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Container image "ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe" already present on machine and can be accessed by the pod
+5m5s        Normal    Started                  pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Container started
+5m4s        Warning   BackupCheckFailed        shard/demo-postgres-default-0-inf-bedd096a                            Failed to check backup health: querying backups from primary multipooler-az1-p-3c7ba9d3: rpc error: code = Unavailable desc = name resolver error: produced zero addresses
+5m1s        Normal    Created                  pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Container created
+5m1s        Normal    Pulled                   pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Container image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" already present on machine and can be accessed by the pod
+5m1s        Normal    Started                  pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Container started
+5m1s        Normal    Pulled                   pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine and can be accessed by the pod
+5m1s        Normal    Created                  pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Container created
+5m1s        Normal    Started                  pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Container started
+4m56s       Warning   PoolEmpty                shard/demo-postgres-default-0-inf-bedd096a                            Pool default in cell az1 has 0 ready replicas
+4m56s       Warning   Unhealthy                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+3m58s       Normal    PhaseChange              shard/demo-postgres-default-0-inf-bedd096a                            Transitioned from 'Degraded' to 'Healthy'
+3m58s       Normal    BackupHealthy            shard/demo-postgres-default-0-inf-bedd096a                            Last full backup completed at 2026-11-28T17:01:58Z
+3m58s       Normal    PhaseChange              tablegroup/demo-postgres-default-c91a52d0                             Transitioned from 'Degraded' to 'Healthy'
+3m58s       Normal    PhaseChange              multigrescluster/demo                                                 Transitioned from 'Degraded' to 'Healthy'

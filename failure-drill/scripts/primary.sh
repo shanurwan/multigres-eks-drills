@@ -4,7 +4,7 @@
 set -euo pipefail
 export MSYS_NO_PATHCONV=1
 ns=multigres-demo
-for p in $(kubectl -n "$ns" get pods --no-headers -o custom-columns=N:.metadata.name | grep pool-default); do
+for p in $(kubectl -n "$ns" get pods --no-headers -o custom-columns=N:.metadata.name | grep -e -inf-pool-); do
   node="$(kubectl -n "$ns" get pod "$p" -o jsonpath='{.spec.nodeName}')"
   zone="$(kubectl get node "$node" -o jsonpath='{.metadata.labels.topology\.k8s\.aws/zone-id}')"
   # timeout: during a partition a pod can be unreachable, and exec would hang

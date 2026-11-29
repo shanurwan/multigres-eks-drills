@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    multigres.com/default-backup-key-prefix: clusters/c11cba7a-dfa4-4617-a6c8-40461bd9e592
+    pv.kubernetes.io/bind-completed: "yes"
+    pv.kubernetes.io/bound-by-controller: "yes"
+    volume.beta.kubernetes.io/storage-provisioner: ebs.csi.aws.com
+    volume.kubernetes.io/selected-node: ip-10-42-37-109.ap-southeast-2.compute.internal
+    volume.kubernetes.io/storage-provisioner: ebs.csi.aws.com
+  creationTimestamp: "2026-11-28T17:01:21Z"
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app.kubernetes.io/component: shard-pool
+    app.kubernetes.io/instance: demo
+    app.kubernetes.io/managed-by: multigres-operator
+    app.kubernetes.io/name: multigres
+    app.kubernetes.io/part-of: multigres
+    multigres.com/cell: az2
+    multigres.com/cluster: demo
+    multigres.com/database: postgres
+    multigres.com/pool: default
+    multigres.com/shard: 0-inf
+    multigres.com/tablegroup: default
+  name: data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0
+  namespace: multigres-demo
+  ownerReferences:
+  - apiVersion: multigres.com/v1alpha1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Shard
+    name: demo-postgres-default-0-inf-bedd096a
+    uid: a0514b9d-c27d-473d-bebf-6680bcdc9f8e
+  resourceVersion: "82393"
+  uid: a80065b4-1d7a-44fd-99ae-e46edc4bbfb1
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi
+  storageClassName: multigres-gp3
+  volumeMode: Filesystem
+  volumeName: pvc-a80065b4-1d7a-44fd-99ae-e46edc4bbfb1
+status:
+  accessModes:
+  - ReadWriteOnce
+  allocatedResources:
+    storage: 20Gi
+  capacity:
+    storage: 20Gi
+  phase: Bound

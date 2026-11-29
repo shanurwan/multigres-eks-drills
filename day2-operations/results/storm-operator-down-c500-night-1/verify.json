@@ -1,0 +1,38 @@
+{
+  "run": "storm-operator-down-c500-night-1",
+  "attempts": 238410,
+  "acked": 238394,
+  "failed": 11,
+  "ambiguous": 5,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 2,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "19:06:25.446",
+  "last_event": "19:16:25.420",
+  "outages": [
+    {
+      "from": "19:07:35.446",
+      "to": "19:07:39.098",
+      "seconds": 3.651721,
+      "errors_in_window": 15,
+      "first_error": "MTF01 planned failover in progress"
+    }
+  ],
+  "error_kinds": {
+    "57P03 database is temporarily unavailable; please retry": 2,
+    "57P03 no writable primary is currently available": 3,
+    "MTF01 planned failover in progress": 3,
+    "context deadline exceeded": 3,
+    "timeout: context deadline exceeded": 5
+  },
+  "ok_latency_ms": {
+    "p100": 1684,
+    "p50": 6,
+    "p95": 9,
+    "p99": 16
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "run": "storm-az-partition-c500-val2a8365e-1-iso",
+  "attempts": 36685,
+  "acked": 13520,
+  "failed": 23068,
+  "ambiguous": 97,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "15:28:00.599",
+  "last_event": "15:36:00.520",
+  "outages": [
+    {
+      "from": "15:30:05.799",
+      "to": "15:35:50.681",
+      "seconds": 344.881896,
+      "errors_in_window": 23165,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "57P03 database is temporarily unavailable; please retry": 22939,
+    "connection refused": 3,
+    "context deadline exceeded": 111,
+    "i/o timeout": 15,
+    "timeout: context deadline exceeded": 97
+  },
+  "ok_latency_ms": {
+    "p100": 55,
+    "p50": 4,
+    "p95": 6,
+    "p99": 12
+  }
+}

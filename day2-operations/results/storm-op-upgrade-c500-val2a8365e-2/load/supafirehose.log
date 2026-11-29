@@ -1,0 +1,4 @@
+2026/11/28 13:25:37 Starting SupaFirehose on port 8080
+2026/11/28 13:25:37 Connected to database
+2026/11/28 13:25:37 Server listening on http://localhost:8080
+2026/11/28 13:29:16 Connections: active=500, total_created=1000, total_failed=0

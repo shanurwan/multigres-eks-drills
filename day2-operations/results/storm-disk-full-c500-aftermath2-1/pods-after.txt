@@ -1,0 +1,19 @@
+NAME                                                              READY   STATUS    RESTARTS       AGE     IP             NODE                                              NOMINATED NODE   READINESS GATES
+ackcheck                                                          1/1     Running   0              31m     10.42.23.23    ip-10-42-29-67.ap-southeast-2.compute.internal    <none>           <none>
+ackcheck-iso                                                      1/1     Running   0              50m     10.42.23.158   ip-10-42-29-67.ap-southeast-2.compute.internal    <none>           <none>
+auth-b85f4488c-qgvtt                                              1/1     Running   0              5h2m    10.42.10.220   ip-10-42-3-243.ap-southeast-2.compute.internal    <none>           <none>
+demo-az1-multigateway-8d59bb63-65555f9f8c-6868v                   1/1     Running   0              3h27m   10.42.14.101   ip-10-42-3-243.ap-southeast-2.compute.internal    <none>           <none>
+demo-az2-multigateway-225ffbee-7dc44fbc79-jsrwm                   1/1     Running   0              3h27m   10.42.39.75    ip-10-42-37-109.ap-southeast-2.compute.internal   <none>           <none>
+demo-az3-multigateway-9d51cd81-847cbc65f5-p7w2p                   1/1     Running   0              3h27m   10.42.21.148   ip-10-42-29-67.ap-southeast-2.compute.internal    <none>           <none>
+demo-global-topo-0                                                1/1     Running   0              145m    10.42.43.219   ip-10-42-37-109.ap-southeast-2.compute.internal   <none>           <none>
+demo-global-topo-1                                                1/1     Running   0              106m    10.42.10.157   ip-10-42-3-243.ap-southeast-2.compute.internal    <none>           <none>
+demo-global-topo-2                                                1/1     Running   0              106m    10.42.24.126   ip-10-42-29-67.ap-southeast-2.compute.internal    <none>           <none>
+demo-multiadmin-844869f895-ztnvz                                  1/1     Running   0              3h27m   10.42.26.53    ip-10-42-29-67.ap-southeast-2.compute.internal    <none>           <none>
+demo-multiadmin-web-79d5bcff8d-5vnjg                              1/1     Running   0              5h5m    10.42.31.72    ip-10-42-29-67.ap-southeast-2.compute.internal    <none>           <none>
+demo-postgres-default-0-inf-multiorch-az1-5175f405-845849c8p27m   1/1     Running   0              3h27m   10.42.12.190   ip-10-42-3-243.ap-southeast-2.compute.internal    <none>           <none>
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7nrn5d   1/1     Running   0              3h27m   10.42.43.14    ip-10-42-37-109.ap-southeast-2.compute.internal   <none>           <none>
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b54749pr2wr   1/1     Running   0              3h27m   10.42.24.203   ip-10-42-29-67.ap-southeast-2.compute.internal    <none>           <none>
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0           3/3     Running   0              106m    10.42.9.179    ip-10-42-3-243.ap-southeast-2.compute.internal    <none>           1/1
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0           3/3     Running   2 (146m ago)   156m    10.42.36.227   ip-10-42-37-109.ap-southeast-2.compute.internal   <none>           1/1
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           3/3     Running   0              3h25m   10.42.21.104   ip-10-42-29-67.ap-southeast-2.compute.internal    <none>           1/1
+loadgen                                                           1/1     Running   0              5h3m    10.42.7.199    ip-10-42-3-243.ap-southeast-2.compute.internal    <none>           <none>

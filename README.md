@@ -1,22 +1,58 @@
 # multigres-eks-drills
 
-Failure drills for [Multigres](https://github.com/multigres/multigres) on Amazon EKS across three availability zones: what an application sees when a pod, a node or a whole zone fails, measured through the gateway, and whether the operator's documented EKS patterns work as written.
+Failure drills for [Multigres](https://github.com/multigres/multigres), the Vitess-style sharding and high-availability layer for Postgres, on Amazon EKS across three availability zones. Each drill breaks something on purpose while an application writes through the gateway, and measures what the application sees: how long writes pause, which errors come back, and whether every acknowledged write survives.
 
 This is an independent test lab, not an official Multigres or Supabase project, and not a production reference architecture.
 
-**Try it in the browser first:** the [interactive lab](https://shanurwan.github.io/multigres-eks-drills/) replays the recorded day-2 runs in 3D, with a terminal you type into, and walks through setting it up yourself.
+## Results at a glance
 
-**Start with [`failure-drill/failure-drill.md`](failure-drill/failure-drill.md)**: the results, findings and what to check before running Multigres on EKS.
+- **0 of 10,406,113 acknowledged writes lost** across 56 recorded runs: pod and node kills, a whole zone down or cut off from the network, node group and operator upgrades, rolling image upgrades, switchovers, full disks, the operator switched off and the topology store without quorum.
+- **Failover after an unplanned primary loss takes 1–4 s or about 20 s**, depending on which of multiorch's two detection paths fires. With the gateway's default buffer limits the slow path becomes an error and reconnect storm ([multigres#1734](https://github.com/multigres/multigres/issues/1734)); longer limits remove it ([production scenario](production-scenario/scenario.md)).
+- **A slow zone hurt more than a dead one.** 100 ms of extra delay on the primary's zone took writes from 6 ms to 205 ms and cut throughput by 88%. Nothing failed over and the shard reported Healthy in all 116 checks ([day-2 weekend runs](day2-operations/weekend-2026-11-28.md)).
+- **A full disk.** Writes failed until a standby took over, and the old primary could not step down for 13–18 minutes, because stepping down writes to the full disk ([day-2 operations](day2-operations/blog.md), [weekend runs](day2-operations/weekend-2026-11-28.md)).
+- **Backups restore completely** (3,033,361 of 3,033,361 acknowledged writes, one restore), but on a quiet database the newest restorable write can be hours old, because `archive_timeout` is 0 ([restore check](restore-check/README.md)).
 
-**What a Supabase-style app sees** during a failover, with Multigres's own load tool and Supabase Auth: [`production-scenario/scenario.md`](production-scenario/scenario.md).
+Each claim links to the write-up, and each write-up links to the raw run folders: every write's record, the verification, the logs.
 
-**Do the backups restore, completely?** [`restore-check/`](restore-check/README.md).
+**Try it in the browser first:** the [interactive lab](https://shanurwan.github.io/multigres-eks-drills/) replays the recorded runs in 3D, with a terminal you type into.
 
-**Day-2 operations under load**: a zone cut off from the network, node group upgrades, a full disk grown online, a rolling upgrade and switchovers: [`day2-operations/blog.md`](day2-operations/blog.md).
+**Run it yourself** on a free-plan AWS account: [`terraform/aws-setup.md`](terraform/aws-setup.md), then [`failure-drill/reproduce.md`](failure-drill/reproduce.md). It costs about USD 0.50 an hour while the cluster exists, about USD 2 for a full round, with a budget alarm included. Tear it down after every session.
 
-**Under a service mesh**: Multigres with Istio ambient and STRICT mTLS: [`mesh-istio-ambient/`](mesh-istio-ambient/README.md).
+## Lessons that apply to any Postgres on Kubernetes
 
-**To run it yourself**, you need only an AWS free-plan account. Follow [`terraform/aws-setup.md`](terraform/aws-setup.md) to get a cluster, then [`failure-drill/reproduce.md`](failure-drill/reproduce.md) for the drills.
+1. **Healthy means the pods are up, not that writes succeed.** Alert on what clients see (write latency and errors) and on free disk space.
+2. **A proxy's failover buffer has to outlast detection plus promotion.** If it gives up first, every client retries at once.
+3. **With `archive_timeout = 0`, a quiet database's backups can be hours stale** while every backup job reports success.
+
+## Reported upstream
+
+| Finding | Where |
+|---|---|
+| Upgrading from v0.11.1 with server-side apply fails (`rollingUpdate` is Forbidden with `Recreate`) | [multigres-operator#850](https://github.com/multigres/multigres-operator/issues/850) |
+| Pool pods that never had a primary can't be replaced, e.g. after a missing `fsGroup` on EBS (F1, F2) | [multigres-operator#858](https://github.com/multigres/multigres-operator/issues/858) |
+| The default gateway buffer is shorter than multiorch's slow detection path (P1) | [multigres#1734](https://github.com/multigres/multigres/issues/1734) |
+| Gateway answers valid logins with 28P01 when the primary's Postgres crashes | [multigres#1728](https://github.com/multigres/multigres/issues/1728) |
+| Shard stays without a writable primary after a cohort REMOVE | [multigres#1729](https://github.com/multigres/multigres/issues/1729) |
+
+## Tested versions
+
+| Part | Operator | Data plane (`multigres` image) | Dates |
+|---|---|---|---|
+| [Failure drills](failure-drill/failure-drill.md), [production scenario](production-scenario/scenario.md) | `c9ef95f1` (`sha256:767d2dfa…`) | `ed65d714` | 26 Nov 2026 |
+| [Day-2 operations](day2-operations/blog.md) | `c9ef95f1` | `ed65d714`, and `a7e06a8` in runs tagged with it | 26–27 Nov 2026 |
+| [Day-2 weekend runs](day2-operations/weekend-2026-11-28.md) | `2a8365eb` | `a7e06a8` and `ed65d714`, alternated | 28–29 Nov 2026 |
+
+EKS with Kubernetes 1.35, three `m7i-flex.large` nodes, one per zone, in `ap-southeast-2`. Multigres is alpha; the results hold for these builds.
+
+## Words used here
+
+| Term | Meaning |
+|---|---|
+| multigateway | the Postgres-protocol proxy clients connect to; it routes to the primary and buffers queries during a failover |
+| pooler | one Postgres instance with its multipooler sidecar, one pod each |
+| multiorch | decides which pooler is primary and runs failovers |
+| cell | a zone; here each cell is one AWS availability zone |
+| Shard phase | the operator's status for the shard: `Healthy`, `Progressing` or `Degraded`; it follows pod readiness |
 
 ## Layout
 

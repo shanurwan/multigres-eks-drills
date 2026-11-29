@@ -1,0 +1,16 @@
+-[ RECORD 1 ]-----------+-----------
+pg_is_in_recovery       | f
+pg_last_wal_receive_lsn | 0/5A000000
+pg_last_wal_replay_lsn  | 0/5A0000A0
+
+(0 rows)
+
+-[ RECORD 1 ]----+---------------
+application_name | az1_p-3c7ba9d3
+state            | streaming
+sync_state       | quorum
+-[ RECORD 2 ]----+---------------
+application_name | az2_p-69f9c303
+state            | streaming
+sync_state       | quorum
+

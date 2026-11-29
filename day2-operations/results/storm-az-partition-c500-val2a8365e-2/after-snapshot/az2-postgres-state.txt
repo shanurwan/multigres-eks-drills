@@ -1,0 +1,24 @@
+-[ RECORD 1 ]-----------+-----------
+pg_is_in_recovery       | t
+pg_last_wal_receive_lsn | 0/5A65EAB0
+pg_last_wal_replay_lsn  | 0/5A65EAB0
+
+-[ RECORD 1 ]---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+pid                   | 42786
+status                | streaming
+receive_start_lsn     | 0/5A000000
+receive_start_tli     | 14
+written_lsn           | 0/5A65EAB0
+flushed_lsn           | 0/5A65EAB0
+received_tli          | 14
+last_msg_send_time    | 2026-11-28 16:20:36.225384+00
+last_msg_receipt_time | 2026-11-28 16:20:36.226123+00
+latest_end_lsn        | 0/5A65EAB0
+latest_end_time       | 2026-11-28 16:20:36.225384+00
+slot_name             | 
+sender_host           | demo-postgres-default-0-inf-pool-default-az3-97695bdb-0.demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c.multigres-demo.svc.cluster.local
+sender_port           | 5432
+conninfo              | host=demo-postgres-default-0-inf-pool-default-az3-97695bdb-0.demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c.multigres-demo.svc.cluster.local port=5432 user=postgres application_name=az2_p-69f9c303 dbname=postgres passfile=/var/lib/pooler/pgbackrest/pgbackrest.pgpass
+
+(0 rows)
+

@@ -1,0 +1,36 @@
+{
+  "run": "storm-az-partition-c500-abOld-1",
+  "attempts": 182048,
+  "acked": 181954,
+  "failed": 86,
+  "ambiguous": 8,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "17:35:26.638",
+  "last_event": "17:43:26.611",
+  "outages": [
+    {
+      "from": "17:37:34.169",
+      "to": "17:37:56.243",
+      "seconds": 22.073597,
+      "errors_in_window": 88,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "context deadline exceeded": 74,
+    "i/o timeout": 12,
+    "timeout: context deadline exceeded": 8
+  },
+  "ok_latency_ms": {
+    "p100": 330,
+    "p50": 5,
+    "p95": 11,
+    "p99": 19
+  }
+}

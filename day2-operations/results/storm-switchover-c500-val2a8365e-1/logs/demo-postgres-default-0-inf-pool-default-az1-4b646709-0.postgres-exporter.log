@@ -1,0 +1,2 @@
+time=2026-11-28T14:05:41.486Z level=INFO source=server.go:96 msg="Established new database connection" fingerprint=localhost:5432
+time=2026-11-28T14:05:41.517Z level=INFO source=postgres_exporter.go:537 msg="Semantic version changed" server=localhost:5432 from=0.0.0 to=17.7.0

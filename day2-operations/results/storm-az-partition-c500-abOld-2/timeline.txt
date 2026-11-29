@@ -1,0 +1,8 @@
+2026-11-28T18:23:27.765Z writer start (8m)
+2026-11-28T18:23:31.606Z isolated-zone writer start (8m, through demo-az3-multigateway-9d51cd81)
+2026-11-28T18:25:36.681Z fault: partition apse2-az3 (subnet 10.42.16.0/20 cut off from 10.42.0.0/16) for 240s
+2026-11-28T18:30:13.173Z heal: subnet back on acl-0efbab155f988c2ff
+2026-11-28T18:30:25.598Z waiting for the writer to finish
+2026-11-28T18:31:39.096Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-11-28T18:31:42.654Z shard Healthy
+2026-11-28T18:35:06.661Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/day2-operations/results/storm-az-partition-c500-abOld-2

@@ -1,0 +1,25 @@
+{"time":"2026-11-28T13:29:12.547054041Z","level":"INFO","msg":"logging initialized","level":"info","format":"json","output":"stdout"}
+{"time":"2026-11-28T13:29:12.548363496Z","level":"INFO","msg":"replaced default pg_hba.conf template","path":"/etc/pgctld/pg_hba_template.conf"}
+{"time":"2026-11-28T13:29:12.54861322Z","level":"INFO","msg":"using fully qualified hostname for service URL","hostname":"demo-postgres-default-0-inf-pool-default-az1-4b646709-0.demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be.multigres-demo.svc.cluster.local"}
+{"time":"2026-11-28T13:29:12.557697221Z","level":"INFO","msg":"generated pgbackrest-server.conf","path":"/var/lib/pooler/pgbackrest/pgbackrest-server.conf"}
+{"time":"2026-11-28T13:29:12.557810332Z","level":"INFO","msg":"setting listening URL","hostname":"demo-postgres-default-0-inf-pool-default-az1-4b646709-0.demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be.multigres-demo.svc.cluster.local","port":15400,"scheme":"http"}
+{"time":"2026-11-28T13:29:12.55811283Z","level":"INFO","msg":"setting grpc max message size","msg_size":16777216}
+{"time":"2026-11-28T13:29:12.558195937Z","level":"INFO","msg":"listening for HTTP calls on port","http_port":15400}
+{"time":"2026-11-28T13:29:12.558283807Z","level":"INFO","msg":"building interceptors","unary":0,"stream":0}
+{"time":"2026-11-28T13:29:12.558455476Z","level":"INFO","msg":"pgctld server starting up","grpc_port":15470,"http_port":15400}
+{"time":"2026-11-28T13:29:12.558629055Z","level":"INFO","msg":"Registering pgctld for grpc, disable it with -grpc-pgctld service_map parameter"}
+{"time":"2026-11-28T13:29:12.558804152Z","level":"INFO","msg":"listening for gRPC calls on port","grpc_port":15470}
+{"time":"2026-11-28T13:29:12.55913008Z","level":"INFO","msg":"pgBackRest TLS server started","pid":18,"config":"/var/lib/pooler/pgbackrest/pgbackrest-server.conf","logs":"/var/lib/pooler/pgbackrest/log"}
+{"time":"2026-11-28T13:29:12.559855426Z","level":"INFO","msg":"listening on socket file for gRPC","name":"/var/lib/pooler/pgctld.sock"}
+{"time":"2026-11-28T13:29:12.560250762Z","level":"INFO","msg":"service successfully started","port":15400}
+{"time":"2026-11-28T13:29:19.767810785Z","level":"INFO","msg":"gRPC Start request","port":0,"as_primary":false,"trace_id":"67d8b43b2be6ef53943be1e794492b4a","span_id":"a38a5a7ee2aa5d6e"}
+{"time":"2026-11-28T13:29:19.768273375Z","level":"INFO","msg":"standby.signal created successfully","path":"/var/lib/pooler/pg_data/standby.signal"}
+{"time":"2026-11-28T13:29:19.772446217Z","level":"INFO","msg":"ensured Unix socket directory exists","socket_dir":"/var/lib/pooler/pg_sockets","trace_id":"67d8b43b2be6ef53943be1e794492b4a","span_id":"a38a5a7ee2aa5d6e"}
+{"time":"2026-11-28T13:29:19.772461176Z","level":"INFO","msg":"starting Postgres server","data_dir":"/var/lib/pooler/pg_data","trace_id":"67d8b43b2be6ef53943be1e794492b4a","span_id":"a38a5a7ee2aa5d6e"}
+{"time":"2026-11-28T13:29:19.772472288Z","level":"INFO","msg":"starting Postgres with configuration","port":5432,"data_dir":"/var/lib/pooler/pg_data","config_file":"/var/lib/pooler/pg_data/postgresql.conf"}
+server starting
+{"time":"2026-11-28T13:29:19.78391067Z","level":"INFO","msg":"waiting for Postgres to be ready","trace_id":"67d8b43b2be6ef53943be1e794492b4a","span_id":"a38a5a7ee2aa5d6e"}
+{"time":"2026-11-28T13:29:20.862772227Z","level":"INFO","msg":"Postgres is ready","attempts":1}
+{"time":"2026-11-28T13:29:20.863425313Z","level":"INFO","msg":"Postgres server started successfully"}
+{"time":"2026-11-28T13:29:28.14818718Z","level":"INFO","msg":"gRPC StopRestoreCommand request","pidfile":"/var/lib/pooler/restore_command.pid","trace_id":"123427655172de0e1141ef541dddf9f4","span_id":"6892c928424b482d"}
+{"time":"2026-11-28T13:31:22.780270132Z","level":"INFO","msg":"gRPC StopRestoreCommand request","pidfile":"/var/lib/pooler/restore_command.pid","trace_id":"223b0363d9896110c4c1b49815d00f0e","span_id":"0363e6ee20ede82e"}

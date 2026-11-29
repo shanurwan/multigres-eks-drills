@@ -1,0 +1,4 @@
+2026/11/28 19:04:54 Starting SupaFirehose on port 8080
+2026/11/28 19:04:54 Connected to database
+2026/11/28 19:04:54 Server listening on http://localhost:8080
+2026/11/28 19:07:35 Connection failed (total failures: 1): failed to connect to `user=postgres database=postgres`: 172.20.166.119:5432 (demo-multigateway): server error: FATAL: database is temporarily unavailable; please retry (SQLSTATE 57P03)

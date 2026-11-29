@@ -37,6 +37,8 @@ Each is described below with the evidence. One negative result, also worth knowi
 
 ### P1. The buffer limits are shorter than the slow detection path
 
+Reported upstream as [multigres#1734](https://github.com/multigres/multigres/issues/1734).
+
 The gateway holds a query while a failover is in progress and replays it on the new primary. It gives up on a query after `--buffer-window` (default 10 s) and on the whole failover after `--buffer-max-failover-duration` (default 20 s). The operator exposes both as `multigateway.buffer.window` and `multigateway.buffer.maxFailoverDuration` (in `cells[].spec` or a CellTemplate). Its API comment describes buffering as being for "planned failovers", and sizes it from them: about 8.3 s on average on a test cluster, where 20 s "masked all of them". The runs here show the buffer also decides the client experience of an unplanned failover, and that the slow detection path (19.4–21.8 s) is longer than either limit.
 
 ![500 connections, the same fault with fast and slow detection](results/charts/storm-500-fast-vs-slow.png)

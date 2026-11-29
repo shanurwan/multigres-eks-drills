@@ -6,8 +6,9 @@ set -euo pipefail
 export MSYS_NO_PATHCONV=1   # Git Bash on Windows: do not rewrite /paths passed to kubectl
 
 here="$(cd "$(dirname "$0")/.." && pwd)"
-tf() { terraform -chdir="$here/../terraform" output -raw "$1"; }
-list() { terraform -chdir="$here/../terraform" output -json "$1" | tr -d '[]" \r\n' | tr ',' '\n'; }
+# cd rather than -chdir: with MSYS_NO_PATHCONV set, Windows terraform cannot read a /c/... path.
+tf() { (cd "$here/../terraform" && terraform output -raw "$1"); }
+list() { (cd "$here/../terraform" && terraform output -json "$1") | tr -d '[]" \r\n' | tr ',' '\n'; }
 
 for bin in terraform kubectl openssl; do
   command -v "$bin" >/dev/null || { echo "missing: $bin" >&2; exit 1; }
@@ -35,7 +36,7 @@ fi
 
 sed -e "s|ZONE_ID_1|${zones[0]}|" -e "s|ZONE_ID_2|${zones[1]}|" -e "s|ZONE_ID_3|${zones[2]}|" \
     -e "s|BACKUP_BUCKET|$bucket|" -e "s|AWS_REGION|$region|" -e "s|BACKUP_ROLE_ARN|$role|" \
-    "$here/manifests/cluster.yaml" |
+    "${CLUSTER_MANIFEST:-$here/manifests/cluster.yaml}" |
   awk 'BEGIN{RS="---\n"; ORS="---\n"} !/kind: Secret/' |
   kubectl apply --server-side -f -
 

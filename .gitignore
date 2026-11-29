@@ -3,7 +3,7 @@
 *.tfvars
 !*.tfvars.example
 tfplan
-/tools/ackcheck/ackcheck
+/failure-drill/tools/ackcheck/ackcheck
 /ackcheck
 kubeconfig*
 .env

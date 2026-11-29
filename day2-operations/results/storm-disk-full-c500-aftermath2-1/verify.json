@@ -1,0 +1,36 @@
+{
+  "run": "storm-disk-full-c500-aftermath2-1",
+  "attempts": 594945,
+  "acked": 567721,
+  "failed": 27224,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "21:38:28.632",
+  "last_event": "22:03:28.599",
+  "outages": [
+    {
+      "from": "21:39:49.746",
+      "to": "21:41:03.765",
+      "seconds": 74.018788,
+      "errors_in_window": 27001,
+      "first_error": "53100 could not extend file \"base/5/25249\": No space left on device"
+    }
+  ],
+  "error_kinds": {
+    "53100 could not access status of transaction 0": 7068,
+    "53100 could not extend file \"base/5/25243\": No space left on device": 18820,
+    "53100 could not extend file \"base/5/25249\": No space left on device": 1336
+  },
+  "ok_latency_ms": {
+    "p100": 999,
+    "p50": 6,
+    "p95": 13,
+    "p99": 24
+  }
+}

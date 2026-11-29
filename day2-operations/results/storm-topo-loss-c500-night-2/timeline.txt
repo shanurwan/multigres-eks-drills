@@ -1,0 +1,10 @@
+2026-11-28T20:13:55.620Z writer start (10m)
+2026-11-28T20:15:06.173Z operator scaled to 0
+2026-11-28T20:15:09.698Z fault: etcd StatefulSet to 1 replica (quorum lost) for 240s
+2026-11-28T20:16:57.601Z fault: delete primary pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 (no topology quorum)
+2026-11-28T20:19:43.551Z heal: operator back, etcd back to 3 replicas
+2026-11-28T20:20:06.896Z etcd 3 of 3 ready
+2026-11-28T20:20:07.018Z waiting for the writer to finish
+2026-11-28T20:24:06.386Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-11-28T20:24:10.600Z shard Healthy
+2026-11-28T20:27:43.400Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/day2-operations/results/storm-topo-loss-c500-night-2

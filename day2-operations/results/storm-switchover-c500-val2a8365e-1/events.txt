@@ -1,0 +1,316 @@
+LAST SEEN   TYPE      REASON                 OBJECT                                                                     MESSAGE
+10m         Normal    Scheduled              pod/demo-az3-multigateway-9d51cd81-85bb8ddd5-j69vd                         Successfully assigned multigres-demo/demo-az3-multigateway-9d51cd81-85bb8ddd5-j69vd to ip-10-42-26-9.ap-southeast-2.compute.internal
+36m         Normal    Scheduled              pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 to ip-10-42-26-9.ap-southeast-2.compute.internal
+39m         Normal    Scheduled              pod/demo-az3-multigateway-9d51cd81-847cbc65f5-zcs8l                        Successfully assigned multigres-demo/demo-az3-multigateway-9d51cd81-847cbc65f5-zcs8l to ip-10-42-26-9.ap-southeast-2.compute.internal
+10m         Normal    Scheduled              pod/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-84d79f724dcd        Successfully assigned multigres-demo/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-84d79f724dcd to ip-10-42-26-9.ap-southeast-2.compute.internal
+39m         Normal    Scheduled              pod/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7lvm96        Successfully assigned multigres-demo/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7lvm96 to ip-10-42-34-238.ap-southeast-2.compute.internal
+39m         Normal    Scheduled              pod/demo-az1-multigateway-8d59bb63-65555f9f8c-lb862                        Successfully assigned multigres-demo/demo-az1-multigateway-8d59bb63-65555f9f8c-lb862 to ip-10-42-12-177.ap-southeast-2.compute.internal
+10m         Normal    Scheduled              pod/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b7cdc9fmrg4g        Successfully assigned multigres-demo/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b7cdc9fmrg4g to ip-10-42-34-238.ap-southeast-2.compute.internal
+39m         Normal    Scheduled              pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az1-4b646709-0 to ip-10-42-12-177.ap-southeast-2.compute.internal
+39m         Normal    Scheduled              pod/demo-postgres-default-0-inf-multiorch-az1-5175f405-845849cpd877        Successfully assigned multigres-demo/demo-postgres-default-0-inf-multiorch-az1-5175f405-845849cpd877 to ip-10-42-12-177.ap-southeast-2.compute.internal
+10m         Normal    Scheduled              pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az1-4b646709-0 to ip-10-42-12-177.ap-southeast-2.compute.internal
+39m         Normal    Scheduled              pod/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b54749bw29v        Successfully assigned multigres-demo/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b54749bw29v to ip-10-42-26-9.ap-southeast-2.compute.internal
+39m         Normal    Scheduled              pod/demo-multiadmin-web-79d5bcff8d-lb65r                                   Successfully assigned multigres-demo/demo-multiadmin-web-79d5bcff8d-lb65r to ip-10-42-34-238.ap-southeast-2.compute.internal
+10m         Normal    Scheduled              pod/demo-postgres-default-0-inf-multiorch-az1-5175f405-5f7fb76q7qr2        Successfully assigned multigres-demo/demo-postgres-default-0-inf-multiorch-az1-5175f405-5f7fb76q7qr2 to ip-10-42-12-177.ap-southeast-2.compute.internal
+38m         Normal    Scheduled              pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az2-7166e172-0 to ip-10-42-34-238.ap-southeast-2.compute.internal
+39m         Normal    Scheduled              pod/demo-az2-multigateway-225ffbee-7dc44fbc79-qlzcf                        Successfully assigned multigres-demo/demo-az2-multigateway-225ffbee-7dc44fbc79-qlzcf to ip-10-42-34-238.ap-southeast-2.compute.internal
+9m6s        Normal    Scheduled              pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 to ip-10-42-26-9.ap-southeast-2.compute.internal
+10m         Normal    Scheduled              pod/demo-az1-multigateway-8d59bb63-7f66b84965-sch87                        Successfully assigned multigres-demo/demo-az1-multigateway-8d59bb63-7f66b84965-sch87 to ip-10-42-12-177.ap-southeast-2.compute.internal
+10m         Normal    Scheduled              pod/demo-multiadmin-6d56666f87-8prpp                                       Successfully assigned multigres-demo/demo-multiadmin-6d56666f87-8prpp to ip-10-42-34-238.ap-southeast-2.compute.internal
+10m         Normal    Scheduled              pod/demo-az2-multigateway-225ffbee-67ddd686b9-9w76t                        Successfully assigned multigres-demo/demo-az2-multigateway-225ffbee-67ddd686b9-9w76t to ip-10-42-34-238.ap-southeast-2.compute.internal
+9m46s       Normal    Scheduled              pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az2-7166e172-0 to ip-10-42-34-238.ap-southeast-2.compute.internal
+39m         Normal    Scheduled              pod/demo-multiadmin-844869f895-2lhx8                                       Successfully assigned multigres-demo/demo-multiadmin-844869f895-2lhx8 to ip-10-42-34-238.ap-southeast-2.compute.internal
+40m         Warning   FailedApply            multigrescluster/demo                                                      Failed to resolve component images: failed to record applied images: Internal error occurred: failed calling webhook "mmultigrescluster.kb.io": failed to call webhook: Post "https://multigres-operator-webhook-service.multigres-operator.svc:443/mutate-multigres-com-v1alpha1-multigrescluster?timeout=10s": no endpoints available for service "multigres-operator-webhook-service"
+39m         Normal    Applied                multigrescluster/demo                                                      Applied Multiadmin Deployment demo-multiadmin
+39m         Normal    Applied                shard/demo-postgres-default-0-inf-bedd096a                                 Applied Deployment demo-postgres-default-0-inf-multiorch-az1-5175f405
+39m         Normal    ImagesUpdated          multigrescluster/demo                                                      Switching to default image set 48ccd7748c1b (was f7706faf47c9): postgres: ghcr.io/multigres/pgctld@sha256:35f53ecfe98e6c4b6d402ef7a5f6f87b6c4f56495934a62f26f576dde4c27647 -> ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe, multiadmin: ghcr.io/multigres/multigres@sha256:ed65d714d548181fc32c32b44d42349bd98514472d60325eab53edb81620a363 -> ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100, multiadminWeb: ghcr.io/multigres/multiadmin-web@sha256:b968354d1c52c222754799ebd977f3f8c7b93d86f413f0d6c5a4143f968fe667 -> ghcr.io/multigres/multiadmin-web@sha256:2ba329eb81c5dd63e66fe7b4ac51597990e5240decf51db389cdda6e789a3437, multiorch: ghcr.io/multigres/multigres@sha256:ed65d714d548181fc32c32b44d42349bd98514472d60325eab53edb81620a363 -> ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100, multipooler: ghcr.io/multigres/multigres@sha256:ed65d714d548181fc32c32b44d42349bd98514472d60325eab53edb81620a363 -> ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100, multigateway: ghcr.io/multigres/multigres@sha256:ed65d714d548181fc32c32b44d42349bd98514472d60325eab53edb81620a363 -> ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100
+39m         Normal    ScalingReplicaSet      deployment/demo-multiadmin                                                 Scaled up replica set demo-multiadmin-844869f895 from 0 to 1
+39m         Normal    ScalingReplicaSet      deployment/demo-multiadmin-web                                             Scaled up replica set demo-multiadmin-web-79d5bcff8d from 0 to 1
+39m         Normal    SuccessfulCreate       replicaset/demo-multiadmin-web-79d5bcff8d                                  Created pod: demo-multiadmin-web-79d5bcff8d-lb65r
+39m         Normal    ScalingReplicaSet      deployment/demo-az1-multigateway-8d59bb63                                  Scaled up replica set demo-az1-multigateway-8d59bb63-65555f9f8c from 0 to 1
+39m         Normal    Synced                 tablegroup/demo-postgres-default-c91a52d0                                  Successfully reconciled TableGroup
+39m         Normal    SuccessfulCreate       replicaset/demo-multiadmin-844869f895                                      Created pod: demo-multiadmin-844869f895-2lhx8
+39m         Normal    ScalingReplicaSet      deployment/demo-az2-multigateway-225ffbee                                  Scaled up replica set demo-az2-multigateway-225ffbee-7dc44fbc79 from 0 to 1
+39m         Normal    Applied                multigrescluster/demo                                                      Applied MultiadminWeb Deployment demo-multiadmin-web
+39m         Normal    Applied                multigrescluster/demo                                                      Applied Cell demo-az1-551ac1e8
+39m         Normal    Applied                multigrescluster/demo                                                      Applied Cell demo-az2-c7223123
+39m         Normal    Applied                tablegroup/demo-postgres-default-c91a52d0                                  Applied Shard demo-postgres-default-0-inf-bedd096a
+39m         Normal    Applied                shard/demo-postgres-default-0-inf-bedd096a                                 Applied Deployment demo-postgres-default-0-inf-multiorch-az2-77786e6e
+39m         Normal    ScalingReplicaSet      deployment/demo-az3-multigateway-9d51cd81                                  Scaled up replica set demo-az3-multigateway-9d51cd81-847cbc65f5 from 0 to 1
+39m         Normal    Applied                shard/demo-postgres-default-0-inf-bedd096a                                 Applied Deployment demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7
+39m         Normal    SuccessfulCreate       replicaset/demo-az1-multigateway-8d59bb63-65555f9f8c                       Created pod: demo-az1-multigateway-8d59bb63-65555f9f8c-lb862
+39m         Normal    Applied                multigrescluster/demo                                                      Applied TableGroup demo-postgres-default-c91a52d0
+39m         Normal    Synced                 cell/demo-az1-551ac1e8                                                     Successfully reconciled Cell spec
+39m         Normal    Pulling                pod/demo-multiadmin-web-79d5bcff8d-lb65r                                   Pulling image "ghcr.io/multigres/multiadmin-web@sha256:2ba329eb81c5dd63e66fe7b4ac51597990e5240decf51db389cdda6e789a3437"
+39m         Normal    PhaseChange            multigrescluster/demo                                                      Transitioned from 'Healthy' to 'Progressing'
+39m         Normal    SuccessfulCreate       replicaset/demo-az2-multigateway-225ffbee-7dc44fbc79                       Created pod: demo-az2-multigateway-225ffbee-7dc44fbc79-qlzcf
+39m         Normal    SuccessfulCreate       replicaset/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b54749f65   Created pod: demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b54749bw29v
+39m         Normal    Synced                 cell/demo-az2-c7223123                                                     Successfully reconciled Cell spec
+39m         Normal    ScalingReplicaSet      deployment/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7              Scaled up replica set demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b54749f65 from 0 to 1
+39m         Normal    ScalingReplicaSet      deployment/demo-postgres-default-0-inf-multiorch-az2-77786e6e              Scaled up replica set demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7fd from 0 to 1
+39m         Normal    PhaseChange            cell/demo-az2-c7223123                                                     Transitioned from 'Healthy' to 'Progressing'
+39m         Normal    PhaseChange            cell/demo-az3-a11fb6ba                                                     Transitioned from 'Healthy' to 'Progressing'
+39m         Normal    PhaseChange            cell/demo-az1-551ac1e8                                                     Transitioned from 'Healthy' to 'Progressing'
+39m         Normal    Synced                 cell/demo-az3-a11fb6ba                                                     Successfully reconciled Cell spec
+39m         Normal    PodUpdated             shard/demo-postgres-default-0-inf-bedd096a                                 Initiated drain for drifted replica pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0
+39m         Normal    SuccessfulCreate       replicaset/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7fd    Created pod: demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7lvm96
+39m         Normal    Applied                multigrescluster/demo                                                      Applied Cell demo-az3-a11fb6ba
+39m         Normal    SuccessfulCreate       replicaset/demo-postgres-default-0-inf-multiorch-az1-5175f405-845849cf9f   Created pod: demo-postgres-default-0-inf-multiorch-az1-5175f405-845849cpd877
+39m         Normal    SuccessfulCreate       replicaset/demo-az3-multigateway-9d51cd81-847cbc65f5                       Created pod: demo-az3-multigateway-9d51cd81-847cbc65f5-zcs8l
+39m         Normal    Pulling                pod/demo-az1-multigateway-8d59bb63-65555f9f8c-lb862                        Pulling image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100"
+39m         Normal    Pulling                pod/demo-multiadmin-844869f895-2lhx8                                       Pulling image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100"
+39m         Normal    ScalingReplicaSet      deployment/demo-postgres-default-0-inf-multiorch-az1-5175f405              Scaled up replica set demo-postgres-default-0-inf-multiorch-az1-5175f405-845849cf9f from 0 to 1
+39m         Normal    Pulling                pod/demo-az3-multigateway-9d51cd81-847cbc65f5-zcs8l                        Pulling image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100"
+39m         Normal    Pulling                pod/demo-az2-multigateway-225ffbee-7dc44fbc79-qlzcf                        Pulling image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100"
+39m         Normal    Pulling                pod/demo-postgres-default-0-inf-multiorch-az1-5175f405-845849cpd877        Pulling image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100"
+39m         Normal    Pulling                pod/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b54749bw29v        Pulling image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100"
+39m         Normal    Pulling                pod/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7lvm96        Pulling image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100"
+39m         Normal    DrainCompleted         shard/demo-postgres-default-0-inf-bedd096a                                 Pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 is ready for deletion
+39m         Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Stopping container postgres
+39m         Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Stopping container postgres-exporter
+39m         Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Stopping container multipooler
+39m         Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Readiness probe failed: HTTP probe failed with statuscode: 503
+39m         Normal    DrainCompleted         shard/demo-postgres-default-0-inf-bedd096a                                 Completed drain for pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0
+39m         Normal    PodCreated             shard/demo-postgres-default-0-inf-bedd096a                                 Created pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 for pool default
+39m         Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+39m         Normal    Created                pod/demo-multiadmin-web-79d5bcff8d-lb65r                                   Container created
+39m         Normal    Pulled                 pod/demo-multiadmin-web-79d5bcff8d-lb65r                                   Successfully pulled image "ghcr.io/multigres/multiadmin-web@sha256:2ba329eb81c5dd63e66fe7b4ac51597990e5240decf51db389cdda6e789a3437" in 8.413s (8.413s including waiting). Image size: 83448342 bytes.
+39m         Normal    Created                pod/demo-az1-multigateway-8d59bb63-65555f9f8c-lb862                        Container created
+39m         Normal    Pulled                 pod/demo-postgres-default-0-inf-multiorch-az1-5175f405-845849cpd877        Successfully pulled image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" in 8.273s (8.273s including waiting). Image size: 142916586 bytes.
+39m         Normal    Pulled                 pod/demo-az2-multigateway-225ffbee-7dc44fbc79-qlzcf                        Successfully pulled image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" in 7.7s (7.7s including waiting). Image size: 142916586 bytes.
+39m         Normal    Started                pod/demo-az1-multigateway-8d59bb63-65555f9f8c-lb862                        Container started
+39m         Normal    Started                pod/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b54749bw29v        Container started
+39m         Normal    Created                pod/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b54749bw29v        Container created
+39m         Normal    Pulled                 pod/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b54749bw29v        Successfully pulled image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" in 8.118s (8.118s including waiting). Image size: 142916586 bytes.
+39m         Normal    Started                pod/demo-az2-multigateway-225ffbee-7dc44fbc79-qlzcf                        Container started
+39m         Normal    Pulled                 pod/demo-multiadmin-844869f895-2lhx8                                       Successfully pulled image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" in 9.114s (9.114s including waiting). Image size: 142916586 bytes.
+39m         Normal    Created                pod/demo-multiadmin-844869f895-2lhx8                                       Container created
+39m         Normal    Started                pod/demo-multiadmin-844869f895-2lhx8                                       Container started
+39m         Normal    Created                pod/demo-az2-multigateway-225ffbee-7dc44fbc79-qlzcf                        Container created
+39m         Normal    Created                pod/demo-postgres-default-0-inf-multiorch-az1-5175f405-845849cpd877        Container created
+39m         Normal    Started                pod/demo-postgres-default-0-inf-multiorch-az1-5175f405-845849cpd877        Container started
+39m         Normal    Started                pod/demo-az3-multigateway-9d51cd81-847cbc65f5-zcs8l                        Container started
+39m         Normal    Created                pod/demo-az3-multigateway-9d51cd81-847cbc65f5-zcs8l                        Container created
+39m         Normal    Pulled                 pod/demo-az1-multigateway-8d59bb63-65555f9f8c-lb862                        Successfully pulled image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" in 8.549s (8.549s including waiting). Image size: 142916586 bytes.
+39m         Normal    Started                pod/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7lvm96        Container started
+39m         Normal    Started                pod/demo-multiadmin-web-79d5bcff8d-lb65r                                   Container started
+39m         Normal    Pulled                 pod/demo-az3-multigateway-9d51cd81-847cbc65f5-zcs8l                        Successfully pulled image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" in 8.142s (8.142s including waiting). Image size: 142916586 bytes.
+39m         Normal    Created                pod/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7lvm96        Container created
+39m         Normal    Pulled                 pod/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7lvm96        Successfully pulled image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" in 7.701s (7.701s including waiting). Image size: 142916586 bytes.
+39m         Warning   Unhealthy              pod/demo-multiadmin-web-79d5bcff8d-lb65r                                   Startup probe failed: Get "http://10.42.43.70:18100/": dial tcp 10.42.43.70:18100: connect: connection refused
+39m         Normal    PhaseChange            cell/demo-az1-551ac1e8                                                     Transitioned from 'Progressing' to 'Healthy'
+39m         Normal    SuccessfulDelete       replicaset/demo-az1-multigateway-8d59bb63-688cf5d6c4                       Deleted pod: demo-az1-multigateway-8d59bb63-688cf5d6c4-qp67r
+39m         Normal    Killing                pod/demo-postgres-default-0-inf-multiorch-az1-5175f405-5bffbd86n7rw        Stopping container multiorch
+39m         Normal    ScalingReplicaSet      deployment/demo-az3-multigateway-9d51cd81                                  Scaled down replica set demo-az3-multigateway-9d51cd81-558656fd from 1 to 0
+39m         Normal    SuccessfulDelete       replicaset/demo-postgres-default-0-inf-multiorch-az1-5175f405-5bffbd8c5b   Deleted pod: demo-postgres-default-0-inf-multiorch-az1-5175f405-5bffbd86n7rw
+39m         Normal    Killing                pod/demo-az1-multigateway-8d59bb63-688cf5d6c4-qp67r                        Stopping container multigateway
+39m         Normal    ScalingReplicaSet      deployment/demo-postgres-default-0-inf-multiorch-az1-5175f405              Scaled down replica set demo-postgres-default-0-inf-multiorch-az1-5175f405-5bffbd8c5b from 1 to 0
+39m         Normal    ScalingReplicaSet      deployment/demo-az1-multigateway-8d59bb63                                  Scaled down replica set demo-az1-multigateway-8d59bb63-688cf5d6c4 from 1 to 0
+39m         Normal    Killing                pod/demo-postgres-default-0-inf-multiorch-az2-77786e6e-5c87d4dvpxgd        Stopping container multiorch
+39m         Normal    SuccessfulDelete       replicaset/demo-postgres-default-0-inf-multiorch-az2-77786e6e-5c87d4d685   Deleted pod: demo-postgres-default-0-inf-multiorch-az2-77786e6e-5c87d4dvpxgd
+39m         Normal    ScalingReplicaSet      deployment/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7              Scaled down replica set demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7cb5bfdf8 from 1 to 0
+39m         Normal    Killing                pod/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7cb5bfd7gq7v        Stopping container multiorch
+39m         Normal    PhaseChange            cell/demo-az2-c7223123                                                     Transitioned from 'Progressing' to 'Healthy'
+39m         Normal    ScalingReplicaSet      deployment/demo-postgres-default-0-inf-multiorch-az2-77786e6e              Scaled down replica set demo-postgres-default-0-inf-multiorch-az2-77786e6e-5c87d4d685 from 1 to 0
+39m         Normal    ScalingReplicaSet      deployment/demo-az2-multigateway-225ffbee                                  Scaled down replica set demo-az2-multigateway-225ffbee-665696865d from 1 to 0
+39m         Normal    Killing                pod/demo-az2-multigateway-225ffbee-665696865d-tz7rr                        Stopping container multigateway
+39m         Normal    PhaseChange            cell/demo-az3-a11fb6ba                                                     Transitioned from 'Progressing' to 'Healthy'
+39m         Normal    SuccessfulDelete       replicaset/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7cb5bfdf8    Deleted pod: demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7cb5bfd7gq7v
+39m         Normal    Killing                pod/demo-az3-multigateway-9d51cd81-558656fd-gsvgl                          Stopping container multigateway
+39m         Normal    SuccessfulDelete       replicaset/demo-az3-multigateway-9d51cd81-558656fd                         Deleted pod: demo-az3-multigateway-9d51cd81-558656fd-gsvgl
+39m         Normal    SuccessfulDelete       replicaset/demo-az2-multigateway-225ffbee-665696865d                       Deleted pod: demo-az2-multigateway-225ffbee-665696865d-tz7rr
+39m         Normal    ScalingReplicaSet      deployment/demo-multiadmin                                                 Scaled down replica set demo-multiadmin-6f95787678 from 1 to 0
+39m         Normal    SuccessfulDelete       replicaset/demo-multiadmin-6f95787678                                      Deleted pod: demo-multiadmin-6f95787678-hgxfg
+39m         Normal    Killing                pod/demo-multiadmin-6f95787678-hgxfg                                       Stopping container multiadmin
+39m         Normal    SuccessfulDelete       replicaset/demo-multiadmin-web-7f6585b866                                  Deleted pod: demo-multiadmin-web-7f6585b866-bgx6d
+39m         Normal    ScalingReplicaSet      deployment/demo-multiadmin-web                                             Scaled down replica set demo-multiadmin-web-7f6585b866 from 1 to 0
+39m         Normal    Pulling                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Pulling image "ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe"
+39m         Warning   Unhealthy              pod/demo-multiadmin-web-7f6585b866-bgx6d                                   Readiness probe failed: Get "http://10.42.44.31:18100/": dial tcp 10.42.44.31:18100: connect: connection refused
+39m         Normal    Killing                pod/demo-multiadmin-web-7f6585b866-bgx6d                                   Stopping container multiadmin-web
+39m         Warning   PoolEmpty              shard/demo-postgres-default-0-inf-bedd096a                                 Pool default in cell az1 has 0 ready replicas
+39m         Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container started
+39m         Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Successfully pulled image "ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe" in 3.152s (3.152s including waiting). Image size: 171112621 bytes.
+39m         Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container created
+39m         Warning   Unhealthy              pod/demo-az1-multigateway-8d59bb63-688cf5d6c4-qp67r                        Readiness probe failed: Get "http://10.42.15.107:15100/ready": dial tcp 10.42.15.107:15100: connect: connection refused
+39m         Warning   Unhealthy              pod/demo-az2-multigateway-225ffbee-665696865d-tz7rr                        Readiness probe failed: Get "http://10.42.45.217:15100/ready": dial tcp 10.42.45.217:15100: connect: connection refused
+39m         Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container created
+39m         Warning   Unhealthy              pod/demo-az3-multigateway-9d51cd81-558656fd-gsvgl                          Readiness probe failed: Get "http://10.42.30.1:15100/ready": dial tcp 10.42.30.1:15100: connect: connection refused
+39m         Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container started
+39m         Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine and can be accessed by the pod
+39m         Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container started
+39m         Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" already present on machine and can be accessed by the pod
+39m         Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container created
+39m         Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+39m         Normal    RollingUpdateStarted   shard/demo-postgres-default-0-inf-bedd096a                                 Initiating primary switchover for rolling update of pod demo-postgres-default-0-inf-pool-default-az2-7166e172-0
+39m         Normal    PhaseChange            multigrescluster/demo                                                      Transitioned from 'Progressing' to 'Healthy'
+39m         Normal    PhaseChange            shard/demo-postgres-default-0-inf-bedd096a                                 Transitioned from 'Progressing' to 'Healthy'
+39m         Normal    PhaseChange            shard/demo-postgres-default-0-inf-bedd096a                                 Transitioned from 'Healthy' to 'Progressing'
+39m         Normal    DrainCompleted         shard/demo-postgres-default-0-inf-bedd096a                                 Pod demo-postgres-default-0-inf-pool-default-az2-7166e172-0 is ready for deletion
+39m         Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Stopping container postgres-exporter
+39m         Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Stopping container multipooler
+39m         Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Stopping container postgres
+38m         Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+38m         Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Readiness probe failed: HTTP probe failed with statuscode: 503
+38m         Normal    DrainCompleted         shard/demo-postgres-default-0-inf-bedd096a                                 Completed drain for pod demo-postgres-default-0-inf-pool-default-az2-7166e172-0
+38m         Normal    PodCreated             shard/demo-postgres-default-0-inf-bedd096a                                 Created pod demo-postgres-default-0-inf-pool-default-az2-7166e172-0 for pool default
+38m         Normal    Pulling                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Pulling image "ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe"
+38m         Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container created
+38m         Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container started
+38m         Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Successfully pulled image "ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe" in 3.986s (3.986s including waiting). Image size: 171112621 bytes.
+38m         Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine and can be accessed by the pod
+38m         Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container created
+38m         Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container started
+38m         Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container started
+38m         Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container created
+38m         Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" already present on machine and can be accessed by the pod
+38m         Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+37m         Normal    PhaseChange            tablegroup/demo-postgres-default-c91a52d0                                  Transitioned from 'Healthy' to 'Progressing'
+37m         Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Stopping container postgres
+37m         Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Stopping container multipooler
+37m         Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Stopping container postgres-exporter
+36m         Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Readiness probe failed: HTTP probe failed with statuscode: 503
+36m         Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+36m         Normal    Pulling                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Pulling image "ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe"
+36m         Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Successfully pulled image "ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe" in 3.082s (3.082s including waiting). Image size: 171112621 bytes.
+36m         Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container started
+36m         Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container created
+36m         Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container started
+36m         Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container created
+36m         Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" already present on machine and can be accessed by the pod
+36m         Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container started
+36m         Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container created
+36m         Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine and can be accessed by the pod
+36m         Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+35m         Normal    PhaseChange            tablegroup/demo-postgres-default-c91a52d0                                  Transitioned from 'Progressing' to 'Healthy'
+10m         Normal    ScalingReplicaSet      deployment/demo-postgres-default-0-inf-multiorch-az1-5175f405              Scaled up replica set demo-postgres-default-0-inf-multiorch-az1-5175f405-5f7fb76d4f from 0 to 1
+10m         Normal    ScalingReplicaSet      deployment/demo-az2-multigateway-225ffbee                                  Scaled up replica set demo-az2-multigateway-225ffbee-67ddd686b9 from 0 to 1
+10m         Normal    Applied                shard/demo-postgres-default-0-inf-bedd096a                                 Applied Deployment demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7
+10m         Normal    Applied                shard/demo-postgres-default-0-inf-bedd096a                                 Applied Deployment demo-postgres-default-0-inf-multiorch-az2-77786e6e
+10m         Normal    Applied                shard/demo-postgres-default-0-inf-bedd096a                                 Applied Deployment demo-postgres-default-0-inf-multiorch-az1-5175f405
+10m         Normal    ScalingReplicaSet      deployment/demo-multiadmin                                                 Scaled up replica set demo-multiadmin-6d56666f87 from 0 to 1
+10m         Normal    Applied                multigrescluster/demo                                                      Applied Multiadmin Deployment demo-multiadmin
+10m         Normal    ScalingReplicaSet      deployment/demo-az1-multigateway-8d59bb63                                  Scaled up replica set demo-az1-multigateway-8d59bb63-7f66b84965 from 0 to 1
+10m         Normal    ScalingReplicaSet      deployment/demo-postgres-default-0-inf-multiorch-az2-77786e6e              Scaled up replica set demo-postgres-default-0-inf-multiorch-az2-77786e6e-b7cdc9fd4 from 0 to 1
+10m         Normal    ScalingReplicaSet      deployment/demo-az3-multigateway-9d51cd81                                  Scaled up replica set demo-az3-multigateway-9d51cd81-85bb8ddd5 from 0 to 1
+10m         Normal    SuccessfulCreate       replicaset/demo-postgres-default-0-inf-multiorch-az1-5175f405-5f7fb76d4f   Created pod: demo-postgres-default-0-inf-multiorch-az1-5175f405-5f7fb76q7qr2
+10m         Normal    SuccessfulCreate       replicaset/demo-az3-multigateway-9d51cd81-85bb8ddd5                        Created pod: demo-az3-multigateway-9d51cd81-85bb8ddd5-j69vd
+10m         Normal    ScalingReplicaSet      deployment/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7              Scaled up replica set demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-84d79f7d7f from 0 to 1
+10m         Normal    RollingUpdateStarted   shard/demo-postgres-default-0-inf-bedd096a                                 Initiating primary switchover for rolling update of pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0
+10m         Normal    SuccessfulCreate       replicaset/demo-multiadmin-6d56666f87                                      Created pod: demo-multiadmin-6d56666f87-8prpp
+10m         Normal    PhaseChange            cell/demo-az1-551ac1e8                                                     Transitioned from 'Healthy' to 'Progressing'
+10m         Normal    SuccessfulCreate       replicaset/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b7cdc9fd4    Created pod: demo-postgres-default-0-inf-multiorch-az2-77786e6e-b7cdc9fmrg4g
+10m         Normal    PhaseChange            cell/demo-az3-a11fb6ba                                                     Transitioned from 'Healthy' to 'Progressing'
+10m         Normal    SuccessfulCreate       replicaset/demo-az2-multigateway-225ffbee-67ddd686b9                       Created pod: demo-az2-multigateway-225ffbee-67ddd686b9-9w76t
+10m         Normal    SuccessfulCreate       replicaset/demo-az1-multigateway-8d59bb63-7f66b84965                       Created pod: demo-az1-multigateway-8d59bb63-7f66b84965-sch87
+10m         Normal    SuccessfulCreate       replicaset/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-84d79f7d7f   Created pod: demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-84d79f724dcd
+10m         Normal    PhaseChange            cell/demo-az2-c7223123                                                     Transitioned from 'Healthy' to 'Progressing'
+10m         Normal    Started                pod/demo-multiadmin-6d56666f87-8prpp                                       Container started
+10m         Normal    Created                pod/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b7cdc9fmrg4g        Container created
+10m         Normal    Started                pod/demo-az3-multigateway-9d51cd81-85bb8ddd5-j69vd                         Container started
+10m         Normal    Pulled                 pod/demo-postgres-default-0-inf-multiorch-az1-5175f405-5f7fb76q7qr2        Container image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" already present on machine and can be accessed by the pod
+10m         Normal    Created                pod/demo-postgres-default-0-inf-multiorch-az1-5175f405-5f7fb76q7qr2        Container created
+10m         Normal    Pulled                 pod/demo-multiadmin-6d56666f87-8prpp                                       Container image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" already present on machine and can be accessed by the pod
+10m         Normal    Created                pod/demo-multiadmin-6d56666f87-8prpp                                       Container created
+10m         Normal    Started                pod/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b7cdc9fmrg4g        Container started
+10m         Normal    Started                pod/demo-az2-multigateway-225ffbee-67ddd686b9-9w76t                        Container started
+10m         Normal    Pulled                 pod/demo-az2-multigateway-225ffbee-67ddd686b9-9w76t                        Container image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" already present on machine and can be accessed by the pod
+10m         Normal    Pulled                 pod/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-84d79f724dcd        Container image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" already present on machine and can be accessed by the pod
+10m         Normal    Started                pod/demo-postgres-default-0-inf-multiorch-az1-5175f405-5f7fb76q7qr2        Container started
+10m         Normal    Created                pod/demo-az3-multigateway-9d51cd81-85bb8ddd5-j69vd                         Container created
+10m         Normal    Started                pod/demo-az1-multigateway-8d59bb63-7f66b84965-sch87                        Container started
+10m         Normal    Created                pod/demo-az1-multigateway-8d59bb63-7f66b84965-sch87                        Container created
+10m         Normal    Pulled                 pod/demo-az1-multigateway-8d59bb63-7f66b84965-sch87                        Container image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" already present on machine and can be accessed by the pod
+10m         Normal    Pulled                 pod/demo-az3-multigateway-9d51cd81-85bb8ddd5-j69vd                         Container image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" already present on machine and can be accessed by the pod
+10m         Normal    Pulled                 pod/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b7cdc9fmrg4g        Container image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" already present on machine and can be accessed by the pod
+10m         Normal    Started                pod/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-84d79f724dcd        Container started
+10m         Normal    Created                pod/demo-az2-multigateway-225ffbee-67ddd686b9-9w76t                        Container created
+10m         Normal    Created                pod/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-84d79f724dcd        Container created
+10m         Normal    DrainCompleted         shard/demo-postgres-default-0-inf-bedd096a                                 Pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 is ready for deletion
+10m         Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Readiness probe failed: HTTP probe failed with statuscode: 503
+10m         Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Stopping container multipooler
+10m         Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Stopping container postgres-exporter
+10m         Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Stopping container postgres
+10m         Warning   BackupCheckFailed      shard/demo-postgres-default-0-inf-bedd096a                                 Failed to check backup health: querying backups from primary multipooler-az1-p-3c7ba9d3: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 10.42.4.166:15270: connect: connection refused"
+10m         Normal    DrainCompleted         shard/demo-postgres-default-0-inf-bedd096a                                 Completed drain for pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0
+10m         Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+10m         Normal    SuccessfulDelete       replicaset/demo-multiadmin-844869f895                                      Deleted pod: demo-multiadmin-844869f895-2lhx8
+10m         Normal    Killing                pod/demo-multiadmin-844869f895-2lhx8                                       Stopping container multiadmin
+10m         Normal    PhaseChange            shard/demo-postgres-default-0-inf-bedd096a                                 Transitioned from 'Progressing' to 'Degraded'
+10m         Normal    Killing                pod/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7lvm96        Stopping container multiorch
+10m         Normal    Killing                pod/demo-az2-multigateway-225ffbee-7dc44fbc79-qlzcf                        Stopping container multigateway
+10m         Normal    SuccessfulDelete       replicaset/demo-az2-multigateway-225ffbee-7dc44fbc79                       Deleted pod: demo-az2-multigateway-225ffbee-7dc44fbc79-qlzcf
+10m         Normal    ScalingReplicaSet      deployment/demo-multiadmin                                                 Scaled down replica set demo-multiadmin-844869f895 from 1 to 0
+10m         Normal    SuccessfulDelete       replicaset/demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7fd    Deleted pod: demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7lvm96
+10m         Normal    ScalingReplicaSet      deployment/demo-postgres-default-0-inf-multiorch-az2-77786e6e              Scaled down replica set demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7fd from 1 to 0
+10m         Normal    PhaseChange            cell/demo-az2-c7223123                                                     Transitioned from 'Progressing' to 'Healthy'
+10m         Normal    ScalingReplicaSet      deployment/demo-az2-multigateway-225ffbee                                  Scaled down replica set demo-az2-multigateway-225ffbee-7dc44fbc79 from 1 to 0
+10m         Normal    ScalingReplicaSet      deployment/demo-postgres-default-0-inf-multiorch-az1-5175f405              Scaled down replica set demo-postgres-default-0-inf-multiorch-az1-5175f405-845849cf9f from 1 to 0
+10m         Normal    Killing                pod/demo-postgres-default-0-inf-multiorch-az1-5175f405-845849cpd877        Stopping container multiorch
+10m         Normal    SuccessfulDelete       replicaset/demo-postgres-default-0-inf-multiorch-az1-5175f405-845849cf9f   Deleted pod: demo-postgres-default-0-inf-multiorch-az1-5175f405-845849cpd877
+10m         Normal    ScalingReplicaSet      deployment/demo-az1-multigateway-8d59bb63                                  Scaled down replica set demo-az1-multigateway-8d59bb63-65555f9f8c from 1 to 0
+10m         Warning   RolePostureMismatch    shard/demo-postgres-default-0-inf-bedd096a                                 pod demo-postgres-default-0-inf-pool-default-az2-7166e172-0 reports postgres primary but topology role is REPLICA
+10m         Normal    PhaseChange            cell/demo-az1-551ac1e8                                                     Transitioned from 'Progressing' to 'Healthy'
+10m         Normal    Killing                pod/demo-az1-multigateway-8d59bb63-65555f9f8c-lb862                        Stopping container multigateway
+10m         Normal    SuccessfulDelete       replicaset/demo-az1-multigateway-8d59bb63-65555f9f8c                       Deleted pod: demo-az1-multigateway-8d59bb63-65555f9f8c-lb862
+10m         Normal    PodCreated             shard/demo-postgres-default-0-inf-bedd096a                                 Created pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 for pool default
+10m         Normal    SuccessfulDelete       replicaset/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b54749f65   Deleted pod: demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b54749bw29v
+10m         Normal    PhaseChange            cell/demo-az3-a11fb6ba                                                     Transitioned from 'Progressing' to 'Healthy'
+10m         Normal    Killing                pod/demo-az3-multigateway-9d51cd81-847cbc65f5-zcs8l                        Stopping container multigateway
+10m         Normal    Killing                pod/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b54749bw29v        Stopping container multiorch
+10m         Normal    SuccessfulDelete       replicaset/demo-az3-multigateway-9d51cd81-847cbc65f5                       Deleted pod: demo-az3-multigateway-9d51cd81-847cbc65f5-zcs8l
+10m         Normal    PhaseChange            multigrescluster/demo                                                      Transitioned from 'Progressing' to 'Degraded'
+10m         Normal    ScalingReplicaSet      deployment/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7              Scaled down replica set demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b54749f65 from 1 to 0
+10m         Normal    BackupHealthy          shard/demo-postgres-default-0-inf-bedd096a                                 Last full backup completed at 2026-11-28T13:02:33Z
+10m         Normal    ScalingReplicaSet      deployment/demo-az3-multigateway-9d51cd81                                  Scaled down replica set demo-az3-multigateway-9d51cd81-847cbc65f5 from 1 to 0
+10m         Normal    PhaseChange            tablegroup/demo-postgres-default-c91a52d0                                  Transitioned from 'Progressing' to 'Degraded'
+10m         Normal    PhaseChange            shard/demo-postgres-default-0-inf-bedd096a                                 Transitioned from 'Degraded' to 'Progressing'
+10m         Normal    PhaseChange            multigrescluster/demo                                                      Transitioned from 'Degraded' to 'Progressing'
+10m         Normal    PhaseChange            tablegroup/demo-postgres-default-c91a52d0                                  Transitioned from 'Degraded' to 'Progressing'
+10m         Warning   PoolEmpty              shard/demo-postgres-default-0-inf-bedd096a                                 Pool default in cell az1 has 0 ready replicas
+10m         Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container created
+10m         Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container started
+10m         Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container image "ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe" already present on machine and can be accessed by the pod
+10m         Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container started
+10m         Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container started
+10m         Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine and can be accessed by the pod
+10m         Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container created
+10m         Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container created
+10m         Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Container image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" already present on machine and can be accessed by the pod
+10m         Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0                Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+9m52s       Normal    RollingUpdateStarted   shard/demo-postgres-default-0-inf-bedd096a                                 Initiating primary switchover for rolling update of pod demo-postgres-default-0-inf-pool-default-az2-7166e172-0
+9m52s       Normal    PhaseChange            shard/demo-postgres-default-0-inf-bedd096a                                 Transitioned from 'Progressing' to 'Healthy'
+9m51s       Normal    DrainCompleted         shard/demo-postgres-default-0-inf-bedd096a                                 Pod demo-postgres-default-0-inf-pool-default-az2-7166e172-0 is ready for deletion
+9m51s       Normal    PhaseChange            shard/demo-postgres-default-0-inf-bedd096a                                 Transitioned from 'Healthy' to 'Progressing'
+9m49s       Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Stopping container postgres-exporter
+9m49s       Normal    DrainCompleted         shard/demo-postgres-default-0-inf-bedd096a                                 Completed drain for pod demo-postgres-default-0-inf-pool-default-az2-7166e172-0
+9m49s       Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+9m49s       Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Stopping container postgres
+9m49s       Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Stopping container multipooler
+9m45s       Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container image "ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe" already present on machine and can be accessed by the pod
+9m45s       Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container created
+9m45s       Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container started
+9m40s       Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container started
+9m40s       Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container created
+9m40s       Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" already present on machine and can be accessed by the pod
+9m40s       Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container created
+9m40s       Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container started
+9m40s       Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine and can be accessed by the pod
+9m35s       Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0                Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+9m10s       Normal    PhaseChange            tablegroup/demo-postgres-default-c91a52d0                                  Transitioned from 'Healthy' to 'Progressing'
+9m10s       Normal    PhaseChange            multigrescluster/demo                                                      Transitioned from 'Healthy' to 'Progressing'
+9m9s        Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+9m8s        Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Stopping container postgres
+9m8s        Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Stopping container postgres-exporter
+9m8s        Normal    Killing                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Stopping container multipooler
+8m58s       Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container image "ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe" already present on machine and can be accessed by the pod
+8m57s       Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container started
+8m57s       Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container created
+8m52s       Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container started
+8m52s       Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container created
+8m52s       Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine and can be accessed by the pod
+8m52s       Normal    Started                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container started
+8m52s       Normal    Created                pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container created
+8m52s       Normal    Pulled                 pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Container image "ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100" already present on machine and can be accessed by the pod
+8m47s       Warning   Unhealthy              pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0                Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+8m21s       Normal    PhaseChange            tablegroup/demo-postgres-default-c91a52d0                                  Transitioned from 'Progressing' to 'Healthy'
+8m21s       Normal    PhaseChange            multigrescluster/demo                                                      Transitioned from 'Progressing' to 'Healthy'

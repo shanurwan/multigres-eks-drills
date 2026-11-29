@@ -16,7 +16,7 @@ import { LESSONS, outcomeFor, healthyWhileFailing } from "./lessons.js";
 
 const $ = (id) => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
-const TT = Q.has("tiktok");          // the scripted vertical video
+const TT = Q.has("tour") || Q.has("tiktok");  // the scripted guided tour (?tour=1; ?tiktok=1 still works)
 const CAPTURE = Q.has("capture");    // frames are stepped by a script, not by the browser
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;

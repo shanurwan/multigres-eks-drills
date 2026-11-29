@@ -1,0 +1,42 @@
+== 2026-11-28T20:15:13.611Z
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Terminating
+demo-global-topo-2 1/1 Terminating
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-3-243.ap-southeast-2.compute.internal primary
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-109.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-29-67.ap-southeast-2.compute.internal standby
+== 2026-11-28T20:16:05.563Z
+demo-global-topo-0 0/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-3-243.ap-southeast-2.compute.internal primary
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-109.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-29-67.ap-southeast-2.compute.internal standby
+== 2026-11-28T20:17:01.284Z
+demo-global-topo-0 0/1 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-109.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-29-67.ap-southeast-2.compute.internal standby
+== 2026-11-28T20:17:41.474Z
+demo-global-topo-0 0/1 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-109.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-29-67.ap-southeast-2.compute.internal standby
+== 2026-11-28T20:18:22.003Z
+demo-global-topo-0 0/1 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-109.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-29-67.ap-southeast-2.compute.internal standby
+== 2026-11-28T20:19:02.974Z
+demo-global-topo-0 0/1 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-109.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-29-67.ap-southeast-2.compute.internal standby

@@ -1,0 +1,7 @@
+2026-11-28T14:03:37.111Z writer start (4m)
+2026-11-28T14:04:41.242Z fault: multigres cluster switch-primary (graceful)
+2026-11-28T14:04:48.804Z switch-primary returned
+2026-11-28T14:04:48.963Z waiting for the writer to finish
+2026-11-28T14:07:45.091Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-11-28T14:07:49.085Z shard Healthy
+2026-11-28T14:12:22.224Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/day2-operations/results/storm-switchover-c500-val2a8365e-1

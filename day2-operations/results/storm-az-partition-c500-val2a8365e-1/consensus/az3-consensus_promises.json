@@ -1,0 +1,28 @@
+{
+  "termRevocation": {
+    "revokedBelowTerm": "11",
+    "acceptedCoordinatorId": {
+      "component": "MULTIORCH",
+      "cell": "az3",
+      "name": "zrglmftp"
+    },
+    "coordinatorInitiatedAt": "2026-11-28T14:42:14.047535432Z",
+    "outgoingRule": {
+      "coordinatorTerm": "10"
+    },
+    "recruitIntent": {
+      "replaceDecision": {
+        "coordinatorTerm": "10"
+      },
+      "attempt": "1"
+    }
+  },
+  "recruitBlockedUntil": {
+    "position": {
+      "decision": {
+        "coordinatorTerm": "11"
+      }
+    },
+    "lsn": "0/55CA7000"
+  }
+}
