@@ -1,0 +1,300 @@
+== 2026-11-29T12:25:57.658Z phase=Healthy rolling=PodsDrifted toposervers=[demo-global-topo ]
+Available=False NotAllPodsReady: 0/3 pods ready
+RollingUpdate=True PodsDrifted: 1 pod needs update in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 1/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Terminating
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal unknown
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:26:59.491Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=False NotAllPodsReady: 2/3 pods ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:28:00.111Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:29:03.688Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:30:07.243Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:31:08.577Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:32:10.561Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:33:12.686Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:34:14.856Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:35:16.106Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:36:18.591Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:37:19.171Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:38:21.036Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:39:22.457Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:40:22.718Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:41:25.426Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:42:28.996Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:43:29.981Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:44:33.735Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T12:45:38.472Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-555fd67n962f 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6cccc846zkll 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-76dbc4c9xt6m 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby

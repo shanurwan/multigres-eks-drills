@@ -384,6 +384,92 @@ YAML
     done
     log "rollout: $(tail -1 "$out/rollout.txt" | cut -d' ' -f2)"
     ;;
+  topo-migrate)
+    # multigres/multigres-operator#868: move the global topology from the managed etcd to an
+    # external one (TOPO_EXTERNAL, a client URL) under load, as storage.md describes. Watch the
+    # Shard's RollingUpdate condition, the TopoServers, the pool pods and the primary every 10 s
+    # (migrate-observe.txt). Without TOPO_ABORT_AFTER the run ends when the cluster is Healthy with
+    # the managed TopoServer retired, or after MIGRATE_WAIT s. With TOPO_ABORT_AFTER=<s> the
+    # previous globalTopoServer is restored after that many seconds and the run ends once the
+    # cluster is Healthy again.
+    : "${TOPO_EXTERNAL:?TOPO_EXTERNAL, e.g. http://ext-etcd.topo-ext.svc:2379}"
+    etcd_before="$(kubectl -n $ns get multigrescluster demo -o jsonpath='{.spec.globalTopoServer.etcd}')"
+    echo "globalTopoServer.etcd before: $etcd_before" >> "$out/fault.txt"
+    log "fault: move the global topology to $TOPO_EXTERNAL"
+    kubectl -n $ns patch multigrescluster demo --type=merge \
+      -p "{\"spec\":{\"globalTopoServer\":{\"etcd\":null,\"external\":{\"endpoints\":[\"$TOPO_EXTERNAL\"]}}}}" >> "$out/fault.txt" 2>&1 \
+      || { log "patch rejected: $(tail -1 "$out/fault.txt")"; }
+    t0=$(date +%s); mig_deadline=$(( t0 + ${MIGRATE_WAIT:-1200} )); aborted=""; t_abort=0; last=""
+    while [ "$(date +%s)" -lt "$mig_deadline" ]; do
+      phase="$(kubectl -n $ns get multigrescluster demo -o jsonpath='{.status.phase}')"
+      reason="$(kubectl -n $ns get shard -o jsonpath='{.items[0].status.conditions[?(@.type=="RollingUpdate")].reason}')"
+      topos="$(kubectl -n $ns get toposerver --no-headers 2>/dev/null | awk '{print $1}' | tr '\n' ' ')"
+      { echo "== $(now) phase=$phase rolling=$reason toposervers=[$topos]"
+        kubectl -n $ns get shard -o jsonpath='{range .items[*].status.conditions[*]}{.type}={.status} {.reason}: {.message}{"\n"}{end}' | grep -E '^(RollingUpdate|Available)' | cut -c1-400
+        kubectl -n $ns get pods --no-headers | awk '/-inf-pool-|global-topo|multiorch/{print $1, $2, $3}'
+        "$here/scripts/primary.sh" 2>&1
+      } >> "$out/migrate-observe.txt"
+      state="phase=$phase rolling=$reason toposervers=[$topos]"
+      [ "$state" != "$last" ] && { log "state: $state"; last=$state; }
+      elapsed=$(( $(date +%s) - t0 ))
+      if [ -n "${TOPO_ABORT_AFTER:-}" ] && [ -z "$aborted" ] && [ "$elapsed" -ge "$TOPO_ABORT_AFTER" ]; then
+        log "abort: restore the previous global topology (managed etcd)"
+        kubectl -n $ns patch multigrescluster demo --type=merge \
+          -p "{\"spec\":{\"globalTopoServer\":{\"external\":null,\"etcd\":$etcd_before}}}" >> "$out/fault.txt" 2>&1 \
+          || log "abort patch rejected: $(tail -1 "$out/fault.txt")"
+        aborted=1; t_abort=$(date +%s)
+      fi
+      if [ -z "${TOPO_ABORT_AFTER:-}" ] && [ "$elapsed" -ge 120 ] && [ "$phase" = Healthy ] && ! echo "$topos" | grep -q global-topo; then
+        log "migration finished: Healthy, managed TopoServer retired, after ${elapsed}s"; break
+      fi
+      if [ -n "$aborted" ] && [ $(( $(date +%s) - t_abort )) -ge 120 ] && [ "$phase" = Healthy ] && [ "$reason" != TopologyMigrationBlocked ]; then
+        log "abort finished: Healthy after $(( $(date +%s) - t_abort ))s"; break
+      fi
+      sleep 10
+    done
+    log "end: $last"
+    kubectl -n $ns get events --sort-by=.lastTimestamp 2>/dev/null | grep -iE 'Topo|Migration|Retire|Drain' > "$out/migrate-events.txt" || true
+    ;;
+  disk-crash)
+    # multigres/multigres-operator#869: the primary's data volume fills (all but FILL_LEAVE_MB),
+    # then its postmaster is killed (SIGKILL, PID from postmaster.pid), so Postgres has to run
+    # crash recovery on a full disk. If it keeps failing, the pooler quarantines itself after
+    # --postgres-unrecoverable-timeout (5 min, 3 attempts). Every 10 s for QUARANTINE_HOLD s:
+    # the old primary's pod and data PVC UIDs, the pooler roles, the Shard's conditions
+    # (crash-observe.txt), and events naming quarantine. Nothing is repaired afterwards; the
+    # cluster is replaced between runs.
+    leave_mb="${FILL_LEAVE_MB:-1}"; hold="${QUARANTINE_HOLD:-900}"
+    pexec() { timeout 15 kubectl -n $ns exec "$primary_pod" -c multipooler -- "$@"; }
+    pvc="$(kubectl -n $ns get pod "$primary_pod" -o jsonpath='{.spec.volumes[?(@.persistentVolumeClaim)].persistentVolumeClaim.claimName}' | tr ' ' '\n' | grep '^data-')"
+    echo "old primary pod=$primary_pod uid=$(kubectl -n $ns get pod "$primary_pod" -o jsonpath='{.metadata.uid}') pvc=$pvc uid=$(kubectl -n $ns get pvc "$pvc" -o jsonpath='{.metadata.uid}')" >> "$out/fault.txt"
+    avail_mb=$(( $(pexec df -k /var/lib/pooler | awk 'NR==2{print $4}') / 1024 ))
+    fill_mb=$(( avail_mb - leave_mb ))
+    log "fault: fill $primary_pod's data volume with $fill_mb MiB, leaving $leave_mb MiB"
+    pexec fallocate -l "${fill_mb}M" /var/lib/pooler/drill-fill
+    sleep 10
+    pm="$(timeout 15 kubectl -n $ns exec "$primary_pod" -c postgres -- sh -c 'head -1 /var/lib/pooler/pg_data/postmaster.pid' 2>/dev/null | tr -d '\r')"
+    log "fault: SIGKILL the postmaster (pid $pm) on the full disk"
+    # The exec stream can end with the process it just killed; that is not a failure here.
+    timeout 15 kubectl -n $ns exec "$primary_pod" -c postgres -- sh -c "kill -9 $pm" >> "$out/fault.txt" 2>&1 || echo "kill exec exit $? (expected when the stream ends)" >> "$out/fault.txt"
+    end=$(( $(date +%s) + hold )); last=""
+    while [ "$(date +%s)" -lt "$end" ]; do
+      puid="$(kubectl -n $ns get pod "$primary_pod" -o jsonpath='{.metadata.uid}' 2>/dev/null)"
+      vuid="$(kubectl -n $ns get pvc "$pvc" -o jsonpath='{.metadata.uid}' 2>/dev/null)"
+      quar="$(kubectl -n $ns get shard -o jsonpath='{.items[0].status}' 2>/dev/null | grep -oiE '"[a-z]*quarantin[a-z]*"[^]}]{0,200}' | head -3 | tr '\n' ' ')"
+      { echo "== $(now) pod_uid=$puid pvc_uid=$vuid"
+        echo "shard quarantine fields: $quar"
+        kubectl -n $ns get shard -o jsonpath='{range .items[*].status.conditions[*]}{.type}={.status} {.reason}: {.message}{"\n"}{end}' | cut -c1-300
+        kubectl -n $ns get pods --no-headers | awk '/-inf-pool-/{print $1, $2, $3, $4}'
+        "$here/scripts/primary.sh" 2>&1
+      } >> "$out/crash-observe.txt"
+      state="pod_uid=${puid:-gone} pvc_uid=${vuid:-gone}"
+      [ "$state" != "$last" ] && { log "old primary: $state"; last=$state; }
+      sleep 10
+    done
+    log "end: $last"
+    kubectl -n $ns get events --sort-by=.lastTimestamp 2>/dev/null | grep -iE 'quarantin|wip|replac' > "$out/crash-events.txt" || true
+    timeout 20 kubectl -n $ns logs "$primary_pod" -c multipooler --tail=3000 2>/dev/null | grep -iE 'quarantin|unrecoverable' | tail -20 > "$out/crash-pooler-quarantine.txt" || true
+    ;;
   op-upgrade)
     # An operator upgrade: the new build's install.yaml (OP_INSTALL) applied over the running
     # operator with server-side apply, as the README's install command would be used. If the

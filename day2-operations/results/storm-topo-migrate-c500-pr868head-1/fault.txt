@@ -1,0 +1,2 @@
+globalTopoServer.etcd before: {"image":"gcr.io/etcd-development/etcd:v3.6.7","replicas":3,"resources":{"limits":{"memory":"512Mi"},"requests":{"cpu":"100m","memory":"256Mi"}},"rootPath":"/multigres/multigres-demo/demo/global","storage":{"size":"1Gi"}}
+multigrescluster.multigres.com/demo patched

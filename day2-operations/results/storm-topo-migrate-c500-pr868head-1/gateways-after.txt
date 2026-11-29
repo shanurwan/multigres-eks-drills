@@ -1,0 +1,6 @@
+demo-az1-multigateway-8d59bb63-545cc47d7c-v85zk restarts=10 last=Completed peak_bytes=
+demo-az1-multigateway-8d59bb63-65555f9f8c-vbvq7 restarts=1 last=Error peak_bytes=43819008
+demo-az2-multigateway-225ffbee-7dc44fbc79-8dsbf restarts=1 last=Error peak_bytes=37634048
+demo-az2-multigateway-225ffbee-c49fdddf-46jhw restarts=10 last=Completed peak_bytes=
+demo-az3-multigateway-9d51cd81-847cbc65f5-lsh86 restarts=1 last=Error peak_bytes=37294080
+demo-az3-multigateway-9d51cd81-8f8694b5c-qlhms restarts=10 last=Completed peak_bytes=

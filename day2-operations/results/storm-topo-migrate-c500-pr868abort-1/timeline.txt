@@ -1,0 +1,11 @@
+2026-11-29T13:53:41.084Z writer start (22m)
+2026-11-29T13:55:48.996Z fault: move the global topology to http://ext-etcd.topo-ext.svc:2379
+2026-11-29T13:56:47.546Z state: phase=Healthy rolling=TopologyMigrationBlocked toposervers=[demo-global-topo ]
+2026-11-29T14:02:19.385Z abort: restore the previous global topology (managed etcd)
+2026-11-29T14:03:29.214Z state: phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+2026-11-29T14:04:33.746Z abort finished: Healthy after 130s
+2026-11-29T14:04:33.887Z end: phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+2026-11-29T14:04:37.544Z waiting for the writer to finish
+2026-11-29T14:15:51.637Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-11-29T14:15:55.936Z shard Healthy
+2026-11-29T14:19:28.611Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/day2-operations/results/storm-topo-migrate-c500-pr868abort-1

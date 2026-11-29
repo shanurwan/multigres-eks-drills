@@ -1,0 +1,36 @@
+{
+  "run": "storm-topo-migrate-c500-pr868main-1",
+  "attempts": 514673,
+  "acked": 507731,
+  "failed": 6934,
+  "ambiguous": 8,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "12:23:42.572",
+  "last_event": "12:45:42.534",
+  "outages": [
+    {
+      "from": "12:25:59.203",
+      "to": "12:26:46.495",
+      "seconds": 47.292332,
+      "errors_in_window": 6942,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "57P03 no writable primary is currently available": 6832,
+    "context deadline exceeded": 102,
+    "timeout: context deadline exceeded": 8
+  },
+  "ok_latency_ms": {
+    "p100": 684,
+    "p50": 6,
+    "p95": 10,
+    "p99": 15
+  }
+}

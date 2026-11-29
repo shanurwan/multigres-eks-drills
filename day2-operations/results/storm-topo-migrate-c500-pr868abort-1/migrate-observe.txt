@@ -1,0 +1,120 @@
+== 2026-11-29T13:56:03.331Z phase=Healthy rolling=TopologyMigrationBlocked toposervers=[demo-global-topo ]
+Available=False TopologyMigrationBlocked: Pool pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 may still be or become primary on a different global topology. Restore the previous topology configuration, or fence the old serving and promotion paths and retire the old pool pods in a supervised cutover.
+RollingUpdate=True TopologyMigrationBlocked: Pool pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 may still be or become primary on a different global topology. Restore the previous topology configuration, or fence the old serving and promotion paths and retire the old pool pods in a supervised cutover.
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-845849c2c8ww 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7n4vtd 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b547494g68q 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T13:57:08.156Z phase=Healthy rolling=TopologyMigrationBlocked toposervers=[demo-global-topo ]
+Available=False TopologyMigrationBlocked: Pool pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 may still be or become primary on a different global topology. Restore the previous topology configuration, or fence the old serving and promotion paths and retire the old pool pods in a supervised cutover.
+RollingUpdate=True TopologyMigrationBlocked: Pool pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 may still be or become primary on a different global topology. Restore the previous topology configuration, or fence the old serving and promotion paths and retire the old pool pods in a supervised cutover.
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-845849c2c8ww 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7n4vtd 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b547494g68q 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T13:58:13.636Z phase=Healthy rolling=TopologyMigrationBlocked toposervers=[demo-global-topo ]
+Available=False TopologyMigrationBlocked: Pool pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 may still be or become primary on a different global topology. Restore the previous topology configuration, or fence the old serving and promotion paths and retire the old pool pods in a supervised cutover.
+RollingUpdate=True TopologyMigrationBlocked: Pool pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 may still be or become primary on a different global topology. Restore the previous topology configuration, or fence the old serving and promotion paths and retire the old pool pods in a supervised cutover.
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-845849c2c8ww 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7n4vtd 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b547494g68q 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T13:59:19.757Z phase=Healthy rolling=TopologyMigrationBlocked toposervers=[demo-global-topo ]
+Available=False TopologyMigrationBlocked: Pool pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 may still be or become primary on a different global topology. Restore the previous topology configuration, or fence the old serving and promotion paths and retire the old pool pods in a supervised cutover.
+RollingUpdate=True TopologyMigrationBlocked: Pool pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 may still be or become primary on a different global topology. Restore the previous topology configuration, or fence the old serving and promotion paths and retire the old pool pods in a supervised cutover.
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-845849c2c8ww 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7n4vtd 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b547494g68q 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T14:00:27.177Z phase=Healthy rolling=TopologyMigrationBlocked toposervers=[demo-global-topo ]
+Available=False TopologyMigrationBlocked: Pool pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 may still be or become primary on a different global topology. Restore the previous topology configuration, or fence the old serving and promotion paths and retire the old pool pods in a supervised cutover.
+RollingUpdate=True TopologyMigrationBlocked: Pool pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 may still be or become primary on a different global topology. Restore the previous topology configuration, or fence the old serving and promotion paths and retire the old pool pods in a supervised cutover.
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-845849c2c8ww 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7n4vtd 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b547494g68q 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T14:01:34.013Z phase=Healthy rolling=TopologyMigrationBlocked toposervers=[demo-global-topo ]
+Available=False TopologyMigrationBlocked: Pool pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 may still be or become primary on a different global topology. Restore the previous topology configuration, or fence the old serving and promotion paths and retire the old pool pods in a supervised cutover.
+RollingUpdate=True TopologyMigrationBlocked: Pool pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 may still be or become primary on a different global topology. Restore the previous topology configuration, or fence the old serving and promotion paths and retire the old pool pods in a supervised cutover.
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-845849c2c8ww 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7n4vtd 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b547494g68q 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T14:02:43.633Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-845849c2c8ww 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7n4vtd 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b547494g68q 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby
+== 2026-11-29T14:03:49.656Z phase=Healthy rolling=PodsUpToDate toposervers=[demo-global-topo ]
+Available=True AllPodsReady: All 3 pods are ready
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+demo-global-topo-0 1/1 Running
+demo-global-topo-1 1/1 Running
+demo-global-topo-2 1/1 Running
+demo-postgres-default-0-inf-multiorch-az1-5175f405-845849c2c8ww 1/1 Running
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-b8b65d7n4vtd 1/1 Running
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-7b547494g68q 1/1 Running
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-15-217.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-37-198.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-18-83.ap-southeast-2.compute.internal standby

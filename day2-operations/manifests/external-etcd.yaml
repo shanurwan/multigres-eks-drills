@@ -1,0 +1,44 @@
+# A separate three-member etcd for the global topology migration test (operator#868).
+# Test only: data is on emptyDir, no TLS, no auth.
+apiVersion: v1
+kind: Namespace
+metadata: {name: topo-ext}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: ext-etcd-hl, namespace: topo-ext}
+spec: {clusterIP: None, publishNotReadyAddresses: true, selector: {app: ext-etcd}, ports: [{name: peer, port: 2380}, {name: client, port: 2379}]}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: ext-etcd, namespace: topo-ext}
+spec: {selector: {app: ext-etcd}, ports: [{name: client, port: 2379}]}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: ext-etcd, namespace: topo-ext}
+spec:
+  serviceName: ext-etcd-hl
+  replicas: 3
+  podManagementPolicy: Parallel
+  selector: {matchLabels: {app: ext-etcd}}
+  template:
+    metadata: {labels: {app: ext-etcd}}
+    spec:
+      topologySpreadConstraints: [{maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: DoNotSchedule, labelSelector: {matchLabels: {app: ext-etcd}}}]
+      containers:
+        - name: etcd
+          image: gcr.io/etcd-development/etcd:v3.6.7
+          env:
+            - {name: POD, valueFrom: {fieldRef: {fieldPath: metadata.name}}}
+            - {name: ETCD_NAME, value: $(POD)}
+            - {name: ETCD_DATA_DIR, value: /var/lib/etcd}
+            - {name: ETCD_LISTEN_CLIENT_URLS, value: "http://0.0.0.0:2379"}
+            - {name: ETCD_LISTEN_PEER_URLS, value: "http://0.0.0.0:2380"}
+            - {name: ETCD_ADVERTISE_CLIENT_URLS, value: "http://$(POD).ext-etcd-hl.topo-ext.svc:2379"}
+            - {name: ETCD_INITIAL_ADVERTISE_PEER_URLS, value: "http://$(POD).ext-etcd-hl.topo-ext.svc:2380"}
+            - {name: ETCD_INITIAL_CLUSTER, value: "ext-etcd-0=http://ext-etcd-0.ext-etcd-hl.topo-ext.svc:2380,ext-etcd-1=http://ext-etcd-1.ext-etcd-hl.topo-ext.svc:2380,ext-etcd-2=http://ext-etcd-2.ext-etcd-hl.topo-ext.svc:2380"}
+            - {name: ETCD_INITIAL_CLUSTER_STATE, value: new}
+            - {name: ETCD_INITIAL_CLUSTER_TOKEN, value: ext-etcd}
+          volumeMounts: [{name: data, mountPath: /var/lib/etcd}]
+      volumes: [{name: data, emptyDir: {}}]
