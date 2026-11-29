@@ -1,0 +1,41 @@
+{
+  "run": "storm-mg-upgrade-c500-pr866base-1",
+  "attempts": 331751,
+  "acked": 331735,
+  "failed": 0,
+  "ambiguous": 16,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 5,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "07:47:25.709",
+  "last_event": "08:01:25.682",
+  "outages": [
+    {
+      "from": "07:49:37.420",
+      "to": "07:49:41.248",
+      "seconds": 3.827358,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "read tcp 10.42.38.72:40142-\u003e172.20.177.89:5432: read: connection reset by peer": 1,
+    "read tcp 10.42.38.72:40190-\u003e172.20.177.89:5432: read: connection reset by peer": 1,
+    "read tcp 10.42.38.72:40192-\u003e172.20.177.89:5432: read: connection reset by peer": 1,
+    "read tcp 10.42.38.72:40228-\u003e172.20.177.89:5432: read: connection reset by peer": 1,
+    "read tcp 10.42.38.72:40248-\u003e172.20.177.89:5432: read: connection reset by peer": 1,
+    "read tcp 10.42.38.72:40264-\u003e172.20.177.89:5432: read: connection reset by peer": 1,
+    "timeout: context deadline exceeded": 8,
+    "unexpected EOF": 2
+  },
+  "ok_latency_ms": {
+    "p100": 2032,
+    "p50": 5,
+    "p95": 11,
+    "p99": 18
+  }
+}

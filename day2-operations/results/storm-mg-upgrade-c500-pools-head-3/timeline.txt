@@ -1,0 +1,8 @@
+2026-11-29T11:00:51.027Z writer start (14m)
+2026-11-29T11:02:55.393Z fault: grow the pool volumes to 14Gi together with the image change
+2026-11-29T11:02:59.521Z fault: upgrade images to ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100 and ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe
+2026-11-29T11:28:15.491Z rollout: pods_on_old_image=6
+2026-11-29T11:28:15.622Z waiting for the writer to finish
+2026-11-29T11:28:19.458Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-11-29T11:28:23.078Z shard Healthy
+2026-11-29T11:31:41.936Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/day2-operations/results/storm-mg-upgrade-c500-pools-head-3

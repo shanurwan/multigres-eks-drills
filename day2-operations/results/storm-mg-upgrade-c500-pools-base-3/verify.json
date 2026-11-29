@@ -1,0 +1,41 @@
+{
+  "run": "storm-mg-upgrade-c500-pools-base-3",
+  "attempts": 330949,
+  "acked": 330933,
+  "failed": 0,
+  "ambiguous": 16,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 13,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "10:37:42.714",
+  "last_event": "10:51:42.681",
+  "outages": [
+    {
+      "from": "10:39:56.697",
+      "to": "10:40:00.859",
+      "seconds": 4.161366,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "10:40:59.867",
+      "to": "10:41:02.001",
+      "seconds": 2.13406,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "timeout: context deadline exceeded": 16
+  },
+  "ok_latency_ms": {
+    "p100": 2471,
+    "p50": 6,
+    "p95": 12,
+    "p99": 21
+  }
+}

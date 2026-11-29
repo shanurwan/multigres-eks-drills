@@ -1,0 +1,7 @@
+2026-11-29T08:13:31.351Z writer start (14m)
+2026-11-29T08:15:35.509Z fault: upgrade images to ghcr.io/multigres/multigres@sha256:71998a9ceaa206f53f3637b1698bf70e78780f59f6fcb9edfe12f94fb73e6100 and ghcr.io/multigres/pgctld@sha256:541d665f8e16b4549b9c50aa87e8bab4a0777925413ea4c32dbdfdc93ce4e7fe
+2026-11-29T08:19:09.754Z rollout: pods_on_old_image=0
+2026-11-29T08:19:09.915Z waiting for the writer to finish
+2026-11-29T08:27:39.018Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-11-29T08:27:42.852Z shard Healthy
+2026-11-29T08:31:11.750Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/day2-operations/results/storm-mg-upgrade-c500-pr866head-1

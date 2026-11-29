@@ -1,0 +1,31 @@
+{
+  "run": "storm-mg-upgrade-c500-pools-head-3",
+  "attempts": 335262,
+  "acked": 335254,
+  "failed": 0,
+  "ambiguous": 8,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 3,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "11:00:57.617",
+  "last_event": "11:14:57.583",
+  "outages": null,
+  "error_kinds": {
+    "read tcp 10.42.46.164:55992-\u003e172.20.143.137:5432: read: connection reset by peer": 1,
+    "read tcp 10.42.46.164:56006-\u003e172.20.143.137:5432: read: connection reset by peer": 1,
+    "read tcp 10.42.46.164:56010-\u003e172.20.143.137:5432: read: connection reset by peer": 1,
+    "read tcp 10.42.46.164:56020-\u003e172.20.143.137:5432: read: connection reset by peer": 1,
+    "read tcp 10.42.46.164:56030-\u003e172.20.143.137:5432: read: connection reset by peer": 1,
+    "unexpected EOF": 3
+  },
+  "ok_latency_ms": {
+    "p100": 408,
+    "p50": 6,
+    "p95": 12,
+    "p99": 20
+  }
+}

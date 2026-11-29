@@ -1,0 +1,579 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "multigres.com/v1alpha1",
+            "kind": "Shard",
+            "metadata": {
+                "annotations": {
+                    "multigres.com/default-backup-key-prefix": "clusters/cbbe9231-3bf0-4e0b-89df-f7882bc5d0c4"
+                },
+                "creationTimestamp": "2026-11-29T11:43:15Z",
+                "finalizers": [
+                    "multigres.com/shard-pvc-orphan"
+                ],
+                "generation": 3,
+                "labels": {
+                    "app.kubernetes.io/component": "shard",
+                    "app.kubernetes.io/instance": "demo",
+                    "app.kubernetes.io/managed-by": "multigres-operator",
+                    "app.kubernetes.io/name": "multigres",
+                    "app.kubernetes.io/part-of": "multigres",
+                    "multigres.com/cluster": "demo",
+                    "multigres.com/database": "postgres",
+                    "multigres.com/shard": "0-inf",
+                    "multigres.com/tablegroup": "default"
+                },
+                "managedFields": [
+                    {
+                        "apiVersion": "multigres.com/v1alpha1",
+                        "fieldsType": "FieldsV1",
+                        "fieldsV1": {
+                            "f:status": {
+                                "f:lastBackupTime": {},
+                                "f:lastBackupType": {}
+                            }
+                        },
+                        "manager": "multigres-shard-last-backup",
+                        "operation": "Apply",
+                        "subresource": "status",
+                        "time": "2026-11-29T11:44:26Z"
+                    },
+                    {
+                        "apiVersion": "multigres.com/v1alpha1",
+                        "fieldsType": "FieldsV1",
+                        "fieldsV1": {
+                            "f:status": {
+                                "f:conditions": {
+                                    "k:{\"type\":\"RollingUpdate\"}": {
+                                        ".": {},
+                                        "f:type": {}
+                                    }
+                                }
+                            }
+                        },
+                        "manager": "multigres-shard-rollout",
+                        "operation": "Apply",
+                        "subresource": "status",
+                        "time": "2026-11-29T11:46:06Z"
+                    },
+                    {
+                        "apiVersion": "multigres.com/v1alpha1",
+                        "fieldsType": "FieldsV1",
+                        "fieldsV1": {
+                            "f:metadata": {
+                                "f:annotations": {
+                                    "f:multigres.com/default-backup-key-prefix": {}
+                                },
+                                "f:labels": {
+                                    "f:app.kubernetes.io/component": {},
+                                    "f:app.kubernetes.io/instance": {},
+                                    "f:app.kubernetes.io/managed-by": {},
+                                    "f:app.kubernetes.io/name": {},
+                                    "f:app.kubernetes.io/part-of": {},
+                                    "f:multigres.com/cluster": {},
+                                    "f:multigres.com/database": {},
+                                    "f:multigres.com/shard": {},
+                                    "f:multigres.com/tablegroup": {}
+                                },
+                                "f:ownerReferences": {
+                                    "k:{\"uid\":\"5d80f381-5948-4515-89c6-33f984056804\"}": {}
+                                }
+                            },
+                            "f:spec": {
+                                "f:backup": {
+                                    "f:s3": {
+                                        "f:bucket": {},
+                                        "f:keyPrefix": {},
+                                        "f:region": {},
+                                        "f:serviceAccountName": {}
+                                    },
+                                    "f:type": {}
+                                },
+                                "f:cellTopologyLabels": {
+                                    "f:az1": {
+                                        ".": {},
+                                        "f:topology.k8s.aws/zone-id": {}
+                                    },
+                                    "f:az2": {
+                                        ".": {},
+                                        "f:topology.k8s.aws/zone-id": {}
+                                    },
+                                    "f:az3": {
+                                        ".": {},
+                                        "f:topology.k8s.aws/zone-id": {}
+                                    }
+                                },
+                                "f:databaseName": {},
+                                "f:durabilityPolicy": {},
+                                "f:globalTopoServer": {
+                                    "f:address": {},
+                                    "f:implementation": {},
+                                    "f:rootPath": {}
+                                },
+                                "f:images": {
+                                    "f:imagePullPolicy": {},
+                                    "f:multiorch": {},
+                                    "f:multipooler": {},
+                                    "f:postgres": {}
+                                },
+                                "f:logLevels": {
+                                    "f:multiadmin": {},
+                                    "f:multigateway": {},
+                                    "f:multiorch": {},
+                                    "f:multipooler": {},
+                                    "f:pgctld": {}
+                                },
+                                "f:multiorch": {
+                                    "f:cells": {
+                                        "v:\"az1\"": {},
+                                        "v:\"az2\"": {},
+                                        "v:\"az3\"": {}
+                                    },
+                                    "f:replicas": {},
+                                    "f:resources": {
+                                        "f:limits": {
+                                            "f:memory": {}
+                                        },
+                                        "f:requests": {
+                                            "f:cpu": {},
+                                            "f:memory": {}
+                                        }
+                                    }
+                                },
+                                "f:pools": {
+                                    "f:default": {
+                                        ".": {},
+                                        "f:cells": {
+                                            "v:\"az1\"": {},
+                                            "v:\"az2\"": {},
+                                            "v:\"az3\"": {}
+                                        },
+                                        "f:fsGroup": {},
+                                        "f:multipooler": {
+                                            "f:resources": {
+                                                "f:limits": {
+                                                    "f:memory": {}
+                                                },
+                                                "f:requests": {
+                                                    "f:cpu": {},
+                                                    "f:memory": {}
+                                                }
+                                            }
+                                        },
+                                        "f:postgres": {
+                                            "f:resources": {
+                                                "f:limits": {
+                                                    "f:memory": {}
+                                                },
+                                                "f:requests": {
+                                                    "f:cpu": {},
+                                                    "f:memory": {}
+                                                }
+                                            }
+                                        },
+                                        "f:replicasPerCell": {},
+                                        "f:storage": {
+                                            "f:class": {},
+                                            "f:size": {}
+                                        },
+                                        "f:type": {}
+                                    }
+                                },
+                                "f:postgresPasswordSecretRef": {
+                                    "f:key": {},
+                                    "f:name": {}
+                                },
+                                "f:postgresSuperuser": {},
+                                "f:pvcDeletionPolicy": {
+                                    "f:whenDeleted": {},
+                                    "f:whenScaled": {}
+                                },
+                                "f:replicas": {},
+                                "f:shardName": {},
+                                "f:tableGroupName": {},
+                                "f:topologyPruning": {
+                                    "f:enabled": {}
+                                }
+                            }
+                        },
+                        "manager": "multigres-operator",
+                        "operation": "Apply",
+                        "time": "2026-11-29T11:47:40Z"
+                    },
+                    {
+                        "apiVersion": "multigres.com/v1alpha1",
+                        "fieldsType": "FieldsV1",
+                        "fieldsV1": {
+                            "f:status": {
+                                "f:conditions": {
+                                    "k:{\"type\":\"StorageClassValid\"}": {
+                                        ".": {},
+                                        "f:lastTransitionTime": {},
+                                        "f:message": {},
+                                        "f:observedGeneration": {},
+                                        "f:reason": {},
+                                        "f:status": {},
+                                        "f:type": {}
+                                    }
+                                }
+                            }
+                        },
+                        "manager": "multigres-shard-guard",
+                        "operation": "Apply",
+                        "subresource": "status",
+                        "time": "2026-11-29T11:47:40Z"
+                    },
+                    {
+                        "apiVersion": "multigres.com/v1alpha1",
+                        "fieldsType": "FieldsV1",
+                        "fieldsV1": {
+                            "f:status": {
+                                "f:conditions": {
+                                    "k:{\"type\":\"BackupHealthy\"}": {
+                                        ".": {},
+                                        "f:lastTransitionTime": {},
+                                        "f:message": {},
+                                        "f:observedGeneration": {},
+                                        "f:reason": {},
+                                        "f:status": {},
+                                        "f:type": {}
+                                    }
+                                }
+                            }
+                        },
+                        "manager": "multigres-shard-backup",
+                        "operation": "Apply",
+                        "subresource": "status",
+                        "time": "2026-11-29T11:49:38Z"
+                    },
+                    {
+                        "apiVersion": "multigres.com/v1alpha1",
+                        "fieldsType": "FieldsV1",
+                        "fieldsV1": {
+                            "f:status": {
+                                "f:cells": {
+                                    "v:\"az1\"": {},
+                                    "v:\"az2\"": {},
+                                    "v:\"az3\"": {}
+                                },
+                                "f:conditions": {
+                                    "k:{\"type\":\"Available\"}": {
+                                        ".": {},
+                                        "f:lastTransitionTime": {},
+                                        "f:message": {},
+                                        "f:observedGeneration": {},
+                                        "f:reason": {},
+                                        "f:status": {},
+                                        "f:type": {}
+                                    },
+                                    "k:{\"type\":\"PVCTerminating\"}": {
+                                        ".": {},
+                                        "f:lastTransitionTime": {},
+                                        "f:message": {},
+                                        "f:observedGeneration": {},
+                                        "f:reason": {},
+                                        "f:status": {},
+                                        "f:type": {}
+                                    },
+                                    "k:{\"type\":\"PostureConsistent\"}": {
+                                        ".": {},
+                                        "f:lastTransitionTime": {},
+                                        "f:message": {},
+                                        "f:observedGeneration": {},
+                                        "f:reason": {},
+                                        "f:status": {},
+                                        "f:type": {}
+                                    },
+                                    "k:{\"type\":\"RollingUpdate\"}": {
+                                        ".": {},
+                                        "f:lastTransitionTime": {},
+                                        "f:message": {},
+                                        "f:reason": {},
+                                        "f:status": {},
+                                        "f:type": {}
+                                    },
+                                    "k:{\"type\":\"StorageSpecIgnored\"}": {
+                                        ".": {},
+                                        "f:lastTransitionTime": {},
+                                        "f:message": {},
+                                        "f:observedGeneration": {},
+                                        "f:reason": {},
+                                        "f:status": {},
+                                        "f:type": {}
+                                    }
+                                },
+                                "f:message": {},
+                                "f:observedGeneration": {},
+                                "f:orchReady": {},
+                                "f:phase": {},
+                                "f:podPostures": {
+                                    "f:demo-postgres-default-0-inf-pool-default-az1-4b646709-0": {},
+                                    "f:demo-postgres-default-0-inf-pool-default-az2-7166e172-0": {}
+                                },
+                                "f:podRoles": {
+                                    "f:demo-postgres-default-0-inf-pool-default-az1-4b646709-0": {},
+                                    "f:demo-postgres-default-0-inf-pool-default-az2-7166e172-0": {}
+                                },
+                                "f:poolsReady": {},
+                                "f:postgresConfig": {
+                                    "f:lastAppliedAt": {}
+                                },
+                                "f:readyReplicas": {}
+                            }
+                        },
+                        "manager": "multigres-shard",
+                        "operation": "Apply",
+                        "subresource": "status",
+                        "time": "2026-11-29T11:50:25Z"
+                    },
+                    {
+                        "apiVersion": "multigres.com/v1alpha1",
+                        "fieldsType": "FieldsV1",
+                        "fieldsV1": {
+                            "f:metadata": {
+                                "f:finalizers": {
+                                    ".": {},
+                                    "v:\"multigres.com/shard-pvc-orphan\"": {}
+                                }
+                            }
+                        },
+                        "manager": "manager",
+                        "operation": "Update",
+                        "time": "2026-11-29T11:43:15Z"
+                    },
+                    {
+                        "apiVersion": "multigres.com/v1alpha1",
+                        "fieldsType": "FieldsV1",
+                        "fieldsV1": {
+                            "f:status": {
+                                "f:podRoles": {
+                                    ".": {},
+                                    "f:demo-postgres-default-0-inf-pool-default-az1-4b646709-0": {},
+                                    "f:demo-postgres-default-0-inf-pool-default-az2-7166e172-0": {}
+                                }
+                            }
+                        },
+                        "manager": "multigres-shard",
+                        "operation": "Update",
+                        "subresource": "status",
+                        "time": "2026-11-29T11:50:05Z"
+                    }
+                ],
+                "name": "demo-postgres-default-0-inf-bedd096a",
+                "namespace": "multigres-demo",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "multigres.com/v1alpha1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "TableGroup",
+                        "name": "demo-postgres-default-c91a52d0",
+                        "uid": "5d80f381-5948-4515-89c6-33f984056804"
+                    }
+                ],
+                "resourceVersion": "85030",
+                "uid": "e5e22dbf-b13e-41c0-b3b7-6d61684e110b"
+            },
+            "spec": {
+                "backup": {
+                    "s3": {
+                        "bucket": "multigres-lab-backups-<account-id>",
+                        "keyPrefix": "multigres-demo/r1795952531",
+                        "region": "ap-southeast-2",
+                        "serviceAccountName": "multigres-backup"
+                    },
+                    "type": "s3"
+                },
+                "cellTopologyLabels": {
+                    "az1": {
+                        "topology.k8s.aws/zone-id": "apse2-az1"
+                    },
+                    "az2": {
+                        "topology.k8s.aws/zone-id": "apse2-az2"
+                    },
+                    "az3": {
+                        "topology.k8s.aws/zone-id": "apse2-az3"
+                    }
+                },
+                "databaseName": "postgres",
+                "durabilityPolicy": "MULTI_CELL_AT_LEAST_2",
+                "globalTopoServer": {
+                    "address": "demo-global-topo.multigres-demo.svc:2379",
+                    "implementation": "etcd",
+                    "rootPath": "/multigres/multigres-demo/demo/global"
+                },
+                "images": {
+                    "imagePullPolicy": "IfNotPresent",
+                    "multiorch": "ghcr.io/multigres/multigres@sha256:ed65d714d548181fc32c32b44d42349bd98514472d60325eab53edb81620a363",
+                    "multipooler": "ghcr.io/multigres/multigres@sha256:ed65d714d548181fc32c32b44d42349bd98514472d60325eab53edb81620a363",
+                    "postgres": "ghcr.io/multigres/pgctld@sha256:35f53ecfe98e6c4b6d402ef7a5f6f87b6c4f56495934a62f26f576dde4c27647"
+                },
+                "logLevels": {
+                    "multiadmin": "info",
+                    "multigateway": "info",
+                    "multiorch": "info",
+                    "multipooler": "info",
+                    "pgctld": "info"
+                },
+                "multiorch": {
+                    "cells": [
+                        "az1",
+                        "az2",
+                        "az3"
+                    ],
+                    "replicas": 1,
+                    "resources": {
+                        "limits": {
+                            "memory": "128Mi"
+                        },
+                        "requests": {
+                            "cpu": "50m",
+                            "memory": "64Mi"
+                        }
+                    }
+                },
+                "pools": {
+                    "default": {
+                        "cells": [
+                            "az1",
+                            "az2",
+                            "az3"
+                        ],
+                        "fsGroup": 999,
+                        "multipooler": {
+                            "resources": {
+                                "limits": {
+                                    "memory": "256Mi"
+                                },
+                                "requests": {
+                                    "cpu": "100m",
+                                    "memory": "128Mi"
+                                }
+                            }
+                        },
+                        "postgres": {
+                            "resources": {
+                                "limits": {
+                                    "memory": "512Mi"
+                                },
+                                "requests": {
+                                    "cpu": "100m",
+                                    "memory": "256Mi"
+                                }
+                            }
+                        },
+                        "replicasPerCell": 1,
+                        "storage": {
+                            "class": "multigres-gp3",
+                            "size": "10Gi"
+                        },
+                        "type": "readWrite"
+                    }
+                },
+                "postgresPasswordSecretRef": {
+                    "key": "password",
+                    "name": "multigres-admin-password"
+                },
+                "postgresSuperuser": "postgres",
+                "pvcDeletionPolicy": {
+                    "whenDeleted": "Delete",
+                    "whenScaled": "Delete"
+                },
+                "replicas": 3,
+                "shardName": "0-inf",
+                "tableGroupName": "default",
+                "topologyPruning": {
+                    "enabled": true
+                }
+            },
+            "status": {
+                "cells": [
+                    "az1",
+                    "az2",
+                    "az3"
+                ],
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-11-29T11:43:15Z",
+                        "message": "No shard pod mounts a PVC that is being deleted",
+                        "observedGeneration": 3,
+                        "reason": "NoMountedPVCBeingDeleted",
+                        "status": "False",
+                        "type": "PVCTerminating"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-29T11:50:19Z",
+                        "message": "2/3 pods ready",
+                        "observedGeneration": 3,
+                        "reason": "NotAllPodsReady",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-29T11:43:15Z",
+                        "message": "No PVC is keeping a value that differs from the spec",
+                        "observedGeneration": 3,
+                        "reason": "NoStorageChangeIgnored",
+                        "status": "False",
+                        "type": "StorageSpecIgnored"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-29T11:43:15Z",
+                        "message": "All explicitly configured StorageClasses are present",
+                        "observedGeneration": 3,
+                        "reason": "StorageClassFound",
+                        "status": "True",
+                        "type": "StorageClassValid"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-29T11:50:09Z",
+                        "message": "postures consistent with topology roles",
+                        "observedGeneration": 3,
+                        "reason": "Consistent",
+                        "status": "True",
+                        "type": "PostureConsistent"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-29T11:50:25Z",
+                        "message": "All pods up to date in pool default",
+                        "reason": "PodsUpToDate",
+                        "status": "False",
+                        "type": "RollingUpdate"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-29T11:49:38Z",
+                        "message": "Last full backup completed at 2026-11-29T11:43:36Z",
+                        "observedGeneration": 3,
+                        "reason": "BackupRecent",
+                        "status": "True",
+                        "type": "BackupHealthy"
+                    }
+                ],
+                "lastBackupTime": "2026-11-29T11:43:36Z",
+                "lastBackupType": "full",
+                "message": "PoolsReady: false, OrchReady: true",
+                "observedGeneration": 3,
+                "orchReady": true,
+                "phase": "Progressing",
+                "podPostures": {
+                    "demo-postgres-default-0-inf-pool-default-az1-4b646709-0": "PRIMARY",
+                    "demo-postgres-default-0-inf-pool-default-az2-7166e172-0": "STANDBY"
+                },
+                "podRoles": {
+                    "demo-postgres-default-0-inf-pool-default-az1-4b646709-0": "PRIMARY",
+                    "demo-postgres-default-0-inf-pool-default-az2-7166e172-0": "REPLICA"
+                },
+                "poolsReady": false,
+                "postgresConfig": {
+                    "lastAppliedAt": "2026-11-29T11:43:15Z"
+                },
+                "readyReplicas": 2
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

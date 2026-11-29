@@ -1,0 +1,36 @@
+{
+  "run": "storm-mg-upgrade-c500-pr866head-1",
+  "attempts": 332714,
+  "acked": 332695,
+  "failed": 3,
+  "ambiguous": 16,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 10,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "08:13:37.716",
+  "last_event": "08:27:37.679",
+  "outages": [
+    {
+      "from": "08:17:18.291",
+      "to": "08:17:22.226",
+      "seconds": 3.934764,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "context deadline exceeded": 3,
+    "timeout: context deadline exceeded": 8,
+    "unexpected EOF": 8
+  },
+  "ok_latency_ms": {
+    "p100": 2039,
+    "p50": 6,
+    "p95": 11,
+    "p99": 21
+  }
+}

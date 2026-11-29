@@ -1,0 +1,53 @@
+{
+  "run": "storm-mg-upgrade-c500-pools-base-1",
+  "attempts": 331472,
+  "acked": 330820,
+  "failed": 637,
+  "ambiguous": 15,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 13,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "09:22:36.834",
+  "last_event": "09:36:36.809",
+  "outages": [
+    {
+      "from": "09:24:48.324",
+      "to": "09:24:51.370",
+      "seconds": 3.046708,
+      "errors_in_window": 11,
+      "first_error": "MTF01 planned failover in progress"
+    },
+    {
+      "from": "09:25:46.758",
+      "to": "09:25:49.669",
+      "seconds": 2.911461,
+      "errors_in_window": 633,
+      "first_error": "57P03 database is temporarily unavailable; please retry"
+    },
+    {
+      "from": "09:27:32.555",
+      "to": "09:27:35.941",
+      "seconds": 3.386089,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "57P03 database is temporarily unavailable; please retry": 281,
+    "57P03 no writable primary is currently available": 349,
+    "MTF01 planned failover in progress": 4,
+    "connection refused": 2,
+    "context deadline exceeded": 1,
+    "timeout: context deadline exceeded": 15
+  },
+  "ok_latency_ms": {
+    "p100": 1553,
+    "p50": 5,
+    "p95": 9,
+    "p99": 17
+  }
+}

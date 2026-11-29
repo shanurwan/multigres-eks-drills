@@ -1,0 +1,26 @@
+11:40:49 == 1. fresh default cluster under the PR operator
+11:41:20 operator now localhost/multigres-operator:pr866-head-43988a1
+11:46:25 created and on the new images: Healthy
+  RollingUpdate condition: [{'lastTransitionTime': '2026-11-29T11:46:06Z', 'message': 'All pods up to date in pool default', 'reason': 'PodsUpToDate', 'status': 'False', 'type': 'RollingUpdate'}]
+  owned by multigres-shard-rollout Apply ['.', 'f:lastTransitionTime', 'f:message', 'f:reason', 'f:status', 'f:type']
+  rejected status applies in operator log: 42
+11:46:33 == 2. operator to the merge-base, one image rollout
+11:47:04 operator now localhost/multigres-operator:pr866-base-93b131e
+11:50:33 base rollout: 0 pods not on the old images after 155s
+  RollingUpdate condition: [{'lastTransitionTime': '2026-11-29T11:50:25Z', 'message': 'All pods up to date in pool default', 'reason': 'PodsUpToDate', 'status': 'False', 'type': 'RollingUpdate'}]
+  owned by multigres-shard-rollout Apply ['.', 'f:type']
+  owned by multigres-shard Apply ['.', 'f:lastTransitionTime', 'f:message', 'f:reason', 'f:status', 'f:type']
+  rejected status applies in operator log: 0
+11:50:41 == 3. operator back to the PR
+11:51:13 operator now localhost/multigres-operator:pr866-head-43988a1
+  RollingUpdate condition: [{'lastTransitionTime': '2026-11-29T11:50:25Z', 'message': 'All pods up to date in pool default', 'reason': 'PodsUpToDate', 'status': 'False', 'type': 'RollingUpdate'}]
+  owned by multigres-shard-rollout Apply ['.', 'f:type']
+  owned by multigres-shard Apply ['.', 'f:lastTransitionTime', 'f:message', 'f:reason', 'f:status', 'f:type']
+  rejected status applies in operator log: 48
+11:54:20 == 4. image rollout under the PR
+12:09:45 PR rollout: 6 pods not on the new images after 921s
+  RollingUpdate condition: [{'lastTransitionTime': '2026-11-29T11:50:25Z', 'message': 'All pods up to date in pool default', 'reason': 'PodsUpToDate', 'status': 'False', 'type': 'RollingUpdate'}]
+  owned by multigres-shard-rollout Apply ['.', 'f:type']
+  owned by multigres-shard Apply ['.', 'f:lastTransitionTime', 'f:message', 'f:reason', 'f:status', 'f:type']
+  rejected status applies in operator log: 54
+12:09:57 == repro done
