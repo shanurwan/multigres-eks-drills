@@ -1,0 +1,12 @@
+isolate_target=operator
+isolated_node=ip-10-42-7-79.ap-southeast-2.compute.internal instance=i-039f8f573884d681c hold=720s
+pod "demo-postgres-default-0-inf-pool-default-az1-4b646709-0" deleted from multigres-demo namespace
+isolate 17:24:29.203669118
+rules_in 17:24:29.217281493
+INPUT     6024   446214 ACCEPT     all  --  lo     *       0.0.0.0/0            0.0.0.0/0           
+INPUT       75     9872 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0           
+OUTPUT     6024   446214 ACCEPT     all  --  *      lo      0.0.0.0/0            0.0.0.0/0           
+OUTPUT    12645  1464648 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0           
+FORWARD     6692   894069 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0           
+FORWARD     3793   480034 KUBE-PROXY-FIREWALL  all  --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate NEW /* kubernetes load balancer firewall */
+restored 17:36:29.446332489

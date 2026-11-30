@@ -1,0 +1,38 @@
+{
+  "run": "storm-disk-slow-c500-1",
+  "attempts": 91017,
+  "acked": 90796,
+  "failed": 168,
+  "ambiguous": 53,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "16:32:36.059",
+  "last_event": "16:38:36.026",
+  "outages": [
+    {
+      "from": "16:37:32.863",
+      "to": "16:37:52.735",
+      "seconds": 19.872032,
+      "errors_in_window": 221,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "53300 sorry, too many clients already": 3,
+    "57P03 database is temporarily unavailable; please retry": 85,
+    "57P03 no writable primary is currently available": 61,
+    "context deadline exceeded": 19,
+    "timeout: context deadline exceeded": 53
+  },
+  "ok_latency_ms": {
+    "p100": 1623,
+    "p50": 6,
+    "p95": 97,
+    "p99": 110
+  }
+}

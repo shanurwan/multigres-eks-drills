@@ -1,0 +1,28 @@
+{
+  "run": "storm-node-isolate-c500-opnode-2",
+  "attempts": 523147,
+  "acked": 523141,
+  "failed": 3,
+  "ambiguous": 3,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "17:22:48.735",
+  "last_event": "17:44:48.654",
+  "outages": null,
+  "error_kinds": {
+    "context deadline exceeded": 2,
+    "i/o timeout": 1,
+    "timeout: context deadline exceeded": 3
+  },
+  "ok_latency_ms": {
+    "p100": 201,
+    "p50": 6,
+    "p95": 14,
+    "p99": 27
+  }
+}

@@ -1,0 +1,21 @@
+NAME                                                              READY   STATUS    RESTARTS      AGE     IP             NODE                                             NOMINATED NODE   READINESS GATES
+ackcheck                                                          1/1     Running   0             72m     10.42.36.82    ip-10-42-43-73.ap-southeast-2.compute.internal   <none>           <none>
+auth-6b99d46458-lcmtn                                             1/1     Running   0             71m     10.42.37.118   ip-10-42-43-73.ap-southeast-2.compute.internal   <none>           <none>
+demo-az1-multigateway-8d59bb63-7f76955fc7-l2cwh                   1/1     Running   0             20m     10.42.1.234    ip-10-42-7-79.ap-southeast-2.compute.internal    <none>           <none>
+demo-az2-multigateway-225ffbee-9686d4565-dsfcl                    1/1     Running   0             76m     10.42.34.255   ip-10-42-43-73.ap-southeast-2.compute.internal   <none>           <none>
+demo-az3-multigateway-9d51cd81-597f69b7d9-9dkvw                   1/1     Running   1 (75m ago)   76m     10.42.23.18    ip-10-42-30-27.ap-southeast-2.compute.internal   <none>           <none>
+demo-global-topo-0                                                1/1     Running   0             76m     10.42.17.12    ip-10-42-30-27.ap-southeast-2.compute.internal   <none>           <none>
+demo-global-topo-1                                                1/1     Running   0             7m52s   10.42.10.155   ip-10-42-11-24.ap-southeast-2.compute.internal   <none>           <none>
+demo-global-topo-2                                                1/1     Running   0             76m     10.42.27.138   ip-10-42-30-27.ap-southeast-2.compute.internal   <none>           <none>
+demo-multiadmin-5c7f546fc7-vbjdx                                  1/1     Running   0             76m     10.42.25.41    ip-10-42-30-27.ap-southeast-2.compute.internal   <none>           <none>
+demo-multiadmin-web-7b878b56bd-lpz5b                              1/1     Running   0             20m     10.42.15.103   ip-10-42-7-79.ap-southeast-2.compute.internal    <none>           <none>
+demo-postgres-default-0-inf-multiorch-az1-5175f405-686bfb46qf4h   1/1     Running   0             20m     10.42.1.126    ip-10-42-7-79.ap-southeast-2.compute.internal    <none>           <none>
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-6b5979fhscjk   1/1     Running   0             75m     10.42.45.8     ip-10-42-43-73.ap-southeast-2.compute.internal   <none>           <none>
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-9b555548qz55   1/1     Running   0             75m     10.42.26.74    ip-10-42-30-27.ap-southeast-2.compute.internal   <none>           <none>
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0           3/3     Running   0             7m51s   10.42.10.143   ip-10-42-11-24.ap-southeast-2.compute.internal   <none>           1/1
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0           3/3     Running   0             75m     10.42.46.187   ip-10-42-43-73.ap-southeast-2.compute.internal   <none>           1/1
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           3/3     Running   0             75m     10.42.28.141   ip-10-42-30-27.ap-southeast-2.compute.internal   <none>           1/1
+loadgen                                                           1/1     Running   0             72m     10.42.44.240   ip-10-42-43-73.ap-southeast-2.compute.internal   <none>           <none>
+nodeshell-ip-10-42-11-24                                          1/1     Running   0             71m     10.42.11.24    ip-10-42-11-24.ap-southeast-2.compute.internal   <none>           <none>
+nodeshell-ip-10-42-30-27                                          1/1     Running   0             56m     10.42.30.27    ip-10-42-30-27.ap-southeast-2.compute.internal   <none>           <none>
+nodeshell-ip-10-42-43-73                                          1/1     Running   0             42m     10.42.43.73    ip-10-42-43-73.ap-southeast-2.compute.internal   <none>           <none>

@@ -11,6 +11,13 @@
 #   MG_IMAGE=... PGCTLD_IMAGE=... MULTIADMIN_WEB_IMAGE=... scripts/drill.sh mg-upgrade 1   # newer Multigres images
 #   scripts/drill.sh switchover 1             # a graceful switch-primary on its own
 #   scripts/drill.sh op-upgrade 1             # apply a new operator build over the running one (OP_INSTALL)
+#   scripts/drill.sh disk-stall 1             # freeze the primary's data filesystem for STALL_HOLD s (an EBS I/O stall)
+#   scripts/drill.sh disk-slow 1              # throttle the primary's data volume to SLOW_IOPS / SLOW_BPS for SLOW_HOLD s
+#   scripts/drill.sh node-isolate 1           # drop all network traffic on the primary's node for ISOLATE_HOLD s
+#
+# The three storage drills (../storage) act on the node through a privileged pod (nodeshell-*)
+# that sees the host's root at /host. Each fault undoes itself on the node after its hold,
+# without needing the network, and the script undoes it again on exit.
 #
 # The writer must already run in a zone the drill does not break (scripts/writer.sh).
 # az-partition also starts a second writer inside the cut-off zone (pod ackcheck-iso), writing
@@ -51,7 +58,7 @@ if [[ "$drill" == az-* ]] && [ "$target_zone" = "$writer_zone" ]; then
   echo "the writer runs in $writer_zone, the zone this drill breaks; move it first" >&2; exit 1
 fi
 # Only drills that take the primary's node away need the writer elsewhere.
-if [[ "$drill" =~ ^(node-drain|node-terminate|ng-upgrade)$ ]] && [ "$primary_node" = "$(kubectl -n $ns get pod ackcheck -o jsonpath='{.spec.nodeName}')" ]; then
+if [[ "$drill" =~ ^(node-drain|node-terminate|ng-upgrade|node-isolate)$ ]] && [ "${ISOLATE_TARGET:-primary}" != operator ] && [ "$primary_node" = "$(kubectl -n $ns get pod ackcheck -o jsonpath='{.spec.nodeName}')" ]; then
   echo "the writer shares the primary's node; move it to another zone first" >&2; exit 1
 fi
 kubectl -n $ns get pods -o wide > "$out/pods-before.txt"
@@ -75,7 +82,8 @@ start_epoch=$(date +%s)
   done
 ) > "$out/shard-timeline.txt" 2>&1 &
 observer=$!
-trap 'kill $observer 2>/dev/null || true' EXIT
+undo_fault() { :; }   # the storage drills replace this with their own undo
+trap 'kill $observer 2>/dev/null || true; undo_fault' EXIT
 
 if [ "$drill" = az-partition ]; then
   # A second writer inside the zone that will be cut off, through that zone's own gateway.
@@ -101,6 +109,62 @@ sleep "$fault_at"
 # ---- fault ------------------------------------------------------------------
 nodegroup_for_zone() {
   kubectl get nodes -l "topology.k8s.aws/zone-id=$1" -o jsonpath='{.items[0].metadata.labels.eks\.amazonaws\.com/nodegroup}'
+}
+# A privileged pod on a node, with the host's root filesystem at /host (busybox only provides
+# chroot; every tool used below is the node's own: fsfreeze, findmnt, lsblk, iptables).
+nodeshell() {
+  local node="$1" name="nodeshell-${1%%.*}"
+  if ! kubectl -n $ns get pod "$name" >/dev/null 2>&1; then
+    kubectl apply -f - >/dev/null <<EOF
+apiVersion: v1
+kind: Pod
+metadata: {name: $name, namespace: $ns, labels: {app: nodeshell}}
+spec:
+  nodeName: $node
+  hostPID: true
+  hostNetwork: true
+  restartPolicy: Never
+  tolerations: [{operator: Exists}]
+  containers:
+    - name: sh
+      image: public.ecr.aws/docker/library/busybox:1.36
+      command: ["sleep", "86400"]
+      securityContext: {privileged: true}
+      volumeMounts: [{name: host, mountPath: /host, mountPropagation: HostToContainer}]
+  volumes: [{name: host, hostPath: {path: /}}]
+EOF
+    kubectl -n $ns wait pod/"$name" --for=condition=Ready --timeout=3m >/dev/null
+  fi
+  echo "$name"
+}
+hostsh() { kubectl -n $ns exec "$1" -- chroot /host sh -c "$2"; }
+# The primary's data volume as the node sees it: mount path, block device, MAJ:MIN, pod cgroup.
+primary_volume() {
+  pvc="$(kubectl -n $ns get pod "$primary_pod" -o jsonpath='{.spec.volumes[?(@.persistentVolumeClaim)].persistentVolumeClaim.claimName}' | tr ' ' '\n' | grep '^data-')"
+  pv="$(kubectl -n $ns get pvc "$pvc" -o jsonpath='{.spec.volumeName}')"
+  puid="$(kubectl -n $ns get pod "$primary_pod" -o jsonpath='{.metadata.uid}')"
+  nsp="$(nodeshell "$primary_node")"
+  mnt="/var/lib/kubelet/pods/$puid/volumes/kubernetes.io~csi/$pv/mount"
+  dev="$(hostsh "$nsp" "findmnt -no SOURCE $mnt" | tr -d '\r')"
+  majmin="$(hostsh "$nsp" "lsblk -dno MAJ:MIN $dev" | tr -d ' \r')"
+  cg="$(hostsh "$nsp" "find /sys/fs/cgroup/kubepods.slice -maxdepth 3 -type d -name '*pod${puid//-/_}.slice' | head -1" | tr -d '\r')"
+  ebs="$(kubectl get pv "$pv" -o jsonpath='{.spec.csi.volumeHandle}')"
+  echo "pvc=$pvc pv=$pv ebs=$ebs pod_uid=$puid mount=$mnt device=$dev majmin=$majmin cgroup=$cg" >> "$out/fault.txt"
+}
+# Every 10 s while a storage fault holds: the node, the primary pod, the volume attachment.
+storage_observe() {
+  local until_epoch="$1"
+  while [ "$(date +%s)" -lt "$until_epoch" ]; do
+    { echo "== $(now)"
+      kubectl get nodes --no-headers -L topology.k8s.aws/zone-id 2>&1 | awk '{print $1, $2, $NF}'
+      kubectl -n $ns get pods -o wide --no-headers 2>&1 | awk '/-inf-pool-/{print $1, $2, $3, $5, $7}'
+      kubectl -n $ns get pods -o jsonpath='{range .items[*]}{.metadata.name} deleting={.metadata.deletionTimestamp}{"\n"}{end}' | grep -- '-inf-pool-.*deleting=.' || true
+      kubectl get volumeattachment -o jsonpath='{range .items[*]}{.spec.source.persistentVolumeName} node={.spec.nodeName} attached={.status.attached} detachError={.status.detachError.message}{"\n"}{end}' 2>&1
+      kubectl -n $ns get shard -o jsonpath='{range .items[*].status.conditions[*]}{.type}={.status} {.reason}{"\n"}{end}' 2>&1
+      timeout 20 "$here/scripts/primary.sh" 2>&1
+    } >> "$out/storage-observe.txt" 2>&1 || true   # an observer must never end the drill
+    sleep 10
+  done
 }
 case "$drill" in
   pod-kill)
@@ -503,6 +567,108 @@ YAML
       sleep 10
     done
     log "rollout settled: $(tail -1 "$out/rollout.txt" | cut -d' ' -f2)"
+    ;;
+  disk-stall)
+    # An EBS volume that stops completing I/O (AWS "io-impaired"): the primary's data filesystem
+    # is frozen with fsfreeze, so every write to it blocks while the Postgres processes, the
+    # network and reads from cache keep working. The node thaws it after STALL_HOLD s.
+    hold="${STALL_HOLD:-120}"
+    primary_volume
+    undo_fault() { hostsh "$nsp" "fsfreeze -u $mnt" >/dev/null 2>&1 || true; }
+    log "fault: freeze $primary_pod's data filesystem ($dev) for ${hold}s"
+    hostsh "$nsp" "nohup sh -c 'echo freeze \$(date -u +%T.%N); fsfreeze -f $mnt && echo frozen \$(date -u +%T.%N); sleep $hold; fsfreeze -u $mnt; echo thawed \$(date -u +%T.%N)' > /tmp/drill-$run.fault 2>&1 &"
+    t_fault=$(date +%s)
+    # Proof the freeze holds: a 4 KiB direct write to the volume, started on the node 5 s in.
+    # A write blocked by a freeze cannot be killed, so it runs in the background and logs when
+    # it completes: still pending 5 s later, and done at the thaw, if the freeze held.
+    sleep 5
+    hostsh "$nsp" "nohup sh -c 'echo probe_start \$(date -u +%T.%N); dd if=/dev/zero of=$mnt/.drill-probe bs=4k count=1 oflag=direct 2>/dev/null; echo probe_done \$(date -u +%T.%N)' > /tmp/drill-$run.probe 2>&1 &"
+    sleep 5
+    hostsh "$nsp" "cat /tmp/drill-$run.probe" | sed 's/^/5 s after start: /' | tee -a "$out/fault.txt"
+    storage_observe $(( t_fault + hold + 5 ))
+    hostsh "$nsp" "cat /tmp/drill-$run.probe; rm -f $mnt/.drill-probe" | tee -a "$out/fault.txt"
+    hostsh "$nsp" "cat /tmp/drill-$run.fault" | tee -a "$out/fault.txt"
+    log "thawed"
+    storage_observe $(( $(date +%s) + 60 ))
+    ;;
+  disk-slow)
+    # A degraded volume rather than a stopped one: the primary pod's cgroup is limited to
+    # SLOW_IOPS reads and writes per second and SLOW_BPS bytes per second on its data device
+    # (cgroup v2 io.max), for SLOW_HOLD s. Everything else on the node is untouched.
+    hold="${SLOW_HOLD:-180}"; iops="${SLOW_IOPS:-50}"; bps="${SLOW_BPS:-1048576}"
+    primary_volume
+    hostsh "$nsp" "grep -qw io /sys/fs/cgroup/kubepods.slice/cgroup.subtree_control" \
+      || { log "the io controller is not enabled under kubepods.slice; cannot throttle"; exit 1; }
+    undo_fault() { hostsh "$nsp" "echo '$majmin riops=max wiops=max rbps=max wbps=max' > $cg/io.max" >/dev/null 2>&1 || true; }
+    # Proof the limit holds: the node itself samples the cgroup's io.stat for the device 30 s
+    # before the limit, as it is set, and just before it is removed, so the achieved rate with
+    # and without the limit comes from exact timestamps. The steps run from a script on the node.
+    log "fault: limit $primary_pod's data device ($dev, $majmin) to $iops IOPS and $bps B/s for ${hold}s (after a 30 s baseline)"
+    kubectl -n $ns exec -i "$nsp" -- chroot /host sh -c "cat > /tmp/drill-$run.sh" <<EOF
+st() { echo "io.stat \$1 \$(date -u +%s.%N) \$(grep '^$majmin ' $cg/io.stat)"; }
+st pre; sleep 30; st start
+echo '$majmin riops=$iops wiops=$iops rbps=$bps wbps=$bps' > $cg/io.max && echo "limited \$(date -u +%T.%N) \$(cat $cg/io.max)"
+sleep $hold; st hold_end
+echo '$majmin riops=max wiops=max rbps=max wbps=max' > $cg/io.max; echo "restored \$(date -u +%T.%N) \$(cat $cg/io.max)"
+EOF
+    hostsh "$nsp" "nohup sh /tmp/drill-$run.sh > /tmp/drill-$run.fault 2>&1 &"
+    storage_observe $(( $(date +%s) + 30 + hold + 5 ))
+    hostsh "$nsp" "cat /tmp/drill-$run.fault" | tee -a "$out/fault.txt"
+    log "limit removed"
+    storage_observe $(( $(date +%s) + 60 ))
+    ;;
+  node-isolate)
+    # One node, not a zone, cut off: its own firewall drops everything but loopback, so the
+    # kubelet stops reporting, nothing reaches the pods on it, and its EBS volumes stay attached
+    # and writable (EBS is not on the node's network). A second node in the same zone gives the
+    # pooler somewhere to move with its volume. Held ISOLATE_HOLD s (default 720), longer than
+    # the 300 s NoExecute eviction and the 6 min the attach/detach controller waits before a
+    # forced detach. The node restores its own rules after the hold.
+    hold="${ISOLATE_HOLD:-720}"
+    # ISOLATE_TARGET=operator cuts off the node running the operator instead (refused if the
+    # primary is on it): the control plane fails while the data plane does not.
+    target_node="$primary_node"
+    if [ "${ISOLATE_TARGET:-primary}" = operator ]; then
+      target_node="$(kubectl -n multigres-operator get pods -l control-plane=controller-manager -o jsonpath='{.items[0].spec.nodeName}')"
+      [ "$target_node" != "$primary_node" ] || { log "the operator shares the primary's node; nothing to separate"; exit 1; }
+    fi
+    tzone="$(kubectl get node "$target_node" -o jsonpath='{.metadata.labels.topology\.k8s\.aws/zone-id}')"
+    echo "isolate_target=${ISOLATE_TARGET:-primary}" >> "$out/fault.txt"
+    ng="$(nodegroup_for_zone "$tzone")"
+    if [ "$(kubectl get nodes -l "topology.k8s.aws/zone-id=$tzone" --no-headers | grep -c ' Ready')" -lt 2 ]; then
+      log "setup: a second node in $tzone ($ng to 2)"
+      aws eks update-nodegroup-config --cluster-name "$cluster" --nodegroup-name "$ng" \
+        --scaling-config minSize=1,maxSize=2,desiredSize=2 --query 'update.id' --output text >> "$out/fault.txt"
+      until [ "$(kubectl get nodes -l "topology.k8s.aws/zone-id=$tzone" --no-headers 2>/dev/null | grep -c ' Ready')" -ge 2 ]; do sleep 10; done
+      log "setup: 2 Ready nodes in $tzone"
+    fi
+    kubectl get pods -A -o wide --field-selector spec.nodeName="$target_node" > "$out/pods-on-isolated-node.txt"
+    if [ "$target_node" = "$primary_node" ]; then primary_volume; else nsp="$(nodeshell "$target_node")"; fi
+    rules="iptables -w -I FORWARD 1 -j DROP; iptables -w -I OUTPUT 1 -j DROP; iptables -w -I OUTPUT 1 -o lo -j ACCEPT; iptables -w -I INPUT 1 -j DROP; iptables -w -I INPUT 1 -i lo -j ACCEPT"
+    unrules="iptables -w -D INPUT -i lo -j ACCEPT; iptables -w -D INPUT -j DROP; iptables -w -D OUTPUT -o lo -j ACCEPT; iptables -w -D OUTPUT -j DROP; iptables -w -D FORWARD -j DROP"
+    iid="$(kubectl get node "$target_node" -o jsonpath='{.spec.providerID}' | awk -F/ '{print $NF}')"
+    echo "isolated_node=$target_node instance=$iid hold=${hold}s" >> "$out/fault.txt"
+    log "fault: isolate node $target_node ($iid) for ${hold}s"
+    # The exec cannot return once the rules are in, so it is started in the background and killed.
+    hostsh "$nsp" "nohup sh -c 'echo isolate \$(date -u +%T.%N); $rules; echo rules_in \$(date -u +%T.%N); sleep $hold; for c in INPUT OUTPUT FORWARD; do iptables -w -nvx -L \$c | sed -n 3,4p | sed \"s/^/\$c /\"; done; $unrules; echo restored \$(date -u +%T.%N)' > /tmp/drill-$run.fault 2>&1 &" &
+    ex=$!; sleep 5; kill $ex 2>/dev/null || true
+    t_iso=$(date +%s)
+    if [ -n "${ISOLATE_DELETE_STANDBY:-}" ]; then
+      # A second, ordinary event while the node is cut off: a standby pooler pod is deleted 60 s
+      # in. Pooler pods are created by the operator, so this shows how long the shard waits.
+      sleep 60
+      sb="$("$here/scripts/primary.sh" | awk -v n="$target_node" '$4=="standby" && $3!=n {print $2; exit}')"
+      log "also: delete standby pod $sb"
+      kubectl -n $ns delete pod "$sb" --wait=false >> "$out/fault.txt" 2>&1
+    fi
+    storage_observe $(( t_iso + hold + 10 ))
+    log "hold over; waiting for $target_node to be Ready (up to 5 min)"
+    kubectl wait node "$target_node" --for=condition=Ready --timeout=5m >/dev/null 2>&1 \
+      && log "$target_node Ready again" \
+      || { log "WARNING: $target_node not Ready after 5 min; terminating $iid"; aws ec2 terminate-instances --instance-ids "$iid" >/dev/null; }
+    hostsh "$nsp" "cat /tmp/drill-$run.fault" >> "$out/fault.txt" 2>&1 || true
+    storage_observe $(( $(date +%s) + 180 ))
+    # The second node stays: scaling the group back down lets EKS pick which node to drain.
     ;;
   switchover)
     # A planned switchover on its own: what a node drain or rolling restart asks multiorch for.

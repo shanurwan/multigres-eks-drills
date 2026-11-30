@@ -1,0 +1,34 @@
+{
+  "run": "storm-disk-stall-c500-1",
+  "attempts": 136059,
+  "acked": 135987,
+  "failed": 0,
+  "ambiguous": 72,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 45,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "16:08:04.533",
+  "last_event": "16:14:04.508",
+  "outages": [
+    {
+      "from": "16:09:37.845",
+      "to": "16:09:56.955",
+      "seconds": 19.109265,
+      "errors_in_window": 72,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "timeout: context deadline exceeded": 72
+  },
+  "ok_latency_ms": {
+    "p100": 1060,
+    "p50": 5,
+    "p95": 9,
+    "p99": 16
+  }
+}

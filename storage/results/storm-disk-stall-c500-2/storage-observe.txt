@@ -1,0 +1,104 @@
+== 2026-11-30T16:20:57.254Z
+ip-10-42-11-24.ap-southeast-2.compute.internal Ready apse2-az1
+ip-10-42-30-27.ap-southeast-2.compute.internal Ready apse2-az3
+ip-10-42-43-73.ap-southeast-2.compute.internal Ready apse2-az2
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running 20m ip-10-42-11-24.ap-southeast-2.compute.internal
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running 20m ip-10-42-43-73.ap-southeast-2.compute.internal
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 2/3 Running 20m ip-10-42-30-27.ap-southeast-2.compute.internal
+pvc-7137ee41-6703-472b-b373-9a7b3247e83e node=ip-10-42-30-27.ap-southeast-2.compute.internal attached=true detachError=
+pvc-3d7463da-459a-4692-9dd9-3a88cad0e473 node=ip-10-42-11-24.ap-southeast-2.compute.internal attached=true detachError=
+pvc-b1e59f5e-a5a9-45d9-9ac6-7cd1bd28cea5 node=ip-10-42-30-27.ap-southeast-2.compute.internal attached=true detachError=
+pvc-97c52e52-f5bd-442b-88c4-2a421d29feb2 node=ip-10-42-43-73.ap-southeast-2.compute.internal attached=true detachError=
+pvc-c729d455-8b80-4f2f-b528-790e59024fdc node=ip-10-42-11-24.ap-southeast-2.compute.internal attached=true detachError=
+pvc-b4da7322-45a6-4622-80cd-0ccbdf6f54fb node=ip-10-42-30-27.ap-southeast-2.compute.internal attached=true detachError=
+PVCTerminating=False NoMountedPVCBeingDeleted
+Available=False NotAllPodsReady
+StorageSpecIgnored=False NoStorageChangeIgnored
+StorageClassValid=True StorageClassFound
+PostureConsistent=Unknown ObservationIncomplete
+RollingUpdate=False PodsUpToDate
+BackupHealthy=True BackupRecent
+== 2026-11-30T16:21:47.280Z
+ip-10-42-11-24.ap-southeast-2.compute.internal Ready apse2-az1
+ip-10-42-30-27.ap-southeast-2.compute.internal Ready apse2-az3
+ip-10-42-43-73.ap-southeast-2.compute.internal Ready apse2-az2
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running 21m ip-10-42-11-24.ap-southeast-2.compute.internal
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running 21m ip-10-42-43-73.ap-southeast-2.compute.internal
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 2/3 Running 21m ip-10-42-30-27.ap-southeast-2.compute.internal
+pvc-7137ee41-6703-472b-b373-9a7b3247e83e node=ip-10-42-30-27.ap-southeast-2.compute.internal attached=true detachError=
+pvc-3d7463da-459a-4692-9dd9-3a88cad0e473 node=ip-10-42-11-24.ap-southeast-2.compute.internal attached=true detachError=
+pvc-b1e59f5e-a5a9-45d9-9ac6-7cd1bd28cea5 node=ip-10-42-30-27.ap-southeast-2.compute.internal attached=true detachError=
+pvc-97c52e52-f5bd-442b-88c4-2a421d29feb2 node=ip-10-42-43-73.ap-southeast-2.compute.internal attached=true detachError=
+pvc-c729d455-8b80-4f2f-b528-790e59024fdc node=ip-10-42-11-24.ap-southeast-2.compute.internal attached=true detachError=
+pvc-b4da7322-45a6-4622-80cd-0ccbdf6f54fb node=ip-10-42-30-27.ap-southeast-2.compute.internal attached=true detachError=
+PVCTerminating=False NoMountedPVCBeingDeleted
+Available=False NotAllPodsReady
+StorageSpecIgnored=False NoStorageChangeIgnored
+StorageClassValid=True StorageClassFound
+PostureConsistent=Unknown ObservationIncomplete
+RollingUpdate=False PodsUpToDate
+BackupHealthy=True BackupRecent
+Unable to connect to the server: getting credentials: exec: executable aws failed with exit code 143
+== 2026-11-30T16:22:35.478Z
+ip-10-42-11-24.ap-southeast-2.compute.internal Ready apse2-az1
+ip-10-42-30-27.ap-southeast-2.compute.internal Ready apse2-az3
+ip-10-42-43-73.ap-southeast-2.compute.internal Ready apse2-az2
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running 21m ip-10-42-11-24.ap-southeast-2.compute.internal
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running 21m ip-10-42-43-73.ap-southeast-2.compute.internal
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 2/3 Running 21m ip-10-42-30-27.ap-southeast-2.compute.internal
+pvc-7137ee41-6703-472b-b373-9a7b3247e83e node=ip-10-42-30-27.ap-southeast-2.compute.internal attached=true detachError=
+pvc-3d7463da-459a-4692-9dd9-3a88cad0e473 node=ip-10-42-11-24.ap-southeast-2.compute.internal attached=true detachError=
+pvc-b1e59f5e-a5a9-45d9-9ac6-7cd1bd28cea5 node=ip-10-42-30-27.ap-southeast-2.compute.internal attached=true detachError=
+pvc-97c52e52-f5bd-442b-88c4-2a421d29feb2 node=ip-10-42-43-73.ap-southeast-2.compute.internal attached=true detachError=
+pvc-c729d455-8b80-4f2f-b528-790e59024fdc node=ip-10-42-11-24.ap-southeast-2.compute.internal attached=true detachError=
+pvc-b4da7322-45a6-4622-80cd-0ccbdf6f54fb node=ip-10-42-30-27.ap-southeast-2.compute.internal attached=true detachError=
+PVCTerminating=False NoMountedPVCBeingDeleted
+Available=True AllPodsReady
+StorageSpecIgnored=False NoStorageChangeIgnored
+StorageClassValid=True StorageClassFound
+PostureConsistent=True Consistent
+RollingUpdate=False PodsUpToDate
+BackupHealthy=True BackupRecent
+Unable to connect to the server: getting credentials: exec: executable aws failed with exit code 143
+== 2026-11-30T16:23:33.054Z
+ip-10-42-11-24.ap-southeast-2.compute.internal Ready apse2-az1
+ip-10-42-30-27.ap-southeast-2.compute.internal Ready apse2-az3
+ip-10-42-43-73.ap-southeast-2.compute.internal Ready apse2-az2
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running 22m ip-10-42-11-24.ap-southeast-2.compute.internal
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running 22m ip-10-42-43-73.ap-southeast-2.compute.internal
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running 22m ip-10-42-30-27.ap-southeast-2.compute.internal
+pvc-7137ee41-6703-472b-b373-9a7b3247e83e node=ip-10-42-30-27.ap-southeast-2.compute.internal attached=true detachError=
+pvc-3d7463da-459a-4692-9dd9-3a88cad0e473 node=ip-10-42-11-24.ap-southeast-2.compute.internal attached=true detachError=
+pvc-b1e59f5e-a5a9-45d9-9ac6-7cd1bd28cea5 node=ip-10-42-30-27.ap-southeast-2.compute.internal attached=true detachError=
+pvc-97c52e52-f5bd-442b-88c4-2a421d29feb2 node=ip-10-42-43-73.ap-southeast-2.compute.internal attached=true detachError=
+pvc-c729d455-8b80-4f2f-b528-790e59024fdc node=ip-10-42-11-24.ap-southeast-2.compute.internal attached=true detachError=
+pvc-b4da7322-45a6-4622-80cd-0ccbdf6f54fb node=ip-10-42-30-27.ap-southeast-2.compute.internal attached=true detachError=
+PVCTerminating=False NoMountedPVCBeingDeleted
+Available=True AllPodsReady
+StorageSpecIgnored=False NoStorageChangeIgnored
+StorageClassValid=True StorageClassFound
+PostureConsistent=True Consistent
+RollingUpdate=False PodsUpToDate
+BackupHealthy=True BackupRecent
+Unable to connect to the server: getting credentials: exec: executable aws failed with exit code 143
+== 2026-11-30T16:24:22.652Z
+ip-10-42-11-24.ap-southeast-2.compute.internal Ready apse2-az1
+ip-10-42-30-27.ap-southeast-2.compute.internal Ready apse2-az3
+ip-10-42-43-73.ap-southeast-2.compute.internal Ready apse2-az2
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running 23m ip-10-42-11-24.ap-southeast-2.compute.internal
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running 23m ip-10-42-43-73.ap-southeast-2.compute.internal
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running 23m ip-10-42-30-27.ap-southeast-2.compute.internal
+pvc-7137ee41-6703-472b-b373-9a7b3247e83e node=ip-10-42-30-27.ap-southeast-2.compute.internal attached=true detachError=
+pvc-3d7463da-459a-4692-9dd9-3a88cad0e473 node=ip-10-42-11-24.ap-southeast-2.compute.internal attached=true detachError=
+pvc-b1e59f5e-a5a9-45d9-9ac6-7cd1bd28cea5 node=ip-10-42-30-27.ap-southeast-2.compute.internal attached=true detachError=
+pvc-97c52e52-f5bd-442b-88c4-2a421d29feb2 node=ip-10-42-43-73.ap-southeast-2.compute.internal attached=true detachError=
+pvc-c729d455-8b80-4f2f-b528-790e59024fdc node=ip-10-42-11-24.ap-southeast-2.compute.internal attached=true detachError=
+pvc-b4da7322-45a6-4622-80cd-0ccbdf6f54fb node=ip-10-42-30-27.ap-southeast-2.compute.internal attached=true detachError=
+PVCTerminating=False NoMountedPVCBeingDeleted
+Available=True AllPodsReady
+StorageSpecIgnored=False NoStorageChangeIgnored
+StorageClassValid=True StorageClassFound
+PostureConsistent=True Consistent
+RollingUpdate=False PodsUpToDate
+BackupHealthy=True BackupRecent
+Unable to connect to the server: getting credentials: exec: executable aws failed with exit code 143

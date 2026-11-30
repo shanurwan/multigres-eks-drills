@@ -1,0 +1,7 @@
+2026-11-30T16:32:30.690Z writer start (6m)
+2026-11-30T16:34:59.200Z fault: limit demo-postgres-default-0-inf-pool-default-az2-7166e172-0's data device (/dev/nvme1n1, 259:4) to 50 IOPS and 1048576 B/s for 180s
+2026-11-30T16:38:48.740Z limit removed
+2026-11-30T16:40:26.412Z waiting for the writer to finish
+2026-11-30T16:40:30.290Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-11-30T16:40:34.171Z shard Healthy
+2026-11-30T16:44:04.708Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/storage/results/storm-disk-slow-c500-1

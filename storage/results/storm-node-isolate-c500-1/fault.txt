@@ -1,0 +1,11 @@
+pvc=data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 pv=pvc-c729d455-8b80-4f2f-b528-790e59024fdc ebs=vol-0c1661d82be08c3fd pod_uid=885da79c-4c6e-4283-a990-97b7e755785d mount=/var/lib/kubelet/pods/885da79c-4c6e-4283-a990-97b7e755785d/volumes/kubernetes.io~csi/pvc-c729d455-8b80-4f2f-b528-790e59024fdc/mount device=/dev/nvme2n1 majmin=259:5 cgroup=/sys/fs/cgroup/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod885da79c_4c6e_4283_a990_97b7e755785d.slice
+isolated_node=ip-10-42-11-24.ap-southeast-2.compute.internal instance=i-03ebc8443b3b94955 hold=720s
+isolate 16:50:28.919021504
+rules_in 16:50:28.997281871
+INPUT     6006   445266 ACCEPT     all  --  lo     *       0.0.0.0/0            0.0.0.0/0           
+INPUT       92    10196 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0           
+OUTPUT     6006   445266 ACCEPT     all  --  *      lo      0.0.0.0/0            0.0.0.0/0           
+OUTPUT    17813  1708334 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0           
+FORWARD    15014  1727053 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0           
+FORWARD    12083  1166266 KUBE-PROXY-FIREWALL  all  --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate NEW /* kubernetes load balancer firewall */
+restored 17:02:29.224331064

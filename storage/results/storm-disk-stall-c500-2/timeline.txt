@@ -1,0 +1,7 @@
+2026-11-30T16:18:47.926Z writer start (6m)
+2026-11-30T16:20:33.499Z fault: freeze demo-postgres-default-0-inf-pool-default-az3-97695bdb-0's data filesystem (/dev/nvme3n1) for 120s
+2026-11-30T16:23:32.762Z thawed
+2026-11-30T16:25:11.342Z waiting for the writer to finish
+2026-11-30T16:25:15.266Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-11-30T16:25:19.194Z shard Healthy
+2026-11-30T16:28:57.182Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/storage/results/storm-disk-stall-c500-2

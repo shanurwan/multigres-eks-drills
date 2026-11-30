@@ -1,0 +1,3 @@
+2026-11-30T16:08:00.362Z writer start (6m)
+2026-11-30T16:09:33.306Z fault: freeze demo-postgres-default-0-inf-pool-default-az1-4b646709-0's data filesystem (/dev/nvme2n1) for 120s
+2026-11-30T16:16:32.190Z collected by hand after the script exited (observer timeout under set -e)

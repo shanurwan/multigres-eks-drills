@@ -1,0 +1,36 @@
+{
+  "run": "storm-node-isolate-c500-1",
+  "attempts": 514748,
+  "acked": 514655,
+  "failed": 85,
+  "ambiguous": 8,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 1,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "16:48:44.336",
+  "last_event": "17:10:44.305",
+  "outages": [
+    {
+      "from": "16:50:28.936",
+      "to": "16:50:50.941",
+      "seconds": 22.005025,
+      "errors_in_window": 81,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "context deadline exceeded": 73,
+    "i/o timeout": 12,
+    "timeout: context deadline exceeded": 8
+  },
+  "ok_latency_ms": {
+    "p100": 274,
+    "p50": 6,
+    "p95": 14,
+    "p99": 26
+  }
+}

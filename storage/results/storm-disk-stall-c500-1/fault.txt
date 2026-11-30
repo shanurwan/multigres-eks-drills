@@ -1,0 +1,5 @@
+pvc=data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 pv=pvc-c729d455-8b80-4f2f-b528-790e59024fdc ebs=vol-0c1661d82be08c3fd pod_uid=885da79c-4c6e-4283-a990-97b7e755785d mount=/var/lib/kubelet/pods/885da79c-4c6e-4283-a990-97b7e755785d/volumes/kubernetes.io~csi/pvc-c729d455-8b80-4f2f-b528-790e59024fdc/mount device=/dev/nvme2n1 majmin=259:5 cgroup=/sys/fs/cgroup/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod885da79c_4c6e_4283_a990_97b7e755785d.slice
+probe_exit=124
+freeze 16:09:37.816488327
+frozen 16:09:37.931383172
+thawed 16:11:37.961605155
