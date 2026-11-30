@@ -1,0 +1,9 @@
+primary=demo-postgres-default-0-inf-pool-default-az2-7166e172-0 victim=demo-postgres-default-0-inf-pool-default-az1-4b646709-0 pvc=data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 pv=pvc-c729d455-8b80-4f2f-b528-790e59024fdc ebs=vol-0c1661d82be08c3fd
+pvc_uid=c729d455-8b80-4f2f-b528-790e59024fdc pod_uid=68cbb6e4-3aad-4b3a-8dd6-ff00b146c56c
+reclaim_policy=Delete
+pvcDeletionPolicy={"whenDeleted":"Delete","whenScaled":"Delete"}
+new_pv=pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c new_ebs=vol-036316f740e902d61
+old_pv_still_exists=0
+old_ebs_state=
+An error occurred (InvalidVolume.NotFound) when calling the DescribeVolumes operation: The volume 'vol-0c1661d82be08c3fd' does not exist.
+bound_s=6 ready_s=72 streaming_s=79 healthy_s=82

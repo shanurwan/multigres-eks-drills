@@ -1,0 +1,10 @@
+2026-11-30T18:34:59.043Z primary demo-postgres-default-0-inf-pool-default-az2-7166e172-0; image ghcr.io/multigres/pgctld@sha256:936c63e2967e07ab2b2ff8218ea8a848db21d4dd3b0cc2b60ddb6dcd7bf119a8; target end of archive
+2026-11-30T18:35:15.753Z restore pod ready on ip-10-42-7-79.ap-southeast-2.compute.internal
+2026-11-30T18:35:24.367Z pgbackrest restore start
+2026-11-30T18:35:40.662Z pgbackrest restore done
+2026-11-30T18:35:44.551Z postgres started (recovery)
+2026-11-30T18:36:13.997Z recovery done, promoted
+2026-11-30T18:36:18.071Z newest restored write 2026-11-30 18:33:23.829814+00; comparing at 2026-11-30 18:33:23.829814+00
+2026-11-30T18:36:29.624Z snapshots taken
+2026-11-30T18:36:40.594Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/restore-check/results/archive-outage-2-restore
+2026-11-30T18:36:54.745Z compare re-run with python (python3 is not on PATH on Windows); restore and snapshots unchanged

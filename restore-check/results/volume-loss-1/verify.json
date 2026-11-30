@@ -1,0 +1,24 @@
+{
+  "run": "volume-loss-1",
+  "attempts": 239931,
+  "acked": 239931,
+  "failed": 0,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "17:51:06.688",
+  "last_event": "18:01:06.661",
+  "outages": null,
+  "error_kinds": {},
+  "ok_latency_ms": {
+    "p100": 57,
+    "p50": 5,
+    "p95": 6,
+    "p99": 10
+  }
+}

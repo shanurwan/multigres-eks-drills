@@ -1,0 +1,2 @@
+az3_p-08de2cdd|streaming|quorum|00:00:00.001978
+az1_p-3c7ba9d3|streaming|quorum|00:00:00.002019

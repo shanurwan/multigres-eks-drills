@@ -1,0 +1,2 @@
+persistentvolumeclaim "data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0" deleted from multigres-demo namespace
+pod "demo-postgres-default-0-inf-pool-default-az1-4b646709-0" deleted from multigres-demo namespace

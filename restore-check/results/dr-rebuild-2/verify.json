@@ -1,0 +1,61 @@
+{
+  "run": "dr-rebuild-2",
+  "attempts": 168306,
+  "acked": 140728,
+  "failed": 27570,
+  "ambiguous": 8,
+  "lost_acked": 102381,
+  "lost_acked_sample": [
+    "3/1",
+    "5/1",
+    "3/2",
+    "6/1",
+    "5/2",
+    "1/1",
+    "2/1",
+    "4/1",
+    "0/1",
+    "7/1",
+    "6/2",
+    "1/2",
+    "5/3",
+    "3/3",
+    "4/2",
+    "0/2",
+    "2/2",
+    "7/2",
+    "6/3",
+    "1/3"
+  ],
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "18:53:49.320",
+  "last_event": "19:01:49.284",
+  "outages": [
+    {
+      "from": "18:58:05.315",
+      "to": "19:00:11.739",
+      "seconds": 126.423725,
+      "errors_in_window": 27578,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "57P03 no writable primary is currently available": 1528,
+    "connection refused": 1799,
+    "context deadline exceeded": 180,
+    "i/o timeout": 31,
+    "no such host": 24032,
+    "timeout: context deadline exceeded": 8
+  },
+  "ok_latency_ms": {
+    "p100": 445,
+    "p50": 5,
+    "p95": 7,
+    "p99": 12
+  }
+}

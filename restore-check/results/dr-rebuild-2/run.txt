@@ -1,0 +1,5 @@
+cluster_uid=febc7c00-9970-40f0-adca-f221089e8179 keyPrefix=multigres-demo
+pvcDeletionPolicy={"whenDeleted":"Delete","whenScaled":"Delete"}
+default_backup_key_prefix_annotation=clusters/febc7c00-9970-40f0-adca-f221089e8179
+evidence_objects=119
+new_cluster_uid=dc0b9838-22fb-4e3c-82b7-213ad71deba7 keyPrefix=multigres-demo

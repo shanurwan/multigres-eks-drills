@@ -1,0 +1,6 @@
+2026-11-30T18:08:23.493Z load started (supafirehose 200 writes/s, drill writer 50/s, 25 min)
+2026-11-30T18:10:30.897Z fault: Deny s3:PutObject on the backup bucket added to role multigres-lab-backup for 600s
+2026-11-30T18:20:34.693Z fixed: Deny removed
+2026-11-30T18:21:49.502Z backlog archived 75s after the fix
+2026-11-30T18:22:03.194Z waiting for the writer to finish
+2026-11-30T18:34:09.269Z restore of the latest archived state

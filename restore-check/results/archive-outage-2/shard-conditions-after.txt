@@ -1,0 +1,7 @@
+PVCTerminating=False NoMountedPVCBeingDeleted: No shard pod mounts a PVC that is being deleted
+Available=True AllPodsReady: All 3 pods are ready
+StorageSpecIgnored=False NoStorageChangeIgnored: No PVC is keeping a value that differs from the spec
+StorageClassValid=True StorageClassFound: All explicitly configured StorageClasses are present
+PostureConsistent=True Consistent: postures consistent with topology roles
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default
+BackupHealthy=True BackupRecent: Last full backup completed at 2026-11-30T16:01:22Z

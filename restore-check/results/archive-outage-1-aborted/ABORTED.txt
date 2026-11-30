@@ -1,0 +1,1 @@
+Aborted: the deny policy was not applied (the AWS CLI could not read the policy file's path). The load ran about 1 minute with no fault. Kept for the record.

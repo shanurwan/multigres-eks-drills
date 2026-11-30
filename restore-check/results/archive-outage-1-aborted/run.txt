@@ -1,0 +1,1 @@
+primary=demo-postgres-default-0-inf-pool-default-az2-7166e172-0 bucket=<bucket> role=multigres-lab-backup outage=600s

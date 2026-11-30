@@ -1,0 +1,8 @@
+NAME                           READY   STATUS    RESTARTS   AGE
+pod/ackcheck                   1/1     Running   0          174m
+pod/auth-6b99d46458-lcmtn      1/1     Running   0          173m
+pod/loadgen                    1/1     Running   0          174m
+pod/nodeshell-ip-10-42-11-24   1/1     Running   0          173m
+pod/nodeshell-ip-10-42-30-27   1/1     Running   0          158m
+pod/nodeshell-ip-10-42-43-73   1/1     Running   0          144m
+pod/nodeshell-ip-10-42-7-79    1/1     Running   0          94m

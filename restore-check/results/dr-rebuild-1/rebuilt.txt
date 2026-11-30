@@ -1,0 +1,10 @@
+ackcheck dr-rebuild-1 17401 -131645057381 0 0
+ackcheck storm-disk-stall-c500-1 136032 -226073088754 136032 -226073088754
+ackcheck storm-disk-stall-c500-2 22070 -9442157543 22070 -9442157543
+newest_ackcheck_row 2026-11-30 18:45:52.07963+00
+rows_after_target_plus_1s 17441
+supafirehose_users 202645 202672
+auth_users 200
+auth_sessions 200 200
+auth_refresh_tokens 200 200
+database_size_bytes 67390611

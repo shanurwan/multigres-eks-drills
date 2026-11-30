@@ -1,0 +1,191 @@
+== 2026-11-30T17:51:02.469Z shard=Healthy
+Bound   pvc-c729d455-8b80-4f2f-b528-790e59024fdc   c729d455-8b80-4f2f-b528-790e59024fdc   <none>
+Running   true,true   68cbb6e4-3aad-4b3a-8dd6-ff00b146c56c   ip-10-42-11-24.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002684
+az1_p-3c7ba9d3 streaming quorum 00:00:00.002584
+== 2026-11-30T17:51:21.154Z shard=Healthy
+Bound   pvc-c729d455-8b80-4f2f-b528-790e59024fdc   c729d455-8b80-4f2f-b528-790e59024fdc   <none>
+Running   true,true   68cbb6e4-3aad-4b3a-8dd6-ff00b146c56c   ip-10-42-11-24.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002859
+az1_p-3c7ba9d3 streaming quorum 00:00:00.00213
+== 2026-11-30T17:51:39.390Z shard=Healthy
+Bound   pvc-c729d455-8b80-4f2f-b528-790e59024fdc   c729d455-8b80-4f2f-b528-790e59024fdc   <none>
+Running   true,true   68cbb6e4-3aad-4b3a-8dd6-ff00b146c56c   ip-10-42-11-24.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.001921
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001673
+== 2026-11-30T17:51:57.479Z shard=Healthy
+Bound   pvc-c729d455-8b80-4f2f-b528-790e59024fdc   c729d455-8b80-4f2f-b528-790e59024fdc   <none>
+Running   true,true   68cbb6e4-3aad-4b3a-8dd6-ff00b146c56c   ip-10-42-11-24.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002023
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001743
+== 2026-11-30T17:52:15.484Z shard=Progressing
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Pending   false,false   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002191
+== 2026-11-30T17:52:33.606Z shard=Progressing
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Pending   false,false   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.001966
+== 2026-11-30T17:52:51.743Z shard=Progressing
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002048
+== 2026-11-30T17:53:09.881Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002285
+== 2026-11-30T17:53:27.953Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.00186
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001035
+== 2026-11-30T17:53:46.144Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.001908
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001795
+== 2026-11-30T17:54:04.083Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002295
+az1_p-3c7ba9d3 streaming quorum 00:00:00.002292
+== 2026-11-30T17:54:22.176Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002269
+az1_p-3c7ba9d3 streaming quorum 00:00:00.002173
+== 2026-11-30T17:54:40.583Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.00193
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001678
+== 2026-11-30T17:54:59.154Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002551
+az1_p-3c7ba9d3 streaming quorum 00:00:00.002139
+== 2026-11-30T17:55:17.792Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002483
+az1_p-3c7ba9d3 streaming quorum 
+== 2026-11-30T17:55:35.883Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002267
+az1_p-3c7ba9d3 streaming quorum 00:00:00.002342
+== 2026-11-30T17:55:54.621Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001923
+== 2026-11-30T17:56:12.862Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.001996
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001817
+== 2026-11-30T17:56:31.138Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.001898
+az1_p-3c7ba9d3 streaming quorum 
+== 2026-11-30T17:56:49.584Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.00327
+az1_p-3c7ba9d3 streaming quorum 00:00:00.002305
+== 2026-11-30T17:57:07.783Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.001986
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001697
+== 2026-11-30T17:57:25.622Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002077
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001926
+== 2026-11-30T17:57:43.580Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.00228
+az1_p-3c7ba9d3 streaming quorum 00:00:00.002119
+== 2026-11-30T17:58:01.501Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002556
+az1_p-3c7ba9d3 streaming quorum 00:00:00.002005
+== 2026-11-30T17:58:19.264Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002238
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001636
+== 2026-11-30T17:58:37.254Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002397
+az1_p-3c7ba9d3 streaming quorum 00:00:00.0021
+== 2026-11-30T17:58:55.177Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002221
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001917
+== 2026-11-30T17:59:13.194Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002603
+az1_p-3c7ba9d3 streaming quorum 00:00:00.002296
+== 2026-11-30T17:59:31.718Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002008
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001482
+== 2026-11-30T17:59:50.149Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.00208
+az1_p-3c7ba9d3 streaming quorum 00:00:00.002061
+== 2026-11-30T18:00:08.917Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002716
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001575
+== 2026-11-30T18:00:27.198Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002119
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001874
+== 2026-11-30T18:00:45.290Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002189
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001975
+== 2026-11-30T18:01:04.028Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002374
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001606
+== 2026-11-30T18:01:22.231Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.00259
+az1_p-3c7ba9d3 streaming quorum 00:00:00.003025
+== 2026-11-30T18:01:40.606Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002536
+az1_p-3c7ba9d3 streaming quorum 00:00:00.002134
+== 2026-11-30T18:01:59.097Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002081
+az1_p-3c7ba9d3 streaming quorum 00:00:00.00144
+== 2026-11-30T18:02:17.563Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002691
+az1_p-3c7ba9d3 streaming quorum 00:00:00.001473
+== 2026-11-30T18:02:36.118Z shard=Healthy
+Bound   pvc-005de7d3-ae1b-48ae-a733-f74c94f8e98c   005de7d3-ae1b-48ae-a733-f74c94f8e98c   <none>
+Running   true,true   f55d8375-43c4-4de4-84d3-0f63b7557b46   ip-10-42-7-79.ap-southeast-2.compute.internal
+az3_p-08de2cdd streaming quorum 00:00:00.002502
+az1_p-3c7ba9d3 streaming quorum 00:00:00.002295
