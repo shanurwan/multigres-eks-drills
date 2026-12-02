@@ -6,4 +6,4 @@
 2026-11-30T19:00:16.327Z MultigresCluster Healthy after 135s from the loss
 2026-11-30T19:00:26.183Z first write through the gateway after 145s from the loss
 2026-11-30T19:01:54.881Z verify failed
-2026-11-30T19:03:49.417Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/restore-check/results/dr-rebuild-2
+2026-11-30T19:03:49.417Z done: restore-check/results/dr-rebuild-2

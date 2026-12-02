@@ -4,4 +4,4 @@
 2026-11-29T07:53:08.969Z waiting for the writer to finish
 2026-11-29T08:01:23.488Z writer finished; waiting for the shard to be Healthy (up to 15 min)
 2026-11-29T08:01:27.268Z shard Healthy
-2026-11-29T08:04:45.850Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/day2-operations/results/storm-mg-upgrade-c500-pr866base-1
+2026-11-29T08:04:45.850Z done: day2-operations/results/storm-mg-upgrade-c500-pr866base-1

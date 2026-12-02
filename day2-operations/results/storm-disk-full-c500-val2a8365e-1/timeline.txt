@@ -6,4 +6,4 @@
 2026-11-28T15:07:00.969Z writer finished; waiting for the shard to be Healthy (up to 15 min)
 2026-11-28T15:07:05.164Z shard Healthy
 2026-11-28T15:07:23.599Z fill file removed
-2026-11-28T15:10:54.669Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/day2-operations/results/storm-disk-full-c500-val2a8365e-1
+2026-11-28T15:10:54.669Z done: day2-operations/results/storm-disk-full-c500-val2a8365e-1

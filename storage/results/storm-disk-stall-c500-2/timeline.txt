@@ -4,4 +4,4 @@
 2026-11-30T16:25:11.342Z waiting for the writer to finish
 2026-11-30T16:25:15.266Z writer finished; waiting for the shard to be Healthy (up to 15 min)
 2026-11-30T16:25:19.194Z shard Healthy
-2026-11-30T16:28:57.182Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/storage/results/storm-disk-stall-c500-2
+2026-11-30T16:28:57.182Z done: storage/results/storm-disk-stall-c500-2

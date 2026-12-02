@@ -6,5 +6,5 @@
 2026-11-30T18:36:13.997Z recovery done, promoted
 2026-11-30T18:36:18.071Z newest restored write 2026-11-30 18:33:23.829814+00; comparing at 2026-11-30 18:33:23.829814+00
 2026-11-30T18:36:29.624Z snapshots taken
-2026-11-30T18:36:40.594Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/restore-check/results/archive-outage-2-restore
+2026-11-30T18:36:40.594Z done: restore-check/results/archive-outage-2-restore
 2026-11-30T18:36:54.745Z compare re-run with python (python3 is not on PATH on Windows); restore and snapshots unchanged

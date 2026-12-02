@@ -5,4 +5,4 @@
 2026-11-29T13:19:39.702Z waiting for the writer to finish
 2026-11-29T13:23:48.686Z writer finished; waiting for the shard to be Healthy (up to 15 min)
 2026-11-29T13:38:49.116Z shard NOT Healthy after 15 min
-2026-11-29T13:42:49.318Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/day2-operations/results/storm-topo-migrate-c500-pr868head-1
+2026-11-29T13:42:49.318Z done: day2-operations/results/storm-topo-migrate-c500-pr868head-1

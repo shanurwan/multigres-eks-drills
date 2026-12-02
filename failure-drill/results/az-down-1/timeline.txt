@@ -6,4 +6,4 @@
 2026-11-26T14:56:00.801Z waiting for the writer to finish
 2026-11-26T14:56:04.789Z writer finished; waiting for the shard to be Healthy (up to 15 min)
 2026-11-26T14:57:25.889Z shard Healthy
-2026-11-26T15:00:34.802Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/failure-drill/results/az-down-1
+2026-11-26T15:00:34.802Z done: failure-drill/results/az-down-1

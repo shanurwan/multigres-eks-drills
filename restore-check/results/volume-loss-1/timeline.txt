@@ -5,4 +5,4 @@
 2026-11-30T17:53:31.395Z primary streams to 2 standbys again after 79s
 2026-11-30T17:53:34.768Z shard Healthy after 82s
 2026-11-30T17:53:34.915Z waiting for the writer to finish
-2026-11-30T18:02:47.805Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/restore-check/results/volume-loss-1
+2026-11-30T18:02:47.805Z done: restore-check/results/volume-loss-1

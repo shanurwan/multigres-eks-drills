@@ -5,4 +5,4 @@
 2026-11-26T13:50:19.096Z waiting for the writer to finish
 2026-11-26T13:50:22.742Z writer finished; waiting for the shard to be Healthy (up to 15 min)
 2026-11-26T13:51:39.282Z shard Healthy
-2026-11-26T13:54:42.581Z done: /c/Users/user/Documents/Shafiqah/job hunting/project/multigres-eks-drills/failure-drill/results/node-drain-1
+2026-11-26T13:54:42.581Z done: failure-drill/results/node-drain-1
