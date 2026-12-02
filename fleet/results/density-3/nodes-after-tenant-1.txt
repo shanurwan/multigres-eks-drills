@@ -1,0 +1,1 @@
+ip-10-42-1-239.ap-southeast-2.compute.internal pods=13/29 ebs_attached=5 cpu=1190m (61%) mem=2192Mi (30%)

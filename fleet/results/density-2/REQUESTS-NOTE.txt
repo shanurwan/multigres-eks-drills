@@ -1,0 +1,4 @@
+NOTE: this listing shows .spec.containers only. Each pool pod also runs the native sidecar
+"postgres" (an init container with restartPolicy Always), which requests 100m CPU and 256Mi
+(DefaultResourcesPostgres in the operator, pkg/resolver/defaults.go). Add 300m and 768Mi per tenant.
+The node figures in timeline.txt include it. The script now lists init containers too.

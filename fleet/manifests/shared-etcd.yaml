@@ -1,0 +1,61 @@
+# One 3-member etcd for every tenant's global topology (fleet/scripts/density.sh with SHARED_ETCD=1).
+# Each MultigresCluster gets its own root in it (the operator assigns one when rootPath is unset).
+# Same image and requests as the operator-managed members, one member per zone.
+apiVersion: v1
+kind: Namespace
+metadata: {name: fleet-etcd}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: etcd, namespace: fleet-etcd}
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector: {app: fleet-etcd}
+  ports:
+    - {name: client, port: 2379}
+    - {name: peer, port: 2380}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: etcd, namespace: fleet-etcd}
+spec:
+  serviceName: etcd
+  replicas: 3
+  podManagementPolicy: Parallel
+  selector: {matchLabels: {app: fleet-etcd}}
+  template:
+    metadata: {labels: {app: fleet-etcd}}
+    spec:
+      topologySpreadConstraints:
+        - {maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: DoNotSchedule, labelSelector: {matchLabels: {app: fleet-etcd}}}
+      containers:
+        - name: etcd
+          image: gcr.io/etcd-development/etcd:v3.6.7
+          env:
+            - name: NAME
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+          command:
+            - /usr/local/bin/etcd
+            - --name=$(NAME)
+            - --data-dir=/var/lib/etcd
+            - --listen-client-urls=http://0.0.0.0:2379
+            - --advertise-client-urls=http://$(NAME).etcd.fleet-etcd.svc:2379
+            - --listen-peer-urls=http://0.0.0.0:2380
+            - --initial-advertise-peer-urls=http://$(NAME).etcd.fleet-etcd.svc:2380
+            - --initial-cluster=etcd-0=http://etcd-0.etcd.fleet-etcd.svc:2380,etcd-1=http://etcd-1.etcd.fleet-etcd.svc:2380,etcd-2=http://etcd-2.etcd.fleet-etcd.svc:2380
+            - --initial-cluster-state=new
+            - --initial-cluster-token=fleet-etcd
+          ports:
+            - {name: client, containerPort: 2379}
+            - {name: peer, containerPort: 2380}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/etcd}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: multigres-gp3
+        resources: {requests: {storage: 1Gi}}

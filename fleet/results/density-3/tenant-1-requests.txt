@@ -1,0 +1,8 @@
+N                                                                 CPU    MEM
+db-multiadmin-677df4fdb9-bhkp2                                    100m   128Mi
+db-multiadmin-web-55dd4747c-jc9gz                                 50m    64Mi
+db-postgres-default-0-inf-multiorch-z1-2a120c35-575774877fq7dnh   50m    64Mi
+db-postgres-default-0-inf-pool-default-z1-2edc2553-0              100m   128Mi
+db-postgres-default-0-inf-pool-default-z1-2edc2553-1              100m   128Mi
+db-postgres-default-0-inf-pool-default-z1-2edc2553-2              100m   128Mi
+db-z1-multigateway-2b8e8083-86755b7f46-w4qcs                      100m   128Mi

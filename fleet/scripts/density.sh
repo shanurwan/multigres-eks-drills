@@ -7,6 +7,8 @@
 # see what one tenant costs in pods, volumes and requested CPU/memory, and what stops the next one.
 #
 #   fleet/scripts/density.sh 1        # TENANTS (default 8), ZONE (default apse2-az1), TENANT_WAIT (default 12m)
+#   SHARED_ETCD=1 fleet/scripts/density.sh 3   # every tenant's global topology in one shared etcd
+#                                              # (apply fleet/manifests/shared-etcd.yaml first)
 #
 # Run it with the demo cluster deleted, so the nodes hold nothing but the tenants and system pods.
 set -euo pipefail
@@ -27,6 +29,9 @@ node_state() { # per node in the zone: pods / pod capacity, attached EBS volumes
 }
 log "start: $tenants tenants in $zone; nodes there:"; node_state | tee -a "$out/timeline.txt"
 pw="$(openssl rand -hex 16)"
+topo=""   # empty: the operator creates a 3-member etcd per tenant
+[ -n "${SHARED_ETCD:-}" ] && topo="  globalTopoServer: {external: {endpoints: [http://etcd-0.etcd.fleet-etcd.svc:2379, http://etcd-1.etcd.fleet-etcd.svc:2379, http://etcd-2.etcd.fleet-etcd.svc:2379]}}"
+[ -n "$topo" ] && log "global topology: shared etcd in namespace fleet-etcd"
 for i in $(seq 1 "$tenants"); do
   t="tenant-$i"
   kubectl create namespace "$t" --dry-run=client -o yaml | kubectl apply -f - >/dev/null
@@ -38,6 +43,7 @@ metadata: {name: db, namespace: $t}
 spec:
   postgresPasswordSecretRef: {name: multigres-admin-password, key: password}
   pvcDeletionPolicy: {whenDeleted: Delete, whenScaled: Delete}
+$topo
   cells:
     - {name: z1, zoneId: $zone}
   databases:
@@ -67,6 +73,9 @@ YAML
   node_state >> "$out/nodes-after-$t.txt"
 done
 log "per-tenant pods (tenant-1): $(kubectl -n tenant-1 get pods --no-headers -o custom-columns=N:.metadata.name | sed 's/-[a-z0-9]\{5,10\}\(-[a-z0-9]\{5\}\)\?$//' | sort | uniq -c | tr -s ' ' | tr '\n' ';')"
-kubectl -n tenant-1 get pods -o custom-columns=N:.metadata.name,CPU:.spec.containers[*].resources.requests.cpu,MEM:.spec.containers[*].resources.requests.memory > "$out/tenant-1-requests.txt"
+# every container with its requests, including native sidecars (the pool's postgres container is an init container)
+kubectl -n tenant-1 get pods -o jsonpath='{range .items[*]}{range .spec.initContainers[*]}{"init/"}{.name}{" "}{.resources.requests.cpu}{" "}{.resources.requests.memory}{"
+"}{end}{range .spec.containers[*]}{.name}{" "}{.resources.requests.cpu}{" "}{.resources.requests.memory}{"
+"}{end}{end}' > "$out/tenant-1-requests.txt"
 node_state > "$out/nodes-final.txt"
 log "done: $out (tenants left running; delete with: kubectl delete ns tenant-1 ... after deleting each MultigresCluster)"

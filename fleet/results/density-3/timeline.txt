@@ -1,0 +1,10 @@
+2026-12-02T06:45:10.387Z start: 8 tenants in apse2-az1; nodes there:
+ip-10-42-1-239.ap-southeast-2.compute.internal pods=8/29 ebs_attached=1 cpu=440m (22%) mem=848Mi (11%)
+2026-12-02T06:45:26.941Z global topology: shared etcd in namespace fleet-etcd
+2026-12-02T06:46:41.758Z tenant-1 Healthy after 51 s; 7 pods, 4 PVCs
+2026-12-02T06:59:18.874Z tenant-2 NOT Healthy after 12m: phase Progressing
+2026-12-02T06:59:28.213Z tenant-2 pending pods: db-postgres-default-0-inf-pool-default-z1-2edc2553-2 
+2026-12-02T06:59:28.485Z tenant-2 first scheduling message: 12m         Warning   FailedScheduling         pod/db-postgres-default-0-inf-pool-default-z1-2edc2553-1                          running PreBind plugin "VolumeBinding": Operation cannot be fulfilled on persistentvolumecl
+ip-10-42-1-239.ap-southeast-2.compute.internal pods=17/29 ebs_attached=8 cpu=1740m (90%) mem=3152Mi (44%)
+2026-12-02T06:59:49.017Z per-tenant pods (tenant-1):  1 db-multiadmin; 1 db-multiadmin-web; 1 db-postgres-default-0-inf-multiorch-z1-2a120c35-575774877fq7dnh; 1 db-postgres-default-0-inf-pool-default-z1-2edc2553-0; 1 db-postgres-default-0-inf-pool-default-z1-2edc2553-1; 1 db-postgres-default-0-inf-pool-default-z1-2edc2553-2; 1 db-z1-multigateway-2b8e8083;
+2026-12-02T07:00:09.424Z done: fleet/results/density-3 (tenants left running; delete with: kubectl delete ns tenant-1 ... after deleting each MultigresCluster)
