@@ -10,7 +10,7 @@ Which alerts fire when a Multigres shard's volumes fill up: the 11 Prometheus ru
 | Lab rule "volume full within 1 hour" | fired **19 min before** the first refused write, on all three volumes |
 | Lab rule "volume full within 15 minutes" (critical) | fired **16.5–17 min before** |
 | The shard's status while the disk was full, and for 85 minutes after | `Healthy` / `Ready` |
-| What the full disk led to | a standby rebuilt from backup that then looped on `pg_rewind` for at least 85 minutes, never streaming |
+| What the full disk led to | a standby rebuilt from backup that then looped on `pg_rewind` for at least 85 minutes, never streaming. **Cause:** it was rebuilt from a backup older than the primary's WAL, and Multigres keeps it off the archive ([`ROOT-CAUSE.md`](results/disk-fill-1/ROOT-CAUSE.md)) |
 
 Times are in [`results/disk-fill-1/alerts.txt`](results/disk-fill-1/alerts.txt), read back from Prometheus by [`scripts/alerts.py`](scripts/alerts.py).
 
@@ -27,7 +27,7 @@ The lab adds both pieces ([`manifests/`](manifests)):
 
 1. 16:59:46, the primary (`az2`) ran out of space and Postgres shut down. multiorch saw `LeaderQuorumWritesStalled` and `az3` became primary. `az3` and `az1` were only a few hundred MiB from full themselves, because the data had replicated to them.
 2. The old primary's `pg_rewind` failed for lack of space, and left its data directory unusable. At 17:02:59 the operator's quarantine remediation replaced it: "pg_rewind modified the data directory and did not complete ... wiping data PVC to re-bootstrap from backup".
-3. The new `az2` pooler restored from the S3 backup, then logged "servers diverged, running pg_rewind" / "pg_rewind completed" about 3 times a minute. It never streamed: at 17:22 and again at 18:28, the primary's `pg_stat_replication` listed only `az1`. In between, the volumes were grown online to 14 GiB ([`../storage`](../storage/README.md#ebs-modification-budget)); the loop continued. Its record is in [`STATE-AT-1722.txt`](results/disk-fill-1/STATE-AT-1722.txt).
+3. The new `az2` pooler restored from the S3 backup, then logged "servers diverged, running pg_rewind" / "pg_rewind completed" about 3 times a minute. It never streamed: at 17:22 and again at 18:28, the primary's `pg_stat_replication` listed only `az1`. In between, the volumes were grown online to 14 GiB ([`../storage`](../storage/README.md#ebs-modification-budget)); the loop continued. Its record is in [`STATE-AT-1722.txt`](results/disk-fill-1/STATE-AT-1722.txt), and why it never streamed in [`ROOT-CAUSE.md`](results/disk-fill-1/ROOT-CAUSE.md).
 4. Throughout, the Shard said `Healthy` / `Ready` and commits were confirmed by `az1` alone.
 
 The run had no drill writer (rows were inserted on the primary by the script), so it makes no claim about acknowledged writes.
@@ -36,7 +36,7 @@ The run had no drill writer (rows were inserted on the primary by the script), s
 
 1. **Add disk alerts before running Multigres on EBS.** They are cheap: one scrape job and three rules gave 17–19 minutes of warning at this fill rate.
 2. **A full disk is not over when the space is back.** Here it cost a pooler, and its replacement did not rejoin replication in the 85 minutes watched, with status `Healthy`. Count streaming standbys (`pg_stat_replication` on the primary) rather than trusting pod readiness.
-3. **The operator's quarantine remediation works as described:** a pooler whose data directory `pg_rewind` broke was replaced from backup without anyone acting. What follows the rebuild is the open question; it was not investigated further here.
+3. **The operator's quarantine remediation works as described:** a pooler whose data directory `pg_rewind` broke was replaced from backup without anyone acting. What follows the rebuild is the problem: the backup it restored was taken before the fill, the primary no longer held the 7.8 GiB of WAL since then, and a cohort member is not allowed to read the archive, so it could never catch up. Multigres took "not streaming" for divergence and ran a `pg_rewind` that had nothing to do, every 22 s ([`ROOT-CAUSE.md`](results/disk-fill-1/ROOT-CAUSE.md), worked out from the logs; two links are inferred).
 
 ## Reproduce
 
