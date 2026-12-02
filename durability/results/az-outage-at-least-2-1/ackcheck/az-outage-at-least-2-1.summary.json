@@ -1,0 +1,37 @@
+{
+  "run": "az-outage-at-least-2-1",
+  "attempts": 232735,
+  "acked": 110959,
+  "failed": 121768,
+  "ambiguous": 8,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "15:45:10.141",
+  "last_event": "15:57:10.112",
+  "outages": [
+    {
+      "from": "15:46:23.910",
+      "to": "15:53:46.330",
+      "seconds": 442.419237,
+      "errors_in_window": 121776,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "57P03 no writable primary is currently available": 121259,
+    "connection refused": 13,
+    "context deadline exceeded": 496,
+    "timeout: context deadline exceeded": 8
+  },
+  "ok_latency_ms": {
+    "p100": 1983,
+    "p50": 5,
+    "p95": 7,
+    "p99": 12
+  }
+}

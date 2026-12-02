@@ -1,0 +1,8 @@
+2026-12-02T02:44:14.126Z start: 8 tenants in apse2-az1; nodes there:
+ip-10-42-1-239.ap-southeast-2.compute.internal pods=7/29 ebs_attached=0 cpu=340m (17%) mem=592Mi (8%)
+2026-12-02T02:56:52.555Z tenant-1 NOT Healthy after 12m: phase Progressing
+2026-12-02T02:57:01.469Z tenant-1 pending pods: 
+2026-12-02T02:57:01.722Z tenant-1 first scheduling message: 12m         Warning   FailedScheduling         pod/db-global-topo-1                                                              running PreBind plugin "VolumeBinding": Operation cannot be fulfilled on persistentvolumecl
+ip-10-42-1-239.ap-southeast-2.compute.internal pods=12/29 ebs_attached=4 cpu=990m (51%) mem=1808Mi (25%)
+2026-12-02T02:57:21.402Z per-tenant pods (tenant-1):  1 db-global-topo-0; 1 db-global-topo-1; 1 db-global-topo-2; 1 db-multiadmin; 1 db-multiadmin-web; 1 db-postgres-default-0-inf-multiorch-z1-2a120c35-5599bffd46r4j87; 1 db-postgres-default-0-inf-pool-default-z1-2edc2553-0; 1 db-postgres-default-0-inf-pool-default-z1-2edc2553-1; 1 db-z1-multigateway-2b8e8083;
+2026-12-02T02:57:41.070Z done: fleet/results/density-1 (tenants left running; delete with: kubectl delete ns tenant-1 ... after deleting each MultigresCluster)

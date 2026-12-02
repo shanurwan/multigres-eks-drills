@@ -1,0 +1,4 @@
+53dfcbd2-092b-3572-a2ad-39e4b432d9d7
+i-063ddc90e1e847b50	shutting-down
+instance=i-063ddc90e1e847b50 state=terminated
+4fd9d348-5f46-3c8f-b0dc-a6530ace1a19

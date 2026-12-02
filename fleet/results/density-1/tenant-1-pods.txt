@@ -1,0 +1,10 @@
+NAME                                                              READY   STATUS    RESTARTS      AGE   IP             NODE                                              NOMINATED NODE   READINESS GATES
+db-global-topo-0                                                  1/1     Running   0             12m   10.42.27.184   ip-10-42-23-177.ap-southeast-2.compute.internal   <none>           <none>
+db-global-topo-1                                                  1/1     Running   0             12m   10.42.11.242   ip-10-42-1-239.ap-southeast-2.compute.internal    <none>           <none>
+db-global-topo-2                                                  1/1     Running   0             12m   10.42.44.121   ip-10-42-34-167.ap-southeast-2.compute.internal   <none>           <none>
+db-multiadmin-6687fdcdb8-cgpvp                                    1/1     Running   0             12m   10.42.17.160   ip-10-42-23-177.ap-southeast-2.compute.internal   <none>           <none>
+db-multiadmin-web-55dd4747c-lqkr8                                 1/1     Running   0             12m   10.42.22.89    ip-10-42-23-177.ap-southeast-2.compute.internal   <none>           <none>
+db-postgres-default-0-inf-multiorch-z1-2a120c35-5599bffd46r4j87   1/1     Running   0             11m   10.42.5.9      ip-10-42-1-239.ap-southeast-2.compute.internal    <none>           <none>
+db-postgres-default-0-inf-pool-default-z1-2edc2553-0              3/3     Running   0             11m   10.42.2.88     ip-10-42-1-239.ap-southeast-2.compute.internal    <none>           0/1
+db-postgres-default-0-inf-pool-default-z1-2edc2553-1              3/3     Running   0             11m   10.42.12.196   ip-10-42-1-239.ap-southeast-2.compute.internal    <none>           0/1
+db-z1-multigateway-2b8e8083-576c9cdd65-4mkwh                      1/1     Running   1 (11m ago)   12m   10.42.2.253    ip-10-42-1-239.ap-southeast-2.compute.internal    <none>           <none>

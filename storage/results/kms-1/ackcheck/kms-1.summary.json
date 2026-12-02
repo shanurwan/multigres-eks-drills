@@ -1,0 +1,24 @@
+{
+  "run": "kms-1",
+  "attempts": 240000,
+  "acked": 240000,
+  "failed": 0,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "18:33:33.444",
+  "last_event": "19:13:33.398",
+  "outages": null,
+  "error_kinds": {},
+  "ok_latency_ms": {
+    "p100": 52,
+    "p50": 5,
+    "p95": 6,
+    "p99": 9
+  }
+}

@@ -1,0 +1,182 @@
+apiVersion: v1
+items:
+- apiVersion: multigres.com/v1alpha1
+  kind: Shard
+  metadata:
+    annotations:
+      multigres.com/default-backup-key-prefix: clusters/d4fdc776-8397-414c-9ad5-6cff0225cc2f
+    creationTimestamp: "2026-12-01T16:20:12Z"
+    finalizers:
+    - multigres.com/shard-pvc-orphan
+    generation: 6
+    labels:
+      app.kubernetes.io/component: shard
+      app.kubernetes.io/instance: demo
+      app.kubernetes.io/managed-by: multigres-operator
+      app.kubernetes.io/name: multigres
+      app.kubernetes.io/part-of: multigres
+      multigres.com/cluster: demo
+      multigres.com/database: postgres
+      multigres.com/shard: 0-inf
+      multigres.com/tablegroup: default
+    name: demo-postgres-default-0-inf-bedd096a
+    namespace: multigres-demo
+    ownerReferences:
+    - apiVersion: multigres.com/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: TableGroup
+      name: demo-postgres-default-c91a52d0
+      uid: 567c2156-820f-4bb2-8a1f-646dca32bd95
+    resourceVersion: "58783"
+    uid: ad42b857-6687-4c07-a5bf-ce10a740cba3
+  spec:
+    backup:
+      s3:
+        bucket: multigres-lab-backups-<account-id>
+        keyPrefix: multigres-demo
+        region: ap-southeast-2
+        serviceAccountName: multigres-backup
+      type: s3
+    cellTopologyLabels:
+      az1:
+        topology.k8s.aws/zone-id: apse2-az1
+      az2:
+        topology.k8s.aws/zone-id: apse2-az2
+      az3:
+        topology.k8s.aws/zone-id: apse2-az3
+    databaseName: postgres
+    durabilityPolicy: MULTI_CELL_AT_LEAST_2
+    globalTopoServer:
+      address: demo-global-topo.multigres-demo.svc:2379
+      implementation: etcd
+      rootPath: /multigres/multigres-demo/demo/global
+    images:
+      imagePullPolicy: IfNotPresent
+      multiorch: ghcr.io/multigres/multigres@sha256:5c50189cd2f813822a0142e2064ffabe93c5987b7a4da390c9dea2f3fdfbc4d5
+      multipooler: ghcr.io/multigres/multigres@sha256:5c50189cd2f813822a0142e2064ffabe93c5987b7a4da390c9dea2f3fdfbc4d5
+      postgres: ghcr.io/multigres/pgctld@sha256:936c63e2967e07ab2b2ff8218ea8a848db21d4dd3b0cc2b60ddb6dcd7bf119a8
+    logLevels:
+      multiadmin: info
+      multigateway: info
+      multiorch: info
+      multipooler: info
+      pgctld: info
+    multiorch:
+      cells:
+      - az1
+      - az2
+      - az3
+      replicas: 1
+      resources:
+        limits:
+          memory: 128Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+    pools:
+      default:
+        cells:
+        - az1
+        - az2
+        - az3
+        fsGroup: 999
+        multipooler:
+          resources:
+            limits:
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+        postgres:
+          resources:
+            limits:
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+        replicasPerCell: 1
+        storage:
+          class: multigres-gp3
+          size: 15Gi
+        type: readWrite
+    postgresPasswordSecretRef:
+      key: password
+      name: multigres-admin-password
+    postgresSuperuser: postgres
+    pvcDeletionPolicy:
+      whenDeleted: Delete
+      whenScaled: Delete
+    replicas: 3
+    shardName: 0-inf
+    tableGroupName: default
+    topologyPruning:
+      enabled: true
+  status:
+    cells:
+    - az1
+    - az2
+    - az3
+    conditions:
+    - lastTransitionTime: "2026-12-01T16:20:12Z"
+      message: No shard pod mounts a PVC that is being deleted
+      observedGeneration: 6
+      reason: NoMountedPVCBeingDeleted
+      status: "False"
+      type: PVCTerminating
+    - lastTransitionTime: "2026-12-01T18:20:41Z"
+      message: All 3 pods are ready
+      observedGeneration: 6
+      reason: AllPodsReady
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-01T16:20:12Z"
+      message: No PVC is keeping a value that differs from the spec
+      observedGeneration: 6
+      reason: NoStorageChangeIgnored
+      status: "False"
+      type: StorageSpecIgnored
+    - lastTransitionTime: "2026-12-01T16:20:12Z"
+      message: All explicitly configured StorageClasses are present
+      observedGeneration: 6
+      reason: StorageClassFound
+      status: "True"
+      type: StorageClassValid
+    - lastTransitionTime: "2026-12-01T17:20:39Z"
+      message: postures consistent with topology roles
+      observedGeneration: 6
+      reason: Consistent
+      status: "True"
+      type: PostureConsistent
+    - lastTransitionTime: "2026-12-01T17:52:00Z"
+      message: All pods up to date in pool default
+      reason: PodsUpToDate
+      status: "False"
+      type: RollingUpdate
+    - lastTransitionTime: "2026-12-01T16:25:43Z"
+      message: Last full backup completed at 2026-12-01T16:20:34Z
+      observedGeneration: 6
+      reason: BackupRecent
+      status: "True"
+      type: BackupHealthy
+    lastBackupTime: "2026-12-01T16:20:34Z"
+    lastBackupType: full
+    message: Ready
+    observedGeneration: 6
+    orchReady: true
+    phase: Healthy
+    podPostures:
+      demo-postgres-default-0-inf-pool-default-az1-4b646709-0: STANDBY
+      demo-postgres-default-0-inf-pool-default-az2-7166e172-0: STANDBY
+      demo-postgres-default-0-inf-pool-default-az3-97695bdb-0: PRIMARY
+    podRoles:
+      demo-postgres-default-0-inf-pool-default-az1-4b646709-0: REPLICA
+      demo-postgres-default-0-inf-pool-default-az2-7166e172-0: REPLICA
+      demo-postgres-default-0-inf-pool-default-az3-97695bdb-0: PRIMARY
+    poolsReady: true
+    postgresConfig:
+      lastAppliedAt: "2026-12-01T18:02:43Z"
+    readyReplicas: 3
+kind: List
+metadata:
+  resourceVersion: ""

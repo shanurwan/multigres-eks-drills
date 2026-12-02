@@ -1,0 +1,37 @@
+{
+  "run": "az-partition-at-least-2-2",
+  "attempts": 88782,
+  "acked": 85648,
+  "failed": 3126,
+  "ambiguous": 8,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 8,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "15:26:18.134",
+  "last_event": "15:36:18.109",
+  "outages": [
+    {
+      "from": "15:28:15.195",
+      "to": "15:34:40.655",
+      "seconds": 385.460002,
+      "errors_in_window": 3125,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "57P03 no writable primary is currently available": 1628,
+    "context deadline exceeded": 1356,
+    "i/o timeout": 142,
+    "timeout: context deadline exceeded": 8
+  },
+  "ok_latency_ms": {
+    "p100": 1090,
+    "p50": 5,
+    "p95": 7,
+    "p99": 12
+  }
+}

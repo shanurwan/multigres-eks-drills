@@ -1,0 +1,14 @@
+data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 True	<lab-key>
+data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0 True	<lab-key>
+data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 True	<lab-key>
+2026-12-01T18:33:28.253Z deployed on multigres-gp3-kms; volumes:  3 True 
+2026-12-01T18:33:32.713Z writer start (40m)
+2026-12-01T18:34:40.266Z fault: KMS key disabled (Disabled)
+2026-12-01T18:39:43.495Z key disabled for 300s; shard Healthy
+2026-12-01T18:40:17.457Z replace standby demo-postgres-default-0-inf-pool-default-az2-7166e172-0: delete PVC data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0 and pod (what the operator's quarantine remediation does)
+2026-12-01T18:44:39.323Z after 240 s with the key off: pod Pending, pvc Pending
+2026-12-01T18:44:42.770Z key enabled
+2026-12-01T19:09:43.984Z victim postgres ready 1501 s after the key was enabled
+2026-12-01T19:09:50.695Z shard Healthy 1508 s after the key was enabled
+command terminated with exit code 1
+2026-12-01T19:14:05.017Z done: storage/results/kms-1

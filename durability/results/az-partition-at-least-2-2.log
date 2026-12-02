@@ -1,0 +1,14 @@
+2026-12-01T15:26:13.602Z writer start (10m)
+2026-12-01T15:26:17.560Z isolated-zone writer start (10m, through demo-az3-multigateway-9d51cd81)
+2026-12-01T15:28:10.147Z fault: partition apse2-az3 (subnet 10.42.16.0/20 cut off from 10.42.0.0/16) for 300s
+2026-12-01T15:34:31.535Z heal: subnet back on acl-0f2609ef032cc9cea
+2026-12-01T15:34:44.007Z waiting for the writer to finish
+command terminated with exit code 1
+2026-12-01T15:36:21.879Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-01T15:36:25.505Z shard Healthy
+command terminated with exit code 1
+2026-12-01T15:41:29.324Z done: durability/results/az-partition-at-least-2-2
+  "acked": 85648,
+  "failed": 3126,
+  "ambiguous": 8,
+  "lost_acked": 0,

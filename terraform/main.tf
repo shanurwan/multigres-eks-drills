@@ -98,6 +98,8 @@ module "ebs_csi_irsa" {
 
   role_name             = "${var.name}-ebs-csi"
   attach_ebs_csi_policy = true
+  # lets the driver create and attach volumes encrypted with the key below (storage/kms drill)
+  ebs_csi_kms_cmk_ids = [aws_kms_key.ebs.arn]
   oidc_providers = {
     main = {
       provider_arn               = module.eks.oidc_provider_arn
@@ -180,4 +182,16 @@ resource "aws_budgets_budget" "lab" {
     notification_type          = "FORECASTED"
     subscriber_email_addresses = [var.alert_email]
   }
+}
+
+# Customer-managed key for encrypted EBS volumes (the KMS drill disables and re-enables it).
+resource "aws_kms_key" "ebs" {
+  description             = "${var.name} EBS volumes"
+  deletion_window_in_days = 7
+  enable_key_rotation     = true
+}
+
+resource "aws_kms_alias" "ebs" {
+  name          = "alias/${var.name}-ebs"
+  target_key_id = aws_kms_key.ebs.key_id
 }

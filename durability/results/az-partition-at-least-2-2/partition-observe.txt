@@ -1,0 +1,28 @@
+== 2026-12-01T15:28:14.524Z node ip-10-42-24-44.ap-southeast-2.compute.internal Ready=True
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-1-239.ap-southeast-2.compute.internal standby
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-1 ip-10-42-1-239.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-34-167.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-1 ip-10-42-34-167.ap-southeast-2.compute.internal unknown
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-24-44.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1 ip-10-42-24-44.ap-southeast-2.compute.internal standby
+== 2026-12-01T15:29:44.212Z node ip-10-42-24-44.ap-southeast-2.compute.internal Ready=True
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-1-239.ap-southeast-2.compute.internal unknown
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-1 ip-10-42-1-239.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-34-167.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-1 ip-10-42-34-167.ap-southeast-2.compute.internal unknown
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-24-44.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1 ip-10-42-24-44.ap-southeast-2.compute.internal standby
+== 2026-12-01T15:31:18.404Z node ip-10-42-24-44.ap-southeast-2.compute.internal Ready=True
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-1-239.ap-southeast-2.compute.internal unknown
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-1 ip-10-42-1-239.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-34-167.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-1 ip-10-42-34-167.ap-southeast-2.compute.internal unknown
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-24-44.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1 ip-10-42-24-44.ap-southeast-2.compute.internal standby
+== 2026-12-01T15:32:52.605Z node ip-10-42-24-44.ap-southeast-2.compute.internal Ready=True
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-1-239.ap-southeast-2.compute.internal unknown
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-1 ip-10-42-1-239.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-34-167.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-1 ip-10-42-34-167.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-24-44.ap-southeast-2.compute.internal unknown
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1 ip-10-42-24-44.ap-southeast-2.compute.internal unknown

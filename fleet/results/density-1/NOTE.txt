@@ -1,0 +1,6 @@
+tenant-1 (one cell, pool with fsGroup 999 and no replicasPerCell) never initialized. The operator defaults a
+single-cell pool to 2 poolers; multiorch refuses to bootstrap a cohort that cannot lose a member and still meet
+AT_LEAST_2: "initialized poolers (2) satisfy the durability policy but aren't failure-safe; add another pooler to
+this shard" (tenant-1-multiorch-tail.log; Shard PoolsReady false, phase Progressing). Known upstream:
+multigres-operator#684. All pods were Running and Ready; the "first scheduling message" in timeline.txt is a
+transient volume-binding retry from startup, not the cause. Run 2 sets replicasPerCell: 3.

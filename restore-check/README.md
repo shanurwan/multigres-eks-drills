@@ -113,6 +113,8 @@ The data was in S3: R2's restore of the same repository, 10 minutes earlier, had
 | Missing after the rebuild | **2,243,779 (93.4%)** | **153,956 (54.4%)** |
 | MultigresCluster Healthy / first write | 192 s / 202 s | 135 s / 145 s |
 
+**A different shape of cluster against the same repository (1 Dec, seen between drills, not planned).** A 6-pooler `AT_LEAST_2` cluster was deleted and a 3-pooler `MULTI_CELL_AT_LEAST_2` cluster created with the same name, bucket and prefix. Every new pooler restored the old cluster's backup, whose state names the old 6-member cohort and its leader. multiorch reported `ShardStuck`, then "leader p-08de2cdd not yet rewind-ready; deferring demote of stale primary", and **no primary was appointed in 12 minutes**: all three poolers standby, Shard `Degraded`, "No primary pod for shard". The opposite failure to R3 (no writes at all instead of writes on missing data), from the same cause: a new cluster silently adopts whatever is under its backup prefix. Evidence and logs: [`results/recreate-same-prefix-1`](results/recreate-same-prefix-1/NOTE.txt). Between drills here the prefix is emptied before every redeploy.
+
 ## Recovery drills: failure modes
 
 | Failure | Expected | Observed | Drill |

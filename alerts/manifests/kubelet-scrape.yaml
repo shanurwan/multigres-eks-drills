@@ -1,0 +1,23 @@
+# Not part of the operator's monitoring stack: adds the kubelet's volume statistics
+# (kubelet_volume_stats_*) to its Prometheus, so disk usage of the pool volumes can be seen at all.
+# The shipped ClusterRole "prometheus" already allows nodes/metrics; only the scrape is missing.
+# Applied with: kubectl -n multigres-operator apply -f; then the Prometheus is patched to read it
+# (alerts/scripts/disk-fill.sh does both).
+apiVersion: v1
+kind: Secret
+metadata:
+  name: lab-kubelet-scrape
+  namespace: multigres-operator
+stringData:
+  kubelet.yaml: |
+    - job_name: kubelet
+      scheme: https
+      bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+      tls_config:
+        insecure_skip_verify: true
+      kubernetes_sd_configs:
+        - role: node
+      metric_relabel_configs:
+        - source_labels: [__name__]
+          regex: kubelet_volume_stats_.*
+          action: keep

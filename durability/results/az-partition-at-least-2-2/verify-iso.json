@@ -1,0 +1,24 @@
+{
+  "run": "az-partition-at-least-2-2-iso",
+  "attempts": 60000,
+  "acked": 60000,
+  "failed": 0,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "15:26:21.967",
+  "last_event": "15:36:21.923",
+  "outages": null,
+  "error_kinds": {},
+  "ok_latency_ms": {
+    "p100": 47,
+    "p50": 4,
+    "p95": 5,
+    "p99": 10
+  }
+}

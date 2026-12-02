@@ -1,0 +1,71 @@
+== 2026-12-01T18:33:28.375Z key=Enabled shard=Healthy Ready
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-1-239.ap-southeast-2.compute.internal primary
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-34-167.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-23-177.ap-southeast-2.compute.internal standby
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 Bound
+data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0 Bound
+data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 Bound
+== 2026-12-01T18:34:33.261Z key=Disabled shard=Healthy Ready
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-1-239.ap-southeast-2.compute.internal primary
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-34-167.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-23-177.ap-southeast-2.compute.internal standby
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 Bound
+data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0 Bound
+data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 Bound
+== 2026-12-01T18:35:38.629Z key=Disabled shard=Healthy Ready
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-1-239.ap-southeast-2.compute.internal primary
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-34-167.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-23-177.ap-southeast-2.compute.internal standby
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 Bound
+data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0 Bound
+data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 Bound
+== 2026-12-01T18:36:39.589Z key=Disabled shard=Healthy Ready
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-1-239.ap-southeast-2.compute.internal primary
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-34-167.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-23-177.ap-southeast-2.compute.internal standby
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 Bound
+data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0 Bound
+data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 Bound
+== 2026-12-01T18:37:40.030Z key=Disabled shard=Healthy Ready
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-1-239.ap-southeast-2.compute.internal primary
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-34-167.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-23-177.ap-southeast-2.compute.internal standby
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 Bound
+data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0 Bound
+data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 Bound
+== 2026-12-01T18:38:40.704Z key=Disabled shard=Healthy Ready
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-1-239.ap-southeast-2.compute.internal primary
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-34-167.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-23-177.ap-southeast-2.compute.internal standby
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 Bound
+data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0 Bound
+data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 Bound
+== 2026-12-01T18:39:41.098Z key=Disabled shard=Healthy Ready
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-1-239.ap-southeast-2.compute.internal primary
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-34-167.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-23-177.ap-southeast-2.compute.internal standby
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 3/3 Running
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 3/3 Running
+data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 Bound
+data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0 Pending
+data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 Bound
+== 2026-12-01T18:40:42.744Z key=Disabled shard=Progressing PoolsReady: false, OrchReady: true
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-1-239.ap-southeast-2.compute.internal primary

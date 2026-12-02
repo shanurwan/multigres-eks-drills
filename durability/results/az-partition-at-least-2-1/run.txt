@@ -1,0 +1,9 @@
+drill=az-partition run=1 writer_zone=apse2-az2 target_zone=apse2-az1
+primary_before=demo-postgres-default-0-inf-pool-default-az1-4b646709-0 zone=apse2-az1 node=ip-10-42-1-239.ap-southeast-2.compute.internal
+operator_image=ghcr.io/multigres/multigres-operator@sha256:00af519e3689aa73419e2416f1a14f9d80b31c745fab42f3188b84c228f8ab8e
+multipooler=ghcr.io/multigres/multigres@sha256:5c50189cd2f813822a0142e2064ffabe93c5987b7a4da390c9dea2f3fdfbc4d5
+postgres-exporter=quay.io/prometheuscommunity/postgres-exporter@sha256:ac5ec343104fae0e2d84a27bb8d69b38430a11910c5382cad85d478d2bab713e
+postgres=ghcr.io/multigres/pgctld@sha256:936c63e2967e07ab2b2ff8218ea8a848db21d4dd3b0cc2b60ddb6dcd7bf119a8
+kubernetes=v1.34.2
+write_for=10m fault_at=60s az_hold=300s
+iso_writer=ackcheck-iso zone=apse2-az1 gateway=demo-az1-multigateway-8d59bb63

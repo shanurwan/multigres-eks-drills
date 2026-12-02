@@ -1,0 +1,10 @@
+db-global-topo-0 Running ip-10-42-23-177.ap-southeast-2.compute.internal
+db-global-topo-1 Running ip-10-42-34-167.ap-southeast-2.compute.internal
+db-global-topo-2 Running ip-10-42-1-239.ap-southeast-2.compute.internal
+db-multiadmin-7f6cb7ff4d-znft9 Running ip-10-42-23-177.ap-southeast-2.compute.internal
+db-multiadmin-web-55dd4747c-9zgzt Running ip-10-42-23-177.ap-southeast-2.compute.internal
+db-postgres-default-0-inf-multiorch-z1-2a120c35-55d9d777bbklxk8 Running ip-10-42-1-239.ap-southeast-2.compute.internal
+db-postgres-default-0-inf-pool-default-z1-2edc2553-0 Running ip-10-42-1-239.ap-southeast-2.compute.internal
+db-postgres-default-0-inf-pool-default-z1-2edc2553-1 Running ip-10-42-1-239.ap-southeast-2.compute.internal
+db-postgres-default-0-inf-pool-default-z1-2edc2553-2 Pending <none>
+db-z1-multigateway-2b8e8083-5587d666d5-r59nn Running 13m

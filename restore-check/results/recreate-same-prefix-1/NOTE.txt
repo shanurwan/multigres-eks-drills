@@ -1,0 +1,20 @@
+Not a planned drill: seen while switching clusters between drills (2026-12-01).
+
+1. A MultigresCluster "demo" with durabilityPolicy AT_LEAST_2 and replicasPerCell 2 (6 poolers;
+   durability/manifests/cluster-at-least-2.yaml) was deleted with pvcDeletionPolicy Delete:
+   all PVCs and PVs gone, including the global topology's. Its pgBackRest repository in S3
+   (keyPrefix multigres-demo) was left as it was.
+2. A new "demo" was created from failure-drill/manifests/cluster.yaml (MULTI_CELL_AT_LEAST_2,
+   replicasPerCell 1, 3 poolers), same name, same bucket and keyPrefix, at 16:06 UTC.
+3. Every new pooler logged "starting restore operation" and restored the old cluster's backup
+   (multipooler logs here, 16:07:20). Pod names, and so pooler IDs, are the same as before
+   (p-08de2cdd, p-3c7ba9d3, ... appear in the old cluster's synchronous_standby_names).
+4. multiorch: ShardStuck at 16:07:33, then "leader p-08de2cdd not yet rewind-ready; deferring
+   demote of stale primary". After 12 minutes: all three poolers STANDBY/REPLICA, Shard phase
+   Degraded, message "No primary pod for shard", Available=True (AllPodsReady).
+
+Compare R3 (README, recovery drills): rebuilding against the existing repository came back
+Healthy with most rows missing. Here the restored state names a 6-pooler cohort and a leader the
+new 3-pooler cluster cannot satisfy, and no primary is ever appointed.
+
+Not investigated further; the cluster was deleted and the S3 prefix emptied to continue.

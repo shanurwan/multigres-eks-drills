@@ -1,0 +1,9 @@
+2026-12-01T15:45:05.739Z writer start (12m)
+2026-12-01T15:46:15.457Z fault: node group az2-20261201145703308600000024 (apse2-az3) to 0 and terminate i-063ddc90e1e847b50 
+2026-12-01T15:47:28.895Z instances terminated: i-063ddc90e1e847b50 
+2026-12-01T15:52:36.556Z restore: scale node group az2-20261201145703308600000024 back to 1
+2026-12-01T15:53:23.807Z zone apse2-az3 has a Ready node again
+2026-12-01T15:53:23.935Z waiting for the writer to finish
+2026-12-01T15:57:10.859Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-01T15:57:14.619Z shard Healthy
+2026-12-01T16:02:01.685Z done: durability/results/az-outage-at-least-2-1

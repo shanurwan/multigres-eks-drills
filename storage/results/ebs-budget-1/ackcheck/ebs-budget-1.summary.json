@@ -1,0 +1,26 @@
+{
+  "run": "ebs-budget-1",
+  "attempts": 410722,
+  "acked": 410718,
+  "failed": 0,
+  "ambiguous": 4,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 4,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "17:19:16.413",
+  "last_event": "18:27:43.646",
+  "outages": null,
+  "error_kinds": {
+    "context canceled": 4
+  },
+  "ok_latency_ms": {
+    "p100": 109,
+    "p50": 6,
+    "p95": 7,
+    "p99": 10
+  }
+}

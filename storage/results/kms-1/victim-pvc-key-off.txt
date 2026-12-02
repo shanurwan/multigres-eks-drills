@@ -1,0 +1,36 @@
+Name:          data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0
+Namespace:     multigres-demo
+StorageClass:  multigres-gp3-kms
+Status:        Pending
+Volume:        
+Labels:        app.kubernetes.io/component=shard-pool
+               app.kubernetes.io/instance=demo
+               app.kubernetes.io/managed-by=multigres-operator
+               app.kubernetes.io/name=multigres
+               app.kubernetes.io/part-of=multigres
+               multigres.com/cell=az2
+               multigres.com/cluster=demo
+               multigres.com/database=postgres
+               multigres.com/pool=default
+               multigres.com/shard=0-inf
+               multigres.com/tablegroup=default
+Annotations:   multigres.com/default-backup-key-prefix: clusters/dd56541e-8a1c-4144-ac03-249f8b71008c
+               volume.beta.kubernetes.io/storage-provisioner: ebs.csi.aws.com
+               volume.kubernetes.io/selected-node: ip-10-42-34-167.ap-southeast-2.compute.internal
+               volume.kubernetes.io/storage-provisioner: ebs.csi.aws.com
+Finalizers:    [kubernetes.io/pvc-protection]
+Capacity:      
+Access Modes:  
+VolumeMode:    Filesystem
+Used By:       demo-postgres-default-0-inf-pool-default-az2-7166e172-0
+Events:
+  Type     Reason                Age                  From                                                                                      Message
+  ----     ------                ----                 ----                                                                                      -------
+  Normal   WaitForFirstConsumer  4m5s                 persistentvolume-controller                                                               waiting for first consumer to be created before binding
+  Warning  ProvisioningFailed    4m4s                 ebs.csi.aws.com_ebs-csi-controller-86974df58f-5zpd4_b40f6681-380d-40bb-964d-55b9ba9e5e4d  rpc error: code = Aborted desc = Could not create volume "pvc-28e93b1d-71c3-4f54-a99d-4ecd127cda43": timed out waiting for volume to create: operation error EC2: DescribeVolumes, https response error StatusCode: 400, RequestID: de5ee27d-886a-4252-95bf-695c7558f4aa, api error InvalidVolume.NotFound: The volume 'vol-01bdf9ea051177289' does not exist.
+  Warning  ProvisioningFailed    3m58s                ebs.csi.aws.com_ebs-csi-controller-86974df58f-5zpd4_b40f6681-380d-40bb-964d-55b9ba9e5e4d  rpc error: code = Aborted desc = Could not create volume "pvc-28e93b1d-71c3-4f54-a99d-4ecd127cda43": timed out waiting for volume to create: operation error EC2: DescribeVolumes, https response error StatusCode: 400, RequestID: fce48b78-b27d-4494-923b-0f0dfd36f5bf, api error InvalidVolume.NotFound: The volume 'vol-02cba4587ab11721f' does not exist.
+  Warning  ProvisioningFailed    3m44s                ebs.csi.aws.com_ebs-csi-controller-86974df58f-5zpd4_b40f6681-380d-40bb-964d-55b9ba9e5e4d  rpc error: code = Aborted desc = Could not create volume "pvc-28e93b1d-71c3-4f54-a99d-4ecd127cda43": timed out waiting for volume to create: operation error EC2: DescribeVolumes, https response error StatusCode: 400, RequestID: 0290a565-ca41-4949-ab5a-acd0dbe25bcb, api error InvalidVolume.NotFound: The volume 'vol-05c1cadc7842a3bb2' does not exist.
+  Warning  ProvisioningFailed    2m53s                ebs.csi.aws.com_ebs-csi-controller-86974df58f-5zpd4_b40f6681-380d-40bb-964d-55b9ba9e5e4d  rpc error: code = Aborted desc = Could not create volume "pvc-28e93b1d-71c3-4f54-a99d-4ecd127cda43": timed out waiting for volume to create: operation error EC2: DescribeVolumes, https response error StatusCode: 400, RequestID: 5a3ba7e3-d829-4db6-aa60-ddc9c288b32f, api error InvalidVolume.NotFound: The volume 'vol-026b03d082d80cc3d' does not exist.
+  Normal   Provisioning          109s (x8 over 4m5s)  ebs.csi.aws.com_ebs-csi-controller-86974df58f-5zpd4_b40f6681-380d-40bb-964d-55b9ba9e5e4d  External provisioner is provisioning volume for claim "multigres-demo/data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0"
+  Warning  ProvisioningFailed    109s (x4 over 4m2s)  ebs.csi.aws.com_ebs-csi-controller-86974df58f-5zpd4_b40f6681-380d-40bb-964d-55b9ba9e5e4d  rpc error: code = AlreadyExists desc = Could not create volume "pvc-28e93b1d-71c3-4f54-a99d-4ecd127cda43": parameters on this idempotent request are inconsistent with parameters used in previous request(s)
+  Normal   ExternalProvisioning  13s (x18 over 4m5s)  persistentvolume-controller                                                               Waiting for a volume to be created either by the external provisioner 'ebs.csi.aws.com' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.

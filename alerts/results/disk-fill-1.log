@@ -1,0 +1,17 @@
+2026-12-01T16:28:57.439Z start: primary demo-postgres-default-0-inf-pool-default-az2-7166e172-0; fill 150 MB every 30 s; hold 900 s once full
+2026-12-01T16:59:46.505Z FULL: first refused write: psql: error: connection to server on socket "/var/lib/pooler/pg_sockets/.s.PGSQL.5432" failed: FATAL:  the database system is shutting down command terminated with exit code 2 
+# fault 2026-12-01T16:59:46Z; window -3600 s to +900 s; seconds relative to the fault
+# alert | namespace | object | severity | pending from | firing from | firing until | pending until
+MultigresClusterDegraded | multigres-operator | multigres-operator-controller-manager-887b6c844-r6tjc | warning | -2100 | - | - | +240
+MultigresPoolPodsStuck | multigres-operator | multigres-operator-controller-manager-887b6c844-r6tjc | warning | -2100 | - | - | +240
+MultigresRollingUpdateStuck | multigres-operator | multigres-operator-controller-manager-887b6c844-r6tjc | warning | -2100 | - | - | -2040
+LabPoolVolumeFullWithin1h | multigres-demo | data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 | warning | -1470 | -1170 | +660 | -1200
+LabPoolVolumeFullWithin1h | multigres-demo | data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 | warning | -1440 | -1140 | +660 | -1170
+LabPoolVolumeFullWithin1h | multigres-demo | data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0 | warning | -1440 | -1140 | +300 | -1170
+LabPoolVolumeFullWithin15m | multigres-demo | data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 | critical | -1140 | -1020 | +330 | -1050
+LabPoolVolumeFullWithin15m | multigres-demo | data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 | critical | -1110 | -990 | +420 | -1020
+LabPoolVolumeFullWithin15m | multigres-demo | data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0 | critical | -1110 | -990 | +270 | -1020
+LabPoolVolumeLowSpace | multigres-demo | data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0 | critical | +60 | - | - | +210
+LabPoolVolumeLowSpace | multigres-demo | data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 | critical | -120 | +330 | +900 | +300
+LabPoolVolumeLowSpace | multigres-demo | data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 | critical | -120 | +390 | +900 | +360
+2026-12-01T17:15:21.987Z done: alerts/results/disk-fill-1 (the volumes are left full; the next step grows them or deletes the cluster)

@@ -1,0 +1,2 @@
+NAME                                                      READY   STATUS    RESTARTS   AGE    IP       NODE     NOMINATED NODE                                    READINESS GATES
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0   0/3     Pending   0          4m2s   <none>   <none>   ip-10-42-34-167.ap-southeast-2.compute.internal   0/1

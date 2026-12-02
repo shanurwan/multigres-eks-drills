@@ -1,0 +1,11 @@
+N                                                                 CPU    MEM
+db-global-topo-0                                                  100m   256Mi
+db-global-topo-1                                                  100m   256Mi
+db-global-topo-2                                                  100m   256Mi
+db-multiadmin-6687fdcdb8-nqxmx                                    100m   128Mi
+db-multiadmin-web-55dd4747c-tmxq5                                 50m    64Mi
+db-postgres-default-0-inf-multiorch-z1-2a120c35-5599bffd46lxfq4   50m    64Mi
+db-postgres-default-0-inf-pool-default-z1-2edc2553-0              100m   128Mi
+db-postgres-default-0-inf-pool-default-z1-2edc2553-1              100m   128Mi
+db-postgres-default-0-inf-pool-default-z1-2edc2553-2              100m   128Mi
+db-z1-multigateway-2b8e8083-576c9cdd65-blh7l                      100m   128Mi

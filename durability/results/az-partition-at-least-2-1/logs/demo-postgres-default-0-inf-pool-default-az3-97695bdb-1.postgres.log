@@ -1,0 +1,31 @@
+{"time":"2026-12-01T15:16:58.739587185Z","level":"INFO","msg":"gRPC StopRestoreCommand request","pidfile":"/var/lib/pooler/restore_command.pid","trace_id":"51b2ad5eea8da41c980db2fb99a41c7a","span_id":"8b9b2c4f44ece676"}
+{"time":"2026-12-01T15:16:58.849468044Z","level":"INFO","msg":"gRPC Stop request","mode":"fast","trace_id":"1c54c4763bf920ff448a8eee980dda26","span_id":"c5af0125a180930f"}
+{"time":"2026-12-01T15:16:58.849497671Z","level":"INFO","msg":"stopping Postgres server","data_dir":"/var/lib/pooler/pg_data","mode":"fast","trace_id":"1c54c4763bf920ff448a8eee980dda26","span_id":"c5af0125a180930f"}
+{"time":"2026-12-01T15:16:58.84961457Z","level":"INFO","msg":"taking checkpoint before stopping Postgres","data_dir":"/var/lib/pooler/pg_data"}
+{"time":"2026-12-01T15:16:58.950776213Z","level":"INFO","msg":"checkpoint completed successfully","data_dir":"/var/lib/pooler/pg_data"}
+waiting for server to shut down.... done
+server stopped
+{"time":"2026-12-01T15:16:59.051847265Z","level":"INFO","msg":"Postgres server stopped successfully"}
+{"time":"2026-12-01T15:16:59.056664319Z","level":"INFO","msg":"gRPC PgRewind request","source_host":"demo-postgres-default-0-inf-pool-default-az1-4b646709-0.demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be.multigres-demo.svc.cluster.local","source_port":5432,"dry_run":true,"trace_id":"c2c3aadd6570178c1b04affbfa6df6eb","span_id":"75948371da9265bc"}
+{"time":"2026-12-01T15:16:59.058366288Z","level":"INFO","msg":"executing pg_rewind command","command":"pg_rewind","args":["--source-server","host=demo-postgres-default-0-inf-pool-default-az1-4b646709-0.demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be.multigres-demo.svc.cluster.local port=5432 user=postgres dbname=postgres connect_timeout=5 application_name=az3_p-e2dbb274","--target-pgdata","/var/lib/pooler/pg_data","--dry-run","--restore-target-wal"],"source_server":"host=demo-postgres-default-0-inf-pool-default-az1-4b646709-0.demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be.multigres-demo.svc.cluster.local port=5432 user=postgres dbname=postgres connect_timeout=5 application_name=az3_p-e2dbb274","target_pgdata":"/var/lib/pooler/pg_data","dry_run":true,"trace_id":"c2c3aadd6570178c1b04affbfa6df6eb","span_id":"75948371da9265bc"}
+{"time":"2026-12-01T15:16:59.093339839Z","level":"INFO","msg":"pg_rewind command completed successfully","duration":"34.783301ms","dry_run":true,"output":"pg_rewind: source and target cluster are on the same timeline\npg_rewind: no rewind required\n","trace_id":"c2c3aadd6570178c1b04affbfa6df6eb","span_id":"75948371da9265bc"}
+{"time":"2026-12-01T15:16:59.095297159Z","level":"INFO","msg":"gRPC Restart request","mode":"fast","port":0,"as_standby":true,"trace_id":"7d8a29519110e2b7b50f2a5d923100d3","span_id":"b041c8b412f19709"}
+{"time":"2026-12-01T15:16:59.095344595Z","level":"INFO","msg":"restarting Postgres server as standby","data_dir":"/var/lib/pooler/pg_data","mode":"fast","trace_id":"7d8a29519110e2b7b50f2a5d923100d3","span_id":"b041c8b412f19709"}
+{"time":"2026-12-01T15:16:59.095349366Z","level":"INFO","msg":"stopping Postgres server","data_dir":"/var/lib/pooler/pg_data","mode":"fast","trace_id":"7d8a29519110e2b7b50f2a5d923100d3","span_id":"b041c8b412f19709"}
+{"time":"2026-12-01T15:16:59.095353143Z","level":"INFO","msg":"taking checkpoint before stopping Postgres","data_dir":"/var/lib/pooler/pg_data"}
+{"time":"2026-12-01T15:16:59.116724303Z","level":"WARN","msg":"failed to take checkpoint before stop","error":"checkpoint command failed: exit status 2, output: psql: error: connection to server on socket \"/var/lib/pooler/pg_sockets/.s.PGSQL.5432\" failed: No such file or directory\n\tIs the server running locally and accepting connections on that socket?\n","data_dir":"/var/lib/pooler/pg_data"}
+pg_ctl: PID file "/var/lib/pooler/pg_data/postmaster.pid" does not exist
+Is server running?
+{"time":"2026-12-01T15:16:59.117459556Z","level":"ERROR","msg":"pg_ctl stop failed,","error":"exit status 1"}
+{"time":"2026-12-01T15:16:59.117477114Z","level":"INFO","msg":"Postgres is not running"}
+{"time":"2026-12-01T15:16:59.117531094Z","level":"INFO","msg":"standby.signal created successfully","path":"/var/lib/pooler/pg_data/standby.signal"}
+{"time":"2026-12-01T15:16:59.117538127Z","level":"INFO","msg":"starting Postgres server as standby","data_dir":"/var/lib/pooler/pg_data","port":5432,"timeout":30,"trace_id":"7d8a29519110e2b7b50f2a5d923100d3","span_id":"b041c8b412f19709"}
+{"time":"2026-12-01T15:16:59.11755707Z","level":"INFO","msg":"ensured Unix socket directory exists","socket_dir":"/var/lib/pooler/pg_sockets","trace_id":"7d8a29519110e2b7b50f2a5d923100d3","span_id":"b041c8b412f19709"}
+{"time":"2026-12-01T15:16:59.117572758Z","level":"INFO","msg":"starting Postgres server","data_dir":"/var/lib/pooler/pg_data","trace_id":"7d8a29519110e2b7b50f2a5d923100d3","span_id":"b041c8b412f19709"}
+{"time":"2026-12-01T15:16:59.117581102Z","level":"INFO","msg":"starting Postgres with configuration","port":5432,"data_dir":"/var/lib/pooler/pg_data","config_file":"/var/lib/pooler/pg_data/postgresql.conf"}
+server starting
+{"time":"2026-12-01T15:16:59.123601968Z","level":"INFO","msg":"waiting for Postgres to be ready","trace_id":"7d8a29519110e2b7b50f2a5d923100d3","span_id":"b041c8b412f19709"}
+{"time":"2026-12-01T15:17:00.152150953Z","level":"INFO","msg":"Postgres is ready","attempts":1}
+{"time":"2026-12-01T15:17:00.152276559Z","level":"INFO","msg":"Postgres server started successfully"}
+{"time":"2026-12-01T15:17:00.152290651Z","level":"INFO","msg":"Postgres server restarted as standby successfully","pid":4391}
+{"time":"2026-12-01T15:21:13.267389706Z","level":"INFO","msg":"gRPC StopRestoreCommand request","pidfile":"/var/lib/pooler/restore_command.pid","trace_id":"9469fb9578d57c952c48540b83b9faea","span_id":"81578de402c867d0"}

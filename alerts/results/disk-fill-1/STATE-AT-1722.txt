@@ -1,0 +1,13 @@
+Checked at 17:22 UTC, 22 minutes after the first refused write (16:59:46):
+- primary: az3 (pooler p-08de2cdd), timeline 4; pg_stat_replication on it lists only az1 (streaming, quorum)
+- az2 pooler (rebuilt from backup at 17:03 after the operator's quarantine remediation): pg_is_in_recovery = true,
+  no row in pg_stat_wal_receiver (not streaming); multipooler-az2.log repeats
+  "servers diverged, running pg_rewind with -R flag" / "pg_rewind completed" every few seconds since 17:03:40
+- Shard: phase Healthy, message Ready (shard-at-1722.yaml)
+- free space: az3 (primary) and az1 about 350-500 MiB (observer.txt); the fill stopped when the old primary shut down
+
+Rechecked at 18:28 UTC (85 minutes after the rebuild, after four online grows to 14Gi in storage/results/ebs-budget-1):
+- the primary (az3) still lists only az1 in pg_stat_replication
+- multipooler-az2-to-1828.log: still "pg_rewind completed" about 3 times a minute (15 in the last 5 minutes)
+- Shard: Healthy / Ready (shard-at-1828.yaml)
+The cluster was then deleted for the next drill; the loop was not resolved.

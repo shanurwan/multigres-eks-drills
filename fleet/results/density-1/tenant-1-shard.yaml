@@ -1,0 +1,160 @@
+apiVersion: v1
+items:
+- apiVersion: multigres.com/v1alpha1
+  kind: Shard
+  metadata:
+    annotations:
+      multigres.com/default-backup-key-prefix: clusters/d5bffa64-d17e-46bf-a12b-6bf1e4705267
+    creationTimestamp: "2026-12-02T02:45:07Z"
+    finalizers:
+    - multigres.com/shard-pvc-orphan
+    generation: 1
+    labels:
+      app.kubernetes.io/component: shard
+      app.kubernetes.io/instance: db
+      app.kubernetes.io/managed-by: multigres-operator
+      app.kubernetes.io/name: multigres
+      app.kubernetes.io/part-of: multigres
+      multigres.com/cluster: db
+      multigres.com/database: postgres
+      multigres.com/shard: 0-inf
+      multigres.com/tablegroup: default
+    name: db-postgres-default-0-inf-263748cb
+    namespace: tenant-1
+    ownerReferences:
+    - apiVersion: multigres.com/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: TableGroup
+      name: db-postgres-default-928a92e1
+      uid: 7a0d7d03-ac9d-4226-89c3-f2318a08f870
+    resourceVersion: "187653"
+    uid: 4c9c0f62-6b03-4d76-83b6-223549dfef27
+  spec:
+    backup:
+      filesystem:
+        path: /backups
+        storage:
+          size: 10Gi
+      type: filesystem
+    cellTopologyLabels:
+      z1:
+        topology.k8s.aws/zone-id: apse2-az1
+    databaseName: postgres
+    durabilityPolicy: AT_LEAST_2
+    globalTopoServer:
+      address: db-global-topo.tenant-1.svc:2379
+      implementation: etcd
+      rootPath: /multigres/tenant-1/db/global
+    images:
+      imagePullPolicy: IfNotPresent
+      multiorch: ghcr.io/multigres/multigres@sha256:5c50189cd2f813822a0142e2064ffabe93c5987b7a4da390c9dea2f3fdfbc4d5
+      multipooler: ghcr.io/multigres/multigres@sha256:5c50189cd2f813822a0142e2064ffabe93c5987b7a4da390c9dea2f3fdfbc4d5
+      postgres: ghcr.io/multigres/pgctld@sha256:936c63e2967e07ab2b2ff8218ea8a848db21d4dd3b0cc2b60ddb6dcd7bf119a8
+    logLevels:
+      multiadmin: info
+      multigateway: info
+      multiorch: info
+      multipooler: info
+      pgctld: info
+    multiorch:
+      cells:
+      - z1
+      replicas: 1
+      resources:
+        limits:
+          memory: 128Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+    pools:
+      default:
+        cells:
+        - z1
+        fsGroup: 999
+        multipooler:
+          resources:
+            limits:
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+        postgres:
+          resources:
+            limits:
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+        replicasPerCell: 2
+        storage:
+          size: 1Gi
+        type: readWrite
+    postgresPasswordSecretRef:
+      key: password
+      name: multigres-admin-password
+    postgresSuperuser: postgres
+    pvcDeletionPolicy:
+      whenDeleted: Delete
+      whenScaled: Delete
+    replicas: 2
+    shardName: 0-inf
+    tableGroupName: default
+    topologyPruning:
+      enabled: true
+  status:
+    cells:
+    - z1
+    conditions:
+    - lastTransitionTime: "2026-12-02T02:45:07Z"
+      message: No shard pod mounts a PVC that is being deleted
+      observedGeneration: 1
+      reason: NoMountedPVCBeingDeleted
+      status: "False"
+      type: PVCTerminating
+    - lastTransitionTime: "2026-12-02T02:45:07Z"
+      message: 0/2 pods ready
+      observedGeneration: 1
+      reason: NotAllPodsReady
+      status: "False"
+      type: Available
+    - lastTransitionTime: "2026-12-02T02:45:07Z"
+      message: No PVC is keeping a value that differs from the spec
+      observedGeneration: 1
+      reason: NoStorageChangeIgnored
+      status: "False"
+      type: StorageSpecIgnored
+    - lastTransitionTime: "2026-12-02T02:45:07Z"
+      message: No explicit backup filesystem or pool StorageClass configured; using
+        cluster default
+      observedGeneration: 1
+      reason: StorageClassNotSpecified
+      status: "True"
+      type: StorageClassValid
+    - lastTransitionTime: "2026-12-02T02:45:58Z"
+      message: postures consistent with topology roles
+      observedGeneration: 1
+      reason: Consistent
+      status: "True"
+      type: PostureConsistent
+    - lastTransitionTime: "2026-12-02T02:45:08Z"
+      message: All pods up to date in pool default
+      reason: PodsUpToDate
+      status: "False"
+      type: RollingUpdate
+    message: 'PoolsReady: false, OrchReady: true'
+    observedGeneration: 1
+    orchReady: true
+    phase: Progressing
+    podPostures:
+      db-postgres-default-0-inf-pool-default-z1-2edc2553-0: STANDBY
+      db-postgres-default-0-inf-pool-default-z1-2edc2553-1: STANDBY
+    podRoles:
+      db-postgres-default-0-inf-pool-default-z1-2edc2553-0: REPLICA
+      db-postgres-default-0-inf-pool-default-z1-2edc2553-1: REPLICA
+    poolsReady: false
+    postgresConfig:
+      lastAppliedAt: "2026-12-02T02:45:07Z"
+kind: List
+metadata:
+  resourceVersion: ""

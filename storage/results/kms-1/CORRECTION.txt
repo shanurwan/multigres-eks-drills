@@ -1,0 +1,21 @@
+CORRECTION: the line "victim postgres ready N s after the key was enabled" in timeline.txt is wrong.
+
+kms.sh waited for a container named "postgres" to be ready. The pool pod's containers are
+"multipooler" and "postgres-exporter" (Postgres runs under multipooler), so the wait never matched
+and ran to its 1500 s timeout. The real times, from the replaced pod's conditions and events:
+
+  18:40:17  standby az2 replaced (PVC and pod deleted), key disabled since 18:34:40
+  18:40:25  new PVC created; provisioning fails: InvalidVolume.NotFound, then
+            "AlreadyExists ... parameters on this idempotent request are inconsistent" (csi logs)
+  18:44:42  key enabled
+  18:44:52  pod scheduled (volume created)          +10 s
+  18:44:55  volume attached                          +13 s
+  18:45:31  pod Ready                                +49 s
+  at 19:00  the new standby is in the primary's pg_stat_replication: streaming, quorum
+
+The script is fixed for later runs (it now waits for the pod's Ready condition).
+
+The "shard Healthy 1508 s" line has the same cause: that wait only started after the timeout.
+Writer (verify.json): 240,000 acked, 0 failed, 0 lost, no outage, 18:33:33-19:13:33.
+The observer (observer.txt) stops at 18:40:42, right after the standby was deleted, most likely blocked on
+a command against the deleted pod; there is no record of when the Shard went from Progressing back to Healthy.

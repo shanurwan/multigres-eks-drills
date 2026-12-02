@@ -24,3 +24,8 @@ output "node_groups" {
   description = "Scale one to 0 to take its AZ down"
   value       = { for k, v in module.eks.eks_managed_node_groups : k => v.node_group_id }
 }
+
+output "kms_key_arn" {
+  description = "customer-managed key for encrypted EBS volumes"
+  value       = aws_kms_key.ebs.arn
+}

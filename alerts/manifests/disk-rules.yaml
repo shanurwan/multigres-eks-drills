@@ -1,0 +1,26 @@
+# Not shipped by Multigres or its operator: three disk alerts on the kubelet's volume statistics,
+# for comparison with the operator's 11 rules (none of which is about disk space).
+# The label below is what the shipped Prometheus' ruleSelector matches.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: lab-disk-rules
+  namespace: multigres-operator
+  labels:
+    app.kubernetes.io/name: multigres-operator
+spec:
+  groups:
+    - name: lab-disk
+      rules:
+        - alert: LabPoolVolumeFullWithin1h
+          expr: predict_linear(kubelet_volume_stats_available_bytes{namespace="multigres-demo", persistentvolumeclaim=~".*-pool-.*"}[15m], 3600) < 0
+          for: 5m
+          labels: {severity: warning}
+        - alert: LabPoolVolumeFullWithin15m
+          expr: predict_linear(kubelet_volume_stats_available_bytes{namespace="multigres-demo", persistentvolumeclaim=~".*-pool-.*"}[10m], 900) < 0
+          for: 2m
+          labels: {severity: critical}
+        - alert: LabPoolVolumeLowSpace
+          expr: kubelet_volume_stats_available_bytes{namespace="multigres-demo", persistentvolumeclaim=~".*-pool-.*"} / kubelet_volume_stats_capacity_bytes{namespace="multigres-demo", persistentvolumeclaim=~".*-pool-.*"} < 0.10
+          for: 5m
+          labels: {severity: critical}

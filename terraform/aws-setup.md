@@ -10,6 +10,7 @@ When `kubectl get nodes` shows three nodes, carry on with [step 4 of the reprodu
 - A full round (cluster up, every drill, teardown) takes about 4 hours, so about USD 2.
 - **Destroy the cluster at the end of every session** (step 8). A cluster you forget overnight costs more than the whole round.
 - Terraform also creates a monthly AWS Budget, in case you do forget. It emails you when actual spend passes 50% of `budget_usd` (default USD 40), and when the month's forecast passes 100%.
+- It also creates one customer-managed KMS key, used only by the [KMS drill](../storage/README.md#volumes-encrypted-with-a-customer-managed-kms-key). A key costs USD 1 a month, prorated; `terraform destroy` schedules its deletion for 7 days later.
 
 ## 1. Create the account
 

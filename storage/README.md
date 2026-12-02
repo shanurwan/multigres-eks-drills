@@ -95,3 +95,51 @@ ISOLATE_TARGET=operator ISOLATE_DELETE_STANDBY=1 TAG=opnode storage/scripts/stor
 ```
 
 `node-isolate` leaves the second node in that zone running (scaling back down would let EKS choose which node to drain); scale it down by hand before the next drill, or at teardown.
+
+## EBS modification budget
+
+*1 Dec 2026, same cluster with one pooler per zone (`MULTI_CELL_AT_LEAST_2`), 10 GiB gp3, the drill writer running. Run: [`results/ebs-budget-1`](results/ebs-budget-1).*
+
+EBS allows 4 modifications per volume in a rolling 24 hours. A database that is grown in small steps, by a person or an autoscaler, uses that budget up and then cannot grow at all for up to a day. [`scripts/ebs-budget.sh`](scripts/ebs-budget.sh) grows the default pool through the `MultigresCluster` 5 times by 1 GiB, each step after the previous modification has finished optimizing.
+
+| Grow | Size | All three PVCs resized after |
+|---|---|---|
+| 1 | 10 → 11 GiB | 69 s |
+| 2 | → 12 GiB | 30 s |
+| 3 | → 13 GiB | 68 s |
+| 4 | → 14 GiB | 68 s |
+| 5 | → 15 GiB | **refused** for all three volumes: `VolumeModificationRateExceeded ... Wait until 2026-12-02T17:19:50Z` (24 h after grow 1) |
+
+- **The writer saw nothing:** 410,718 writes acknowledged, 0 failed, 0 lost, no gap; p99 10 ms over the 68 minutes.
+- **After the refusal, nothing above the PVC said so.** The `MultigresCluster` asked for 15 GiB, the volumes stayed at 14 GiB, and the Shard and `MultigresCluster` stayed `Healthy`. The only signal is a `VolumeResizeFailed` event on each PVC, repeated by the CSI resizer. The operator's `StorageSpecIgnored` condition is for changes the operator itself declines to make, not for a resize the cloud refuses.
+- For each grow the operator restarted one pooler (`az2`, the standby rebuilt in the [disk-fill run](../alerts/README.md) and not streaming) "to expand filesystem on PVC"; the other two were not restarted. Why only that one was not investigated.
+
+**What it means:** grow in few, large steps, and treat the fifth resize of a volume in a day as impossible. If anything grows volumes automatically, it needs to know the budget and alert on `VolumeResizeFailed`, because the cluster's status will not change.
+
+## Volumes encrypted with a customer-managed KMS key
+
+*1 Dec 2026, same cluster on StorageClass `multigres-gp3-kms` ([`manifests/cluster-kms.yaml`](manifests/cluster-kms.yaml)), whose key Terraform creates (`aws_kms_key.ebs`, granted to the EBS CSI driver). Run: [`results/kms-1`](results/kms-1).*
+
+[`scripts/kms.sh`](scripts/kms.sh) deploys on the encrypted class, checks every pool volume is encrypted with the key ([`encryption.txt`](results/kms-1/encryption.txt)), then disables the key under load for 5 minutes, replaces one standby the way the operator's quarantine remediation does (pod and PVC deleted) while the key is still off, and enables the key again.
+
+| Step | Observed |
+|---|---|
+| Key disabled, 300 s | Shard `Healthy`; writes unaffected. Attached volumes keep working: the key is needed when a volume is created or attached, not for I/O |
+| Standby replaced with the key off | new PVC `Pending` for the whole 4 minutes: `ProvisioningFailed`, first `InvalidVolume.NotFound` (EC2 accepts the create, then the volume vanishes), then `AlreadyExists ... parameters on this idempotent request are inconsistent` on every retry. Shard `Progressing`, `PoolsReady: false` |
+| Key enabled | volume created and the pod scheduled after 10 s, attached after 13 s, **pod Ready after 49 s**, streaming as a quorum standby by 19:00 |
+| Writer, 40 min | **240,000 acknowledged, 0 failed, 0 lost**, no gap |
+
+The provisioning errors are the ones in [aws-ebs-csi-driver#3010](https://github.com/kubernetes-sigs/aws-ebs-csi-driver/issues/3010): a volume whose key is unusable fails asynchronously, and the driver's retry then collides with its own first request. Here the PVC recovered on its own once the key was back.
+
+**What it means:** a disabled or revoked key does not stop a running shard, which is exactly why it can go unnoticed. It stops the first replacement: a node that fails, a pooler the operator rebuilds, a scale-up. Alert on the key's state (CloudTrail `DisableKey`, `ScheduleKeyDeletion`, key policy changes) and on PVCs `Pending` with `ProvisioningFailed`, not on the shard.
+
+The run's own timeline has two wrong lines (a readiness check on a container that does not exist); [`results/kms-1/CORRECTION.txt`](results/kms-1/CORRECTION.txt) gives the real times from the pod's conditions and events, and the script is fixed.
+
+### Reproduce
+
+```sh
+storage/scripts/ebs-budget.sh 1    # GROWS (5), STEP_GI (1), RUN_FOR after the last grow (600 s); the writer must be running
+storage/scripts/kms.sh 1           # deploys the encrypted cluster itself; needs an empty S3 backup prefix (below)
+```
+
+Recreating a cluster with the same name against a non-empty backup prefix does not come up cleanly (see [`../restore-check/results/recreate-same-prefix-1`](../restore-check/results/recreate-same-prefix-1/NOTE.txt)); empty the prefix first: `aws s3 rm s3://<bucket>/multigres-demo --recursive`.
