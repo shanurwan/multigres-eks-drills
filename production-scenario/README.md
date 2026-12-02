@@ -4,6 +4,8 @@ Two Supabase-shaped workloads run through the Multigres gateway while the primar
 
 This builds on [`../failure-drill`](../failure-drill/failure-drill.md): same EKS cluster, same fault, same acknowledged-write checker. What's new is what real clients and a real Supabase service see.
 
+A second scenario, a running application's tables moved into Multigres with its migrator while it writes, is in [`migration/`](migration/README.md).
+
 ## System under test
 
 | Part | Version | Where |

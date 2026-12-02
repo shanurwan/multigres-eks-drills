@@ -1,0 +1,11 @@
+run,variant,cutover,app_acked,missing_on_source,missing_on_target,app_longest_pause_s,bystander_ok,bystander_not_ok,bystander_errors,bystander_longest_gap_s,bystander_gap_from
+a1-operator,baseline,not attempted,27536,0,4917,0.05,2369,2376,MTF01x1212 57P03x1119 failed to connect to `user=posx40 timeout: context deadline excex3,176.7,19:39:18.109
+b1-baseline,baseline,ERROR after 30.002 s,51736,0,0,0.06,896,2188,MTF01x1801 57P03x341 failed to connect to `user=posx39 timeout: context deadline excex4,182.0,20:11:21.896
+b2-cutover,cut over m_b1_baseline,ERROR after 30.002 s,15480,0,2064,30.02,0,1124,57P03x1089 failed to connect to `user=posx35,0.0,
+b3-baseline-300k,baseline,ok 0.845 s,51184,0,0,4.37,3492,980,57P03x962 failed to connect to `user=posx16 timeout: context deadline excex2,83.8,20:33:06.298
+b4-kill-switch,kill-switch,ok 0.914 s,26088,26088,0,0.07,3922,920,57P03x903 failed to connect to `user=posx15 timeout: context deadline excex2,79.8,20:41:14.519
+b5-rollback,rollback,ok 0.826 s,61760,0,0,10.05,2812,2286,MTF01x1177 57P03x1083 failed to connect to `user=posx20 MTB02x3,77.5,20:50:15.594
+b6-noquiesce,noquiesce,ok 0.828 s,60208,25776,1760,0.77,3592,981,57P03x943 failed to connect to `user=posx35 timeout: context deadline excex2 MTB02x1,120.2,20:59:34.613
+b7-kill-switch,kill-switch,ok 0.786 s,58400,25832,0,6.06,3498,1119,57P03x1083 failed to connect to `user=posx34 timeout: context deadline excex2,119.2,21:07:53.285
+b8-kill-copy,kill-copy,ok 0.385 s,58592,0,0,4.08,3502,1288,MTF01x1260 failed to connect to `user=posx11 57P03x11 timeout: context deadline excex3,87.4,21:17:44.323
+b9-kill-switch-reseed,kill-switch-reseed,ok 0.819 s,84709,51357,0,6.0,6056,1043,57P03x1002 failed to connect to `user=posx38 timeout: context deadline excex2 MTB02x1,122.6,21:27:03.314

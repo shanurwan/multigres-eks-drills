@@ -1,0 +1,49 @@
+21:25:30.441 > DROP MIGRATION IF EXISTS m_b8_kill_copy FORCE;
+21:25:30.480 < ok DROP MIGRATION (0 rows, 0.039 s)
+21:25:33.285 > DROP CONNECTION IF EXISTS src_b8_kill_copy;
+21:25:33.295 < ok DROP CONNECTION (0 rows, 0.010 s)
+21:25:35.899 > DROP TABLE IF EXISTS orders, transfers, accounts, bystander;
+21:25:35.929 < ok DROP TABLE (0 rows, 0.030 s)
+21:25:38.734 quit
+ALTER ROLE
+ALTER ROLE
+GRANT
+ setval | setval 
+--------+--------
+ 478920 |  59616
+(1 row)
+
+ subname 
+---------
+(0 rows)
+
+ slot_name 
+-----------
+(0 rows)
+
+ pubname 
+---------
+(0 rows)
+
+2026-12-02T21:25:46.037Z run b9-kill-switch-reseed variant kill-switch-reseed
+2026-12-02T21:26:20.564Z application and bystander started
+2026-12-02T21:27:00.316Z CREATE MIGRATION: 21:26:58.429 < ok CREATE MIGRATION (0 rows, 0.032 s)
+2026-12-02T21:27:27.028Z PHASE IMPORT sent
+2026-12-02T21:27:29.284Z PHASE IMPORT: 21:27:27.289 < ok ALTER MIGRATION (0 rows, 0.212 s)
+2026-12-02T21:27:42.052Z IMPORTING: 21:27:40.827 wait done: IMPORTING
+2026-12-02T21:29:05.072Z PHASE EXPORT sent
+2026-12-02T21:29:05.073Z force-deleting the target's primary pod demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 (as the cutover is sent)
+2026-12-02T21:29:09.115Z PHASE EXPORT: 21:29:05.976 < ok ALTER MIGRATION (0 rows, 0.819 s)
+2026-12-02T21:29:11.221Z application flipped to the gateway
+2026-12-02T21:30:14.267Z reverse link before reseed: "reverse_link_error": "reverse export subscription exists but its slot is missing or unusable"
+2026-12-02T21:30:14.268Z reseed-reverse-link sent
+2026-12-02T21:30:17.061Z reseed-reverse-link returned: {   "migration": {     "id": "1796246818420932461",     "name": "m_b9_kill_switch_reseed",     "connection_name": "src_b9_kill_switch_reseed",     "target": {       "database": "postgres",       "table_group": "default",       "shard": "0-inf"     },     "objects": {       "table": {         "qualif
+2026-12-02T21:31:19.492Z reverse link after reseed: "reverse_link_error": "reseed in progress"
+2026-12-02T21:33:28.018Z application and bystander stopped
+collected production-scenario/migration/results/b9-kill-switch-reseed
+pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 created
+pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 condition met
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-13-17.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-33-180.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-22-177.ap-southeast-2.compute.internal standby
+BATCH DONE

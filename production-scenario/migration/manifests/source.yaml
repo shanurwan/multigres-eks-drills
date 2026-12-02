@@ -1,0 +1,103 @@
+# The database being moved into Multigres: a plain Postgres 17 in its own namespace,
+# as a customer's existing database would be (self-managed or a VM, reachable over the VPC).
+# The tables belong to the application role "app", the way an application usually owns
+# its schema; the migration connects as the superuser "postgres".
+# The passwords come from the Secret pg-source, created by scripts/setup.sh.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: migration-src
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pg-source-init
+  namespace: migration-src
+data:
+  10-app.sh: |
+    #!/bin/sh
+    set -e
+    psql -v ON_ERROR_STOP=1 -U postgres -d postgres <<SQL
+    CREATE ROLE app LOGIN PASSWORD '$APP_PASSWORD';
+    CREATE DATABASE app OWNER app;
+    SQL
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pg-source
+  namespace: migration-src
+spec:
+  selector: {app: pg-source}
+  ports: [{name: postgres, port: 5432}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: pg-source
+  namespace: migration-src
+spec:
+  serviceName: pg-source
+  replicas: 1
+  selector: {matchLabels: {app: pg-source}}
+  template:
+    metadata:
+      labels: {app: pg-source}
+    spec:
+      nodeSelector:
+        topology.k8s.aws/zone-id: ZONE_ID_1
+      securityContext: {fsGroup: 999}
+      containers:
+        - name: postgres
+          image: postgres:17.7
+          args:
+            - -c
+            - wal_level=logical
+            - -c
+            - max_wal_senders=10
+            - -c
+            - max_replication_slots=10
+            - -c
+            - shared_buffers=256MB
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: pg-source, key: postgres}}
+            - name: APP_PASSWORD
+              valueFrom: {secretKeyRef: {name: pg-source, key: app}}
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          ports: [{containerPort: 5432}]
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+          readinessProbe:
+            exec: {command: [pg_isready, -U, postgres]}
+            periodSeconds: 5
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+            - {name: init, mountPath: /docker-entrypoint-initdb.d}
+      volumes:
+        - name: init
+          configMap: {name: pg-source-init, defaultMode: 0755}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: multigres-gp3
+        resources: {requests: {storage: 20Gi}}
+---
+# The application: migcheck, copied in by scripts/setup.sh. It writes to the source until
+# /tmp/endpoint says "gateway", then to Multigres.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+  namespace: migration-src
+spec:
+  nodeSelector:
+    topology.k8s.aws/zone-id: ZONE_ID_2
+  containers:
+    - name: app
+      image: alpine:3.20
+      command: [sleep, infinity]
+      resources:
+        requests: {cpu: 200m, memory: 128Mi}

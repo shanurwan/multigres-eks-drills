@@ -1,0 +1,17 @@
+20:40:21.933 session open
+20:40:26.941 > CREATE TABLE IF NOT EXISTS bystander (run text, worker int, seq bigint, at timestamptz DEFAULT now(), PRIMARY KEY (run, worker, seq));
+20:40:26.953 < ok CREATE TABLE (0 rows, 0.012 s)
+20:41:09.220 > CREATE CONNECTION src_b4_kill_switch OPTIONS (host 'pg-source.migration-src.svc', port '5432', dbname 'app', user 'postgres', password '***', sslmode 'disable');
+20:41:09.227 < ok CREATE CONNECTION (0 rows, 0.006 s)
+20:41:11.631 > CREATE MIGRATION m_b4_kill_switch CONNECTION src_b4_kill_switch FOR TABLE public.accounts, public.orders, public.transfers WITH (quiesce_roles = 'app');
+20:41:11.651 < ok CREATE MIGRATION (0 rows, 0.020 s)
+20:41:19.264 > ALTER MIGRATION m_b4_kill_switch PHASE IMPORT;
+20:41:19.426 < ok ALTER MIGRATION (0 rows, 0.162 s)
+20:41:26.838 wait m_b4_kill_switch for IMPORTING (up to 40m0s)
+20:41:26.850   phase=IMPORTING dir=IMPORT relations=3/3 lag_bytes=8 lag_seconds=0.000 err=
+20:41:26.850 wait done: IMPORTING
+20:42:33.556 > ALTER MIGRATION m_b4_kill_switch PHASE EXPORT WHEN (lag_bytes < '64 MiB') WITH (wait_timeout = '120s');
+20:42:34.470 < ok ALTER MIGRATION (0 rows, 0.914 s)
+20:45:04.711 > SELECT * FROM multigres.stat_migration WHERE migration_name = 'm_b4_kill_switch';
+20:45:04.719   [1796244071644065617 m_b4_kill_switch src_b4_kill_switch (postgres,default,0-inf) EXPORTING EXPORT 0 0 0 0.000 ]
+20:45:04.719 < ok SELECT 1 (1 rows, 0.008 s)

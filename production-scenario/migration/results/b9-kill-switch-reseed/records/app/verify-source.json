@@ -1,0 +1,49 @@
+{
+  "accounts": 1000,
+  "accounts_off_ledger": 0,
+  "balance_sum": 1000000,
+  "balance_sum_expected": 1000000,
+  "by_endpoint": {
+    "gateway": {
+      "ok": 51357
+    },
+    "source": {
+      "ambiguous": 8,
+      "failed": 1175,
+      "ok": 33352
+    }
+  },
+  "cutover_no_ack_seconds": 6.001,
+  "errors": {
+    "source ambiguous 57P01 FATAL: terminating connection due to administrator": 8,
+    "source failed 53300 failed to connect to `user=app database=app`:": 1175
+  },
+  "events": 85892,
+  "first_ack_gateway": "21:29:11.214",
+  "last_ack_gateway": "21:33:27.947",
+  "last_ack_source": "21:29:05.212",
+  "longest_no_ack_from": "21:29:05.212",
+  "longest_no_ack_seconds": 6.001,
+  "max_order_id": 503936,
+  "orders": {
+    "Acked": 63533,
+    "AckedMissing": 38517,
+    "IDMismatch": 0,
+    "Ambiguous": 8,
+    "AmbiguousPresent": 0,
+    "Failed": 879,
+    "FailedPresent": 0
+  },
+  "run": "b9-kill-switch-reseed",
+  "side": "source",
+  "source_ack_after_gw": "",
+  "transfers": {
+    "Acked": 21176,
+    "AckedMissing": 12840,
+    "IDMismatch": 0,
+    "Ambiguous": 0,
+    "AmbiguousPresent": 0,
+    "Failed": 296,
+    "FailedPresent": 0
+  }
+}

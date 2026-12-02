@@ -1,0 +1,17 @@
+20:58:44.333 session open
+20:58:48.741 > CREATE TABLE IF NOT EXISTS bystander (run text, worker int, seq bigint, at timestamptz DEFAULT now(), PRIMARY KEY (run, worker, seq));
+20:58:48.752 < ok CREATE TABLE (0 rows, 0.011 s)
+20:59:29.418 > CREATE CONNECTION src_b6_noquiesce OPTIONS (host 'pg-source.migration-src.svc', port '5432', dbname 'app', user 'postgres', password '***', sslmode 'disable');
+20:59:29.424 < ok CREATE CONNECTION (0 rows, 0.007 s)
+20:59:31.828 > CREATE MIGRATION m_b6_noquiesce CONNECTION src_b6_noquiesce FOR TABLE public.accounts, public.orders, public.transfers ;
+20:59:31.854 < ok CREATE MIGRATION (0 rows, 0.025 s)
+20:59:57.294 > ALTER MIGRATION m_b6_noquiesce PHASE IMPORT;
+20:59:57.498 < ok ALTER MIGRATION (0 rows, 0.204 s)
+21:00:05.715 wait m_b6_noquiesce for IMPORTING (up to 40m0s)
+21:00:05.749   phase=IMPORTING dir=IMPORT relations=3/3 lag_bytes=4392 lag_seconds=0.013 err=
+21:00:05.749 wait done: IMPORTING
+21:01:34.087 > ALTER MIGRATION m_b6_noquiesce PHASE EXPORT WHEN (lag_bytes < '64 MiB') WITH (wait_timeout = '120s');
+21:01:34.915 < ok ALTER MIGRATION (0 rows, 0.828 s)
+21:03:48.122 > SELECT * FROM multigres.stat_migration WHERE migration_name = 'm_b6_noquiesce';
+21:03:48.127   [1796245171846647813 m_b6_noquiesce src_b6_noquiesce (postgres,default,0-inf) EXPORTING EXPORT 0 0 12129616 0.000 ]
+21:03:48.127 < ok SELECT 1 (1 rows, 0.005 s)

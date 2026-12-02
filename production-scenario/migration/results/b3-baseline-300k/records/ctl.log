@@ -1,0 +1,22 @@
+20:32:15.259 session open
+20:32:19.667 > CREATE TABLE IF NOT EXISTS bystander (run text, worker int, seq bigint, at timestamptz DEFAULT now(), PRIMARY KEY (run, worker, seq));
+20:32:19.689 < ok CREATE TABLE (0 rows, 0.023 s)
+20:33:03.356 > CREATE CONNECTION src_b3_baseline_300k OPTIONS (host 'pg-source.migration-src.svc', port '5432', dbname 'app', user 'postgres', password '***', sslmode 'disable');
+20:33:03.364 < ok CREATE CONNECTION (0 rows, 0.008 s)
+20:33:05.968 > CREATE MIGRATION m_b3_baseline_300k CONNECTION src_b3_baseline_300k FOR TABLE public.accounts, public.orders, public.transfers WITH (quiesce_roles = 'app');
+20:33:05.991 < ok CREATE MIGRATION (0 rows, 0.023 s)
+20:33:12.601 > ALTER MIGRATION m_b3_baseline_300k PHASE IMPORT;
+20:33:12.761 < ok ALTER MIGRATION (0 rows, 0.160 s)
+20:33:19.371 wait m_b3_baseline_300k for IMPORTING (up to 40m0s)
+20:33:19.382   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=0 lag_seconds=0.010 err=
+20:33:20.393   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=0 lag_seconds=0.002 err=
+20:33:21.410   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=5928 lag_seconds=0.002 err=
+20:33:22.420   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=0 lag_seconds=0.002 err=
+20:33:23.431   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=0 lag_seconds=0.003 err=
+20:33:24.444   phase=IMPORTING dir=IMPORT relations=3/3 lag_bytes=2184 lag_seconds=0.058 err=
+20:33:24.444 wait done: IMPORTING
+20:34:29.345 > ALTER MIGRATION m_b3_baseline_300k PHASE EXPORT WHEN (lag_bytes < '64 MiB') WITH (wait_timeout = '120s');
+20:34:30.191 < ok ALTER MIGRATION (0 rows, 0.845 s)
+20:36:37.991 > SELECT * FROM multigres.stat_migration WHERE migration_name = 'm_b3_baseline_300k';
+20:36:37.994   [1796243585981214465 m_b3_baseline_300k src_b3_baseline_300k (postgres,default,0-inf) EXPORTING EXPORT 0 0 0 0.000 ]
+20:36:37.994 < ok SELECT 1 (1 rows, 0.003 s)

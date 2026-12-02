@@ -1,0 +1,2 @@
+Error: failed to set migration direction: rpc error: code = Unknown desc = EXPORT requires --migration-target-advertise-host set to a gateway address reachable from the source
+command terminated with exit code 1

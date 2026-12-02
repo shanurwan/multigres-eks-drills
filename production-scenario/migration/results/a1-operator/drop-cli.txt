@@ -1,0 +1,2 @@
+Error: failed to drop migration: rpc error: code = Unknown desc = commit update migration: failed to commit transaction: failed to read message: EOF
+command terminated with exit code 1

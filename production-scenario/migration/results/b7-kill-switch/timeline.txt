@@ -1,0 +1,11 @@
+2026-12-02T21:06:34.031Z run b7-kill-switch variant kill-switch
+2026-12-02T21:07:11.338Z application and bystander started
+2026-12-02T21:07:51.522Z CREATE MIGRATION: 21:07:49.322 < ok CREATE MIGRATION (0 rows, 0.033 s)
+2026-12-02T21:08:15.362Z PHASE IMPORT sent
+2026-12-02T21:08:17.439Z PHASE IMPORT: 21:08:15.571 < ok ALTER MIGRATION (0 rows, 0.206 s)
+2026-12-02T21:08:27.331Z IMPORTING: 21:08:25.853 wait done: IMPORTING
+2026-12-02T21:09:51.661Z PHASE EXPORT sent
+2026-12-02T21:09:51.663Z force-deleting the target's primary pod demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 (as the cutover is sent)
+2026-12-02T21:09:55.758Z PHASE EXPORT: 21:09:52.572 < ok ALTER MIGRATION (0 rows, 0.786 s)
+2026-12-02T21:09:57.929Z application flipped to the gateway
+2026-12-02T21:12:07.142Z application and bystander stopped

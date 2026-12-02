@@ -1,0 +1,55 @@
+gateway did not serve; verified on the primary pooler demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 directly
+{
+  "accounts": 1000,
+  "accounts_off_ledger": 0,
+  "balance_sum": 1000000,
+  "balance_sum_expected": 1000000,
+  "by_endpoint": {
+    "gateway": {
+      "ambiguous": 6,
+      "failed": 2,
+      "ok": 19112
+    },
+    "source": {
+      "ambiguous": 8,
+      "failed": 1760,
+      "ok": 42648
+    }
+  },
+  "cutover_no_ack_seconds": 0,
+  "errors": {
+    "gateway ambiguous  timeout: context deadline exceeded": 6,
+    "gateway failed MTB02 ERROR: failover buffer timeout (SQLSTATE MTB02)": 2,
+    "source ambiguous 57P01 FATAL: terminating connection due to administrator": 8,
+    "source failed 23505 ERROR: duplicate key value violates unique": 896,
+    "source failed 53300 failed to connect to `user=app database=app`:": 864
+  },
+  "events": 63536,
+  "first_ack_gateway": "20:51:36.762",
+  "last_ack_gateway": "20:53:12.274",
+  "last_ack_source": "20:54:59.632",
+  "longest_no_ack_from": "20:53:12.274",
+  "longest_no_ack_seconds": 10.053,
+  "max_order_id": 384720,
+  "orders": {
+    "Acked": 46328,
+    "AckedMissing": 0,
+    "IDMismatch": 0,
+    "Ambiguous": 8,
+    "AmbiguousPresent": 0,
+    "Failed": 1320,
+    "FailedPresent": 0
+  },
+  "run": "b5-rollback",
+  "side": "target",
+  "source_ack_after_gw": "20:53:22.327",
+  "transfers": {
+    "Acked": 15432,
+    "AckedMissing": 0,
+    "IDMismatch": 0,
+    "Ambiguous": 6,
+    "AmbiguousPresent": 0,
+    "Failed": 442,
+    "FailedPresent": 0
+  }
+}

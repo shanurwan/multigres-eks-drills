@@ -1,0 +1,6 @@
+2026-12-02T20:19:20.652Z run b2-cutover: cut over m_b1_baseline (session of b1-baseline), gate lag_bytes < 64 MiB
+2026-12-02T20:19:28.245Z application and bystander started
+2026-12-02T20:20:32.540Z PHASE EXPORT sent
+2026-12-02T20:21:04.575Z PHASE EXPORT: 20:21:02.603 < ERROR 30.002 s: ERROR: rpc error: code = DeadlineExceeded desc = context deadline exceeded (SQLSTATE XX000)
+2026-12-02T20:21:13.023Z application and bystander stopped
+collected production-scenario/migration/results/b2-cutover

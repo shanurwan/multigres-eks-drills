@@ -1,0 +1,132 @@
+20:58:05.752 > DROP MIGRATION IF EXISTS m_b5_rollback FORCE;
+20:58:05.844 < ok DROP MIGRATION (0 rows, 0.092 s)
+20:58:08.048 > DROP CONNECTION IF EXISTS src_b5_rollback;
+20:58:08.055 < ok DROP CONNECTION (0 rows, 0.007 s)
+20:58:10.058 > DROP TABLE IF EXISTS orders, transfers, accounts, bystander;
+20:58:10.085 < ok DROP TABLE (0 rows, 0.028 s)
+20:58:12.289 quit
+ALTER ROLE
+ALTER ROLE
+GRANT
+ setval | setval 
+--------+--------
+ 384720 |  28224
+(1 row)
+
+ subname 
+---------
+(0 rows)
+
+ slot_name 
+-----------
+(0 rows)
+
+ pubname 
+---------
+(0 rows)
+
+2026-12-02T20:58:18.920Z run b6-noquiesce variant noquiesce
+2026-12-02T20:58:52.861Z application and bystander started
+2026-12-02T20:59:33.880Z CREATE MIGRATION: 20:59:31.854 < ok CREATE MIGRATION (0 rows, 0.025 s)
+2026-12-02T20:59:57.173Z PHASE IMPORT sent
+2026-12-02T20:59:59.731Z PHASE IMPORT: 20:59:57.498 < ok ALTER MIGRATION (0 rows, 0.204 s)
+2026-12-02T21:00:08.363Z IMPORTING: 21:00:05.749 wait done: IMPORTING
+2026-12-02T21:01:34.020Z PHASE EXPORT sent
+2026-12-02T21:01:36.281Z PHASE EXPORT: 21:01:34.915 < ok ALTER MIGRATION (0 rows, 0.828 s)
+2026-12-02T21:01:43.749Z application flipped to the gateway
+2026-12-02T21:03:52.621Z application and bystander stopped
+collected production-scenario/migration/results/b6-noquiesce
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-13-17.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-33-180.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-22-177.ap-southeast-2.compute.internal primary
+21:06:20.194 > DROP MIGRATION IF EXISTS m_b6_noquiesce FORCE;
+21:06:20.230 < ok DROP MIGRATION (0 rows, 0.036 s)
+21:06:22.434 > DROP CONNECTION IF EXISTS src_b6_noquiesce;
+21:06:22.440 < ok DROP CONNECTION (0 rows, 0.006 s)
+21:06:24.645 > DROP TABLE IF EXISTS orders, transfers, accounts, bystander;
+21:06:24.671 < ok DROP TABLE (0 rows, 0.027 s)
+21:06:26.875 quit
+ALTER ROLE
+ALTER ROLE
+GRANT
+ setval | setval 
+--------+--------
+ 410544 |  36832
+(1 row)
+
+ subname 
+---------
+(0 rows)
+
+ slot_name 
+-----------
+(0 rows)
+
+ pubname 
+---------
+(0 rows)
+
+2026-12-02T21:06:34.031Z run b7-kill-switch variant kill-switch
+2026-12-02T21:07:11.338Z application and bystander started
+2026-12-02T21:07:51.522Z CREATE MIGRATION: 21:07:49.322 < ok CREATE MIGRATION (0 rows, 0.033 s)
+2026-12-02T21:08:15.362Z PHASE IMPORT sent
+2026-12-02T21:08:17.439Z PHASE IMPORT: 21:08:15.571 < ok ALTER MIGRATION (0 rows, 0.206 s)
+2026-12-02T21:08:27.331Z IMPORTING: 21:08:25.853 wait done: IMPORTING
+2026-12-02T21:09:51.661Z PHASE EXPORT sent
+2026-12-02T21:09:51.663Z force-deleting the target's primary pod demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 (as the cutover is sent)
+2026-12-02T21:09:55.758Z PHASE EXPORT: 21:09:52.572 < ok ALTER MIGRATION (0 rows, 0.786 s)
+2026-12-02T21:09:57.929Z application flipped to the gateway
+2026-12-02T21:12:07.142Z application and bystander stopped
+collected production-scenario/migration/results/b7-kill-switch
+21:13:55 recreating demo-postgres-default-0-inf-pool-default-az3-97695bdb-0
+pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 created
+pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 condition met
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-13-17.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-33-180.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-22-177.ap-southeast-2.compute.internal standby
+21:15:36.750 > DROP MIGRATION IF EXISTS m_b7_kill_switch FORCE;
+21:15:36.793 < ok DROP MIGRATION (0 rows, 0.043 s)
+21:15:39.397 > DROP CONNECTION IF EXISTS src_b7_kill_switch;
+21:15:39.405 < ok DROP CONNECTION (0 rows, 0.008 s)
+21:15:41.608 > DROP TABLE IF EXISTS orders, transfers, accounts, bystander;
+21:15:41.635 < ok DROP TABLE (0 rows, 0.026 s)
+21:15:43.839 quit
+ALTER ROLE
+ALTER ROLE
+GRANT
+ setval | setval 
+--------+--------
+ 434976 |  44968
+(1 row)
+
+ subname 
+---------
+(0 rows)
+
+ slot_name 
+-----------
+(0 rows)
+
+ pubname 
+---------
+(0 rows)
+
+2026-12-02T21:15:50.820Z run b8-kill-copy variant kill-copy
+2026-12-02T21:16:29.469Z application and bystander started
+2026-12-02T21:17:11.222Z CREATE MIGRATION: 21:17:09.112 < ok CREATE MIGRATION (0 rows, 0.037 s)
+2026-12-02T21:17:35.960Z PHASE IMPORT sent
+2026-12-02T21:17:38.963Z force-deleting the target's primary pod demo-postgres-default-0-inf-pool-default-az2-7166e172-0 (during the initial copy)
+2026-12-02T21:17:43.376Z PHASE IMPORT: 21:17:36.178 < ok ALTER MIGRATION (0 rows, 0.225 s)
+2026-12-02T21:17:53.577Z IMPORTING: 21:17:51.499 wait done: IMPORTING
+2026-12-02T21:19:11.442Z PHASE EXPORT sent
+2026-12-02T21:19:13.541Z PHASE EXPORT: 21:19:11.812 < ok ALTER MIGRATION (0 rows, 0.385 s)
+2026-12-02T21:19:15.575Z application flipped to the gateway
+2026-12-02T21:21:23.933Z application and bystander stopped
+collected production-scenario/migration/results/b8-kill-copy
+21:23:09 recreating demo-postgres-default-0-inf-pool-default-az2-7166e172-0
+pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0 created
+pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0 condition met
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-13-17.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-33-180.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-22-177.ap-southeast-2.compute.internal primary
+BATCH DONE

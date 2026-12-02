@@ -1,0 +1,20 @@
+20:49:25.189 session open
+20:49:29.597 > CREATE TABLE IF NOT EXISTS bystander (run text, worker int, seq bigint, at timestamptz DEFAULT now(), PRIMARY KEY (run, worker, seq));
+20:49:29.609 < ok CREATE TABLE (0 rows, 0.012 s)
+20:50:10.277 > CREATE CONNECTION src_b5_rollback OPTIONS (host 'pg-source.migration-src.svc', port '5432', dbname 'app', user 'postgres', password '***', sslmode 'disable');
+20:50:10.285 < ok CREATE CONNECTION (0 rows, 0.008 s)
+20:50:12.689 > CREATE MIGRATION m_b5_rollback CONNECTION src_b5_rollback FOR TABLE public.accounts, public.orders, public.transfers WITH (quiesce_roles = 'app');
+20:50:12.720 < ok CREATE MIGRATION (0 rows, 0.031 s)
+20:50:19.331 > ALTER MIGRATION m_b5_rollback PHASE IMPORT;
+20:50:19.548 < ok ALTER MIGRATION (0 rows, 0.217 s)
+20:50:25.557 wait m_b5_rollback for IMPORTING (up to 40m0s)
+20:50:25.571   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=0 lag_seconds=0.002 err=
+20:50:26.584   phase=IMPORTING dir=IMPORT relations=3/3 lag_bytes=0 lag_seconds=0.004 err=
+20:50:26.584 wait done: IMPORTING
+20:51:32.288 > ALTER MIGRATION m_b5_rollback PHASE EXPORT WHEN (lag_bytes < '64 MiB') WITH (wait_timeout = '120s');
+20:51:33.114 < ok ALTER MIGRATION (0 rows, 0.826 s)
+20:53:12.267 > ALTER MIGRATION m_b5_rollback PHASE IMPORT;
+20:53:12.451 < ok ALTER MIGRATION (0 rows, 0.184 s)
+20:54:55.210 > SELECT * FROM multigres.stat_migration WHERE migration_name = 'm_b5_rollback';
+20:54:55.224   [1796244612712115409 m_b5_rollback src_b5_rollback (postgres,default,0-inf) IMPORTING IMPORT 3 3 0 0.021 ]
+20:54:55.224 < ok SELECT 1 (1 rows, 0.014 s)

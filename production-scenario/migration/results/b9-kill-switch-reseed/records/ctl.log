@@ -1,0 +1,24 @@
+21:26:12.093 session open
+21:26:16.301 > CREATE TABLE IF NOT EXISTS bystander (run text, worker int, seq bigint, at timestamptz DEFAULT now(), PRIMARY KEY (run, worker, seq));
+21:26:16.321 < ok CREATE TABLE (0 rows, 0.021 s)
+21:26:56.385 > CREATE CONNECTION src_b9_kill_switch_reseed OPTIONS (host 'pg-source.migration-src.svc', port '5432', dbname 'app', user 'postgres', password '***', sslmode 'disable');
+21:26:56.393 < ok CREATE CONNECTION (0 rows, 0.008 s)
+21:26:58.397 > CREATE MIGRATION m_b9_kill_switch_reseed CONNECTION src_b9_kill_switch_reseed FOR TABLE public.accounts, public.orders, public.transfers WITH (quiesce_roles = 'app');
+21:26:58.429 < ok CREATE MIGRATION (0 rows, 0.032 s)
+21:27:27.077 > ALTER MIGRATION m_b9_kill_switch_reseed PHASE IMPORT;
+21:27:27.289 < ok ALTER MIGRATION (0 rows, 0.212 s)
+21:27:33.699 wait m_b9_kill_switch_reseed for IMPORTING (up to 40m0s)
+21:27:33.713   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=0 lag_seconds=0.005 err=
+21:27:34.729   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=0 lag_seconds=0.003 err=
+21:27:35.748   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=1328 lag_seconds=0.003 err=
+21:27:36.761   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=0 lag_seconds=0.003 err=
+21:27:37.776   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=2296 lag_seconds=0.004 err=
+21:27:38.792   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=336 lag_seconds=0.006 err=
+21:27:39.807   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=0 lag_seconds=0.004 err=
+21:27:40.826   phase=IMPORTING dir=IMPORT relations=3/3 lag_bytes=2072 lag_seconds=0.022 err=
+21:27:40.827 wait done: IMPORTING
+21:29:05.157 > ALTER MIGRATION m_b9_kill_switch_reseed PHASE EXPORT WHEN (lag_bytes < '64 MiB') WITH (wait_timeout = '120s');
+21:29:05.976 < ok ALTER MIGRATION (0 rows, 0.819 s)
+21:33:23.784 > SELECT * FROM multigres.stat_migration WHERE migration_name = 'm_b9_kill_switch_reseed';
+21:33:23.788   [1796246818420932461 m_b9_kill_switch_reseed src_b9_kill_switch_reseed (postgres,default,0-inf) EXPORTING EXPORT 0 0 1432 0.000 ]
+21:33:23.788 < ok SELECT 1 (1 rows, 0.004 s)

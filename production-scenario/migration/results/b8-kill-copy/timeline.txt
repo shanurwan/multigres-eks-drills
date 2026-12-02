@@ -1,0 +1,11 @@
+2026-12-02T21:15:50.820Z run b8-kill-copy variant kill-copy
+2026-12-02T21:16:29.469Z application and bystander started
+2026-12-02T21:17:11.222Z CREATE MIGRATION: 21:17:09.112 < ok CREATE MIGRATION (0 rows, 0.037 s)
+2026-12-02T21:17:35.960Z PHASE IMPORT sent
+2026-12-02T21:17:38.963Z force-deleting the target's primary pod demo-postgres-default-0-inf-pool-default-az2-7166e172-0 (during the initial copy)
+2026-12-02T21:17:43.376Z PHASE IMPORT: 21:17:36.178 < ok ALTER MIGRATION (0 rows, 0.225 s)
+2026-12-02T21:17:53.577Z IMPORTING: 21:17:51.499 wait done: IMPORTING
+2026-12-02T21:19:11.442Z PHASE EXPORT sent
+2026-12-02T21:19:13.541Z PHASE EXPORT: 21:19:11.812 < ok ALTER MIGRATION (0 rows, 0.385 s)
+2026-12-02T21:19:15.575Z application flipped to the gateway
+2026-12-02T21:21:23.933Z application and bystander stopped

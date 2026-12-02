@@ -1,0 +1,12 @@
+2026-12-02T19:37:28.841Z run a1-operator variant baseline
+2026-12-02T19:38:03.459Z application and bystander started
+2026-12-02T19:38:43.550Z CREATE MIGRATION: 19:38:41.449 < ok CREATE MIGRATION (0 rows, 0.020 s)
+2026-12-02T19:38:47.996Z PHASE IMPORT sent
+2026-12-02T19:38:50.597Z PHASE IMPORT: 19:38:48.245 < ok ALTER MIGRATION (0 rows, 0.184 s)
+2026-12-02T19:40:26.395Z drill.sh stopped: its stat_migration poll could not scan the gateway's text columns; the rest of this run was driven with the multigres CLI in the multiadmin pod
+2026-12-02T19:41:29.102Z set-migration-direction export (CLI)
+2026-12-02T19:41:31.548Z export returned after  s: Error: failed to set migration direction: rpc error: code = Unknown desc = EXPORT requires --migration-target-advertise-host set to a gateway address reachable from the source command terminated with exit code 1 
+2026-12-02T19:41:48.946Z one-way cutover: application flipped to the gateway (source writes stop)
+2026-12-02T19:41:51.950Z drop-migration (waits for lag 0 by default)
+2026-12-02T19:42:00.558Z drop-migration returned: Error: failed to drop migration: rpc error: code = Unknown desc = commit update migration: failed to commit transaction: failed to read message: EOF command terminated with exit code 1 
+2026-12-02T19:43:38.517Z application and bystander stopped

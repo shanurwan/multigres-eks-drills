@@ -1,0 +1,10 @@
+2026-12-02T20:08:32.802Z run b1-baseline variant baseline
+2026-12-02T20:10:08.331Z application and bystander started
+2026-12-02T20:10:49.679Z CREATE MIGRATION: 20:10:47.387 < ok CREATE MIGRATION (0 rows, 0.039 s)
+2026-12-02T20:10:53.807Z PHASE IMPORT sent
+2026-12-02T20:10:55.839Z PHASE IMPORT: 20:10:54.022 < ok ALTER MIGRATION (0 rows, 0.225 s)
+2026-12-02T20:12:39.851Z IMPORTING: 20:12:38.482 wait done: IMPORTING
+2026-12-02T20:13:44.282Z PHASE EXPORT sent
+2026-12-02T20:14:15.617Z PHASE EXPORT: 20:14:14.384 < ERROR 30.002 s: ERROR: rpc error: code = DeadlineExceeded desc = context deadline exceeded (SQLSTATE XX000)
+2026-12-02T20:14:24.602Z application and bystander stopped
+collected production-scenario/migration/results/b1-baseline

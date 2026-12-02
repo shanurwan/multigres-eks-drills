@@ -1,0 +1,76 @@
+[local] 2026-12-02 20:20:33.298 UTC [4616] postgres@postgres LOG:  statement: DROP SUBSCRIPTION IF EXISTS mt_sub_1796242247375897217
+ 2026-12-02 20:20:33.298 UTC [4586] FATAL:  terminating logical replication worker due to administrator command
+ 2026-12-02 20:20:33.300 UTC [4496] LOG:  background worker "logical replication apply worker" (PID 4586) exited with exit code 1
+ 2026-12-02 20:20:33.323 UTC [7887] LOG:  logical replication worker for subscription 24615 will not start because the subscription was removed during startup
+[local] 2026-12-02 20:20:33.328 UTC [4616] postgres@postgres LOG:  statement: CREATE PUBLICATION mt_pub_1796242247375897217 FOR TABLE public.accounts, public.orders, public.transfers
+[local] 2026-12-02 20:20:33.353 UTC [4616] postgres@postgres LOG:  logical decoding found consistent point at 0/EC05DBA0
+[local] 2026-12-02 20:20:33.359 UTC [4616] postgres@postgres LOG:  starting logical decoding for slot "mt_sub_1796242247375897217"
+[local] 2026-12-02 20:20:33.359 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:34.049 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+10.42.45.233 2026-12-02 20:20:34.239 UTC [7896] postgres@[unknown] ERROR:  replication slot "mg_p_08de2cdd" does not exist
+[local] 2026-12-02 20:20:35.049 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:35.052 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:36.052 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:36.055 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:37.056 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:37.058 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:38.059 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:38.062 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:39.063 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:39.068 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+10.42.45.233 2026-12-02 20:20:39.239 UTC [7931] postgres@[unknown] ERROR:  replication slot "mg_p_08de2cdd" does not exist
+[local] 2026-12-02 20:20:40.069 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:40.071 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:41.072 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:41.075 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:42.075 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:42.078 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:43.079 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:43.082 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:44.082 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:44.086 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+10.42.45.233 2026-12-02 20:20:44.239 UTC [7966] postgres@[unknown] ERROR:  replication slot "mg_p_08de2cdd" does not exist
+[local] 2026-12-02 20:20:45.087 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:45.090 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:46.091 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:46.094 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:47.094 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:47.097 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:48.098 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:48.102 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:49.102 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:49.105 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+10.42.45.233 2026-12-02 20:20:49.240 UTC [8000] postgres@[unknown] ERROR:  replication slot "mg_p_08de2cdd" does not exist
+[local] 2026-12-02 20:20:50.106 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:50.109 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:51.109 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:51.113 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:52.113 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:52.117 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:53.118 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:53.120 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:54.120 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:54.124 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+10.42.45.233 2026-12-02 20:20:54.240 UTC [8034] postgres@[unknown] ERROR:  replication slot "mg_p_08de2cdd" does not exist
+[local] 2026-12-02 20:20:54.308 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:55.129 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:56.129 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:56.133 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:57.133 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:57.136 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:58.137 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:58.140 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:59.141 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:20:59.145 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+10.42.45.233 2026-12-02 20:20:59.241 UTC [8092] postgres@[unknown] ERROR:  replication slot "mg_p_08de2cdd" does not exist
+[local] 2026-12-02 20:21:00.145 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:21:00.149 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:21:01.149 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:21:01.153 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:21:02.154 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:21:02.158 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:21:02.666 UTC [4616] postgres@postgres WARNING:  replication slot "mg_p_69f9c303" specified in parameter "synchronized_standby_slots" does not have active_pid
+[local] 2026-12-02 20:21:02.666 UTC [4616] postgres@postgres LOG:  could not send data to client: Broken pipe
+[local] 2026-12-02 20:21:03.161 UTC [4616] postgres@postgres FATAL:  connection to client lost
+10.42.45.233 2026-12-02 20:21:04.244 UTC [8127] postgres@[unknown] ERROR:  replication slot "mg_p_08de2cdd" does not exist
+10.42.45.233 2026-12-02 20:21:09.249 UTC [8161] postgres@[unknown] ERROR:  replication slot "mg_p_08de2cdd" does not exist

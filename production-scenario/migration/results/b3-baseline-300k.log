@@ -1,0 +1,11 @@
+2026-12-02T20:31:49.617Z run b3-baseline-300k variant baseline
+2026-12-02T20:32:24.147Z application and bystander started
+2026-12-02T20:33:08.577Z CREATE MIGRATION: 20:33:05.991 < ok CREATE MIGRATION (0 rows, 0.023 s)
+2026-12-02T20:33:12.639Z PHASE IMPORT sent
+2026-12-02T20:33:14.900Z PHASE IMPORT: 20:33:12.761 < ok ALTER MIGRATION (0 rows, 0.160 s)
+2026-12-02T20:33:24.738Z IMPORTING: 20:33:24.444 wait done: IMPORTING
+2026-12-02T20:34:29.283Z PHASE EXPORT sent
+2026-12-02T20:34:31.458Z PHASE EXPORT: 20:34:30.191 < ok ALTER MIGRATION (0 rows, 0.845 s)
+2026-12-02T20:34:33.792Z application flipped to the gateway
+2026-12-02T20:36:42.274Z application and bystander stopped
+collected production-scenario/migration/results/b3-baseline-300k

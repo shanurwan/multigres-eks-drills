@@ -1,0 +1,12 @@
+deployment.apps/multigres-operator-controller-manager scaled
+deployment "multigres-operator-controller-manager" successfully rolled out
+deployment.apps/demo-az1-multigateway-8d59bb63 patched
+deployment.apps/demo-az2-multigateway-225ffbee patched
+deployment.apps/demo-az3-multigateway-9d51cd81 patched
+deployment "demo-az1-multigateway-8d59bb63" successfully rolled out
+deployment "demo-az2-multigateway-225ffbee" successfully rolled out
+deployment "demo-az3-multigateway-9d51cd81" successfully rolled out
+recreating demo-postgres-default-0-inf-pool-default-az2-7166e172-0
+pod "demo-postgres-default-0-inf-pool-default-az2-7166e172-0" deleted from multigres-demo namespace
+pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0 created
+error: timed out waiting for the condition on pods/demo-postgres-default-0-inf-pool-default-az2-7166e172-0

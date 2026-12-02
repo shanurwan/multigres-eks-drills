@@ -1,0 +1,76 @@
+20:39:40.103 > DROP MIGRATION IF EXISTS m_b3_baseline_300k FORCE;
+20:39:40.137 < ok DROP MIGRATION (0 rows, 0.035 s)
+20:39:42.742 > DROP CONNECTION IF EXISTS src_b3_baseline_300k;
+20:39:42.749 < ok DROP CONNECTION (0 rows, 0.007 s)
+20:39:45.354 > DROP TABLE IF EXISTS orders, transfers, accounts, bystander;
+20:39:45.377 < ok DROP TABLE (0 rows, 0.022 s)
+20:39:47.981 quit
+ALTER ROLE
+ALTER ROLE
+GRANT
+ subname 
+---------
+(0 rows)
+
+ slot_name 
+-----------
+(0 rows)
+
+ pubname 
+---------
+(0 rows)
+
+2026-12-02T20:39:55.275Z run b4-kill-switch variant kill-switch
+2026-12-02T20:40:31.871Z application and bystander started
+2026-12-02T20:41:14.069Z CREATE MIGRATION: 20:41:11.651 < ok CREATE MIGRATION (0 rows, 0.020 s)
+2026-12-02T20:41:19.236Z PHASE IMPORT sent
+2026-12-02T20:41:22.300Z PHASE IMPORT: 20:41:19.426 < ok ALTER MIGRATION (0 rows, 0.162 s)
+2026-12-02T20:41:29.041Z IMPORTING: 20:41:26.850 wait done: IMPORTING
+2026-12-02T20:42:33.424Z PHASE EXPORT sent
+2026-12-02T20:42:53.485Z force-deleting the target's primary pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 (1 s into the cutover)
+2026-12-02T20:42:57.797Z PHASE EXPORT: 20:42:34.470 < ok ALTER MIGRATION (0 rows, 0.914 s)
+2026-12-02T20:42:59.821Z application flipped to the gateway
+2026-12-02T20:45:10.274Z application and bystander stopped
+collected production-scenario/migration/results/b4-kill-switch
+20:46:56 recreating demo-postgres-default-0-inf-pool-default-az1-4b646709-0
+pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0 created
+pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0 condition met
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-13-17.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-33-180.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-22-177.ap-southeast-2.compute.internal primary
+20:48:43.284 > DROP MIGRATION IF EXISTS m_b4_kill_switch FORCE;
+20:48:43.320 < ok DROP MIGRATION (0 rows, 0.037 s)
+20:48:45.725 > DROP CONNECTION IF EXISTS src_b4_kill_switch;
+20:48:45.732 < ok DROP CONNECTION (0 rows, 0.007 s)
+20:48:48.336 > DROP TABLE IF EXISTS orders, transfers, accounts, bystander;
+20:48:48.360 < ok DROP TABLE (0 rows, 0.024 s)
+20:48:51.165 quit
+ALTER ROLE
+ALTER ROLE
+GRANT
+ subname 
+---------
+(0 rows)
+
+ slot_name 
+-----------
+(0 rows)
+
+ pubname 
+---------
+(0 rows)
+
+2026-12-02T20:48:57.956Z run b5-rollback variant rollback
+2026-12-02T20:49:34.345Z application and bystander started
+2026-12-02T20:50:14.713Z CREATE MIGRATION: 20:50:12.720 < ok CREATE MIGRATION (0 rows, 0.031 s)
+2026-12-02T20:50:19.224Z PHASE IMPORT sent
+2026-12-02T20:50:21.392Z PHASE IMPORT: 20:50:19.548 < ok ALTER MIGRATION (0 rows, 0.217 s)
+2026-12-02T20:50:27.867Z IMPORTING: 20:50:26.584 wait done: IMPORTING
+2026-12-02T20:51:32.200Z PHASE EXPORT sent
+2026-12-02T20:51:34.516Z PHASE EXPORT: 20:51:33.114 < ok ALTER MIGRATION (0 rows, 0.826 s)
+2026-12-02T20:51:36.784Z application flipped to the gateway
+2026-12-02T20:53:15.073Z rollback PHASE IMPORT: 20:53:12.451 < ok ALTER MIGRATION (0 rows, 0.184 s)
+2026-12-02T20:53:17.978Z application flipped back to the source
+2026-12-02T20:53:21.007Z source app CONNECT after rollback: t
+2026-12-02T20:54:59.707Z application and bystander stopped
+collected production-scenario/migration/results/b5-rollback

@@ -1,0 +1,32 @@
+{
+  "migration": {
+    "id": "1796246818420932461",
+    "name": "m_b9_kill_switch_reseed",
+    "connection_name": "src_b9_kill_switch_reseed",
+    "target": {
+      "database": "postgres",
+      "table_group": "default",
+      "shard": "0-inf"
+    },
+    "objects": {
+      "table": {
+        "qualified_names": [
+          "public.accounts",
+          "public.orders",
+          "public.transfers"
+        ]
+      }
+    }
+  },
+  "status": {
+    "id": "1796246818420932461",
+    "phase": "MIGRATION_PHASE_EXPORTING",
+    "publication_name": "mt_pub_1796246818420932461",
+    "subscription_name": "mt_sub_1796246818420932461",
+    "created_at": "2026-12-02T21:26:58.420985Z",
+    "active_direction": "MIGRATION_DIRECTION_EXPORT",
+    "streaming_since": "2026-12-02T21:27:40.638452Z",
+    "lag_bytes": "1072",
+    "reverse_link_error": "reseed in progress"
+  }
+}

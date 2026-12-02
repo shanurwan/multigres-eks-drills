@@ -1,0 +1,14 @@
+19:37:54.539 session open
+19:37:58.746 > CREATE TABLE IF NOT EXISTS bystander (run text, worker int, seq bigint, at timestamptz DEFAULT now(), PRIMARY KEY (run, worker, seq));
+19:37:58.757 < ok CREATE TABLE (0 rows, 0.011 s)
+19:38:39.218 > CREATE CONNECTION src_a1_operator OPTIONS (host 'pg-source.migration-src.svc', port '5432', dbname 'app', user 'postgres', password '***', sslmode 'disable');
+19:38:39.226 < ok CREATE CONNECTION (0 rows, 0.008 s)
+19:38:41.429 > CREATE MIGRATION m_a1_operator CONNECTION src_a1_operator FOR TABLE public.accounts, public.orders, public.transfers WITH (quiesce_roles = 'app');
+19:38:41.449 < ok CREATE MIGRATION (0 rows, 0.020 s)
+19:38:48.061 > ALTER MIGRATION m_a1_operator PHASE IMPORT;
+19:38:48.245 < ok ALTER MIGRATION (0 rows, 0.184 s)
+19:38:55.860 wait m_a1_operator for IMPORTING (up to 40m0s)
+19:38:55.875   error: can't scan into dest[2] (col: total_relations): cannot scan text (OID 25) in text format into *int64
+19:42:01.506   error: ERROR: rpc error: code = FailedPrecondition desc = operation not allowed: the PostgreSQL instance is in standby mode (service_id: component:MULTIPOOLER cell:"az3" name:"p-08de2cdd") (SQLSTATE XX000)
+19:42:02.508   error: ERROR: no migrator is currently reachable (shard primary unavailable) (SQLSTATE XX000)
+19:42:15.521   error: ERROR: rpc error: code = NotFound desc = migration not found (SQLSTATE XX000)

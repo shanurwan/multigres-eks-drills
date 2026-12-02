@@ -1,0 +1,51 @@
+{
+  "accounts": 1000,
+  "accounts_off_ledger": 0,
+  "balance_sum": 1000000,
+  "balance_sum_expected": 1000000,
+  "by_endpoint": {
+    "gateway": {
+      "failed": 18646
+    },
+    "source": {
+      "failed": 18088,
+      "ok": 27536
+    }
+  },
+  "cutover_no_ack_seconds": 0,
+  "errors": {
+    "gateway failed  failed to connect to `user=postgres database=postgres`:": 40,
+    "gateway failed 23505 ERROR: duplicate key value violates unique": 15720,
+    "gateway failed 57P03 failed to connect to `user=postgres database=postgres`:": 1870,
+    "gateway failed MTF01 ERROR: planned failover in progress (SQLSTATE": 1016,
+    "source failed 23505 ERROR: duplicate key value violates unique": 18088
+  },
+  "events": 64270,
+  "first_ack_gateway": "",
+  "last_ack_gateway": "",
+  "last_ack_source": "19:41:48.863",
+  "longest_no_ack_from": "19:40:20.222",
+  "longest_no_ack_seconds": 0.051,
+  "max_order_id": 3047792,
+  "orders": {
+    "Acked": 20656,
+    "AckedMissing": 0,
+    "IDMismatch": 0,
+    "Ambiguous": 0,
+    "AmbiguousPresent": 0,
+    "Failed": 27549,
+    "FailedPresent": 13568
+  },
+  "run": "a1-operator",
+  "side": "source",
+  "source_ack_after_gw": "",
+  "transfers": {
+    "Acked": 6880,
+    "AckedMissing": 0,
+    "IDMismatch": 0,
+    "Ambiguous": 0,
+    "AmbiguousPresent": 0,
+    "Failed": 9185,
+    "FailedPresent": 4520
+  }
+}

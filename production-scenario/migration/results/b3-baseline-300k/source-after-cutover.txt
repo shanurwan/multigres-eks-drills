@@ -1,0 +1,19 @@
+ rolname | rolconnlimit | rolconfig 
+---------+--------------+-----------
+ app     |            0 | 
+(1 row)
+
+          subname           | subenabled |        subslotname         
+----------------------------+------------+----------------------------
+ mt_sub_1796243585981214465 | t          | mt_sub_1796243585981214465
+(1 row)
+
+ slot_name | slot_type | active 
+-----------+-----------+--------
+(0 rows)
+
+ app_can_connect 
+-----------------
+ f
+(1 row)
+

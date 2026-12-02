@@ -1,0 +1,50 @@
+{
+  "accounts": 1000,
+  "accounts_off_ledger": 0,
+  "balance_sum": 1000000,
+  "balance_sum_expected": 1000000,
+  "by_endpoint": {
+    "gateway": {
+      "ok": 25776
+    },
+    "source": {
+      "ambiguous": 16,
+      "failed": 128,
+      "ok": 34432
+    }
+  },
+  "cutover_no_ack_seconds": 0.051,
+  "errors": {
+    "source ambiguous 57P01 FATAL: terminating connection due to administrator": 16,
+    "source failed 25006 ERROR: cannot execute INSERT in a": 96,
+    "source failed 25006 ERROR: cannot execute SELECT FOR UPDATE": 32
+  },
+  "events": 60352,
+  "first_ack_gateway": "21:01:43.708",
+  "last_ack_gateway": "21:03:52.550",
+  "last_ack_source": "21:01:43.656",
+  "longest_no_ack_from": "21:01:34.140",
+  "longest_no_ack_seconds": 0.772,
+  "max_order_id": 428552,
+  "orders": {
+    "Acked": 45152,
+    "AckedMissing": 1320,
+    "IDMismatch": 0,
+    "Ambiguous": 16,
+    "AmbiguousPresent": 0,
+    "Failed": 96,
+    "FailedPresent": 0
+  },
+  "run": "b6-noquiesce",
+  "side": "target",
+  "source_ack_after_gw": "",
+  "transfers": {
+    "Acked": 15056,
+    "AckedMissing": 440,
+    "IDMismatch": 0,
+    "Ambiguous": 0,
+    "AmbiguousPresent": 0,
+    "Failed": 32,
+    "FailedPresent": 0
+  }
+}

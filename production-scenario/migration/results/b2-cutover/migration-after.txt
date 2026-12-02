@@ -1,0 +1,3 @@
+    "phase": "MIGRATION_PHASE_FAILED",
+    "last_error": "advance slot \"mt_sub_1796242247375897217\" to 0/EC05DBD8: context canceled",
+    "active_direction": "MIGRATION_DIRECTION_IMPORT",

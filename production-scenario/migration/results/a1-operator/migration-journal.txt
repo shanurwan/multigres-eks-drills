@@ -1,0 +1,12 @@
+ seq |    migration_id     | migration_name | event  |       phase        | direction | from_lsn | to_lsn | last_error |             detail              |          created_at           
+-----+---------------------+----------------+--------+--------------------+-----------+----------+--------+------------+---------------------------------+-------------------------------
+   1 | 1796240321442113827 | m_a1_operator  | CREATE | CREATED            | IMPORT    |          |        |            |                                 | 2026-12-02 19:38:41.44591+00
+   2 | 1796240321442113827 | m_a1_operator  | START  | CREATED            | IMPORT    |          |        |            |                                 | 2026-12-02 19:38:48.063359+00
+   3 | 1796240321442113827 | m_a1_operator  | PHASE  | VALIDATING         | IMPORT    |          |        |            | CREATED->VALIDATING             | 2026-12-02 19:38:48.076288+00
+   4 | 1796240321442113827 | m_a1_operator  | PHASE  | SCHEMA_COPY        | IMPORT    |          |        |            | VALIDATING->SCHEMA_COPY         | 2026-12-02 19:38:48.085794+00
+   5 | 1796240321442113827 | m_a1_operator  | PHASE  | CREATE_PUBLICATION | IMPORT    |          |        |            | SCHEMA_COPY->CREATE_PUBLICATION | 2026-12-02 19:38:48.19129+00
+   6 | 1796240321442113827 | m_a1_operator  | PHASE  | COPYING            | IMPORT    |          |        |            | CREATE_PUBLICATION->COPYING     | 2026-12-02 19:38:48.237553+00
+  34 | 1796240321442113827 | m_a1_operator  | PHASE  | IMPORTING          | IMPORT    |          |        |            | COPYING->IMPORTING              | 2026-12-02 19:40:33.453924+00
+  35 | 1796240321442113827 | m_a1_operator  | DROP   | COMPLETING         | IMPORT    |          |        |            |                                 | 2026-12-02 19:42:14.840329+00
+(8 rows)
+

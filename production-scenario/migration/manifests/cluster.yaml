@@ -1,0 +1,90 @@
+# Same as ../../../failure-drill/manifests/cluster.yaml, with the data plane pinned.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: multigres-gp3
+  annotations:
+    # EKS 1.30+ has no default StorageClass; the global etcd PVC needs one.
+    storageclass.kubernetes.io/is-default-class: "true"
+provisioner: ebs.csi.aws.com
+parameters:
+  type: gp3
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: multigres-demo
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: multigres-backup
+  namespace: multigres-demo
+  annotations:
+    eks.amazonaws.com/role-arn: BACKUP_ROLE_ARN
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: multigres-admin-password
+  namespace: multigres-demo
+stringData:
+  password: CHANGE_ME
+---
+apiVersion: multigres.com/v1alpha1
+kind: MultigresCluster
+metadata:
+  name: demo
+  namespace: multigres-demo
+spec:
+  postgresPasswordSecretRef:
+    name: multigres-admin-password
+    key: password
+  pvcDeletionPolicy:
+    whenDeleted: Delete
+    whenScaled: Delete
+  # Data plane pinned to multigres 95b4e620 (2 Dec 2026), which has both migrator fixes of
+  # that day (3c4b854e: cutover barrier from the WAL insert position; ebb19438).
+  images:
+    multigateway: ghcr.io/multigres/multigres:sha-95b4e62@sha256:d680b23cb88e27eb278243ade8b760a3c03f784e632d9b4cd56276abab8d017b
+    multiorch: ghcr.io/multigres/multigres:sha-95b4e62@sha256:d680b23cb88e27eb278243ade8b760a3c03f784e632d9b4cd56276abab8d017b
+    multipooler: ghcr.io/multigres/multigres:sha-95b4e62@sha256:d680b23cb88e27eb278243ade8b760a3c03f784e632d9b4cd56276abab8d017b
+    multiadmin: ghcr.io/multigres/multigres:sha-95b4e62@sha256:d680b23cb88e27eb278243ade8b760a3c03f784e632d9b4cd56276abab8d017b
+    postgres: ghcr.io/multigres/pgctld:sha-95b4e62@sha256:2740834eaafd3cd34ccc17388ce945289a4c6c0c75b029581765c76e3b3f862c
+  durabilityPolicy: MULTI_CELL_AT_LEAST_2
+  cells:
+    - name: az1
+      zoneId: ZONE_ID_1
+    - name: az2
+      zoneId: ZONE_ID_2
+    - name: az3
+      zoneId: ZONE_ID_3
+  databases:
+    - name: postgres
+      default: true
+      backup:
+        type: s3
+        s3:
+          bucket: BACKUP_BUCKET
+          region: AWS_REGION
+          keyPrefix: multigres-demo
+          serviceAccountName: multigres-backup
+      tablegroups:
+        - name: default
+          default: true
+          shards:
+            - name: "0-inf"
+              spec:
+                pools:
+                  default:
+                    type: readWrite
+                    cells: [az1, az2, az3]
+                    replicasPerCell: 1
+                    # Unset by default. Without it the pool's containers (uid/gid 999)
+                    # cannot write to a new EBS volume, which is owned by root.
+                    fsGroup: 999
+                    storage:
+                      size: 10Gi
+                      class: multigres-gp3

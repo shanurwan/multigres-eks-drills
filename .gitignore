@@ -7,3 +7,4 @@ tfplan
 /ackcheck
 kubeconfig*
 .env
+/production-scenario/migration/tools/migcheck/migcheck

@@ -1,0 +1,117 @@
+20:09:59.239 session open
+20:10:03.647 > CREATE TABLE IF NOT EXISTS bystander (run text, worker int, seq bigint, at timestamptz DEFAULT now(), PRIMARY KEY (run, worker, seq));
+20:10:03.670 < ok CREATE TABLE (0 rows, 0.023 s)
+20:10:45.135 > CREATE CONNECTION src_b1_baseline OPTIONS (host 'pg-source.migration-src.svc', port '5432', dbname 'app', user 'postgres', password '***', sslmode 'disable');
+20:10:45.145 < ok CREATE CONNECTION (0 rows, 0.010 s)
+20:10:47.348 > CREATE MIGRATION m_b1_baseline CONNECTION src_b1_baseline FOR TABLE public.accounts, public.orders, public.transfers WITH (quiesce_roles = 'app');
+20:10:47.387 < ok CREATE MIGRATION (0 rows, 0.039 s)
+20:10:53.797 > ALTER MIGRATION m_b1_baseline PHASE IMPORT;
+20:10:54.022 < ok ALTER MIGRATION (0 rows, 0.225 s)
+20:10:59.831 wait m_b1_baseline for IMPORTING (up to 40m0s)
+20:10:59.860   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=178744 lag_seconds=0.000 err=
+20:11:00.879   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=272024 lag_seconds=2.395 err=
+20:11:01.900   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=387688 lag_seconds=3.286 err=
+20:11:02.920   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=476808 lag_seconds=3.286 err=
+20:11:03.945   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=563904 lag_seconds=3.286 err=
+20:11:04.965   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=648080 lag_seconds=3.286 err=
+20:11:05.999   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=730864 lag_seconds=3.286 err=
+20:11:07.026   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=833472 lag_seconds=3.286 err=
+20:11:08.052   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=927368 lag_seconds=3.286 err=
+20:11:09.074   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=1013248 lag_seconds=3.286 err=
+20:11:10.095   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=1092808 lag_seconds=3.286 err=
+20:11:11.111   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=1178288 lag_seconds=3.286 err=
+20:11:12.131   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=1264352 lag_seconds=3.286 err=
+20:11:13.156   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=1358696 lag_seconds=3.286 err=
+20:11:14.182   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=1453856 lag_seconds=3.286 err=
+20:11:15.220   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=1526360 lag_seconds=17.002 err=
+20:11:16.243   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=1642144 lag_seconds=17.002 err=
+20:11:17.272   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=1724560 lag_seconds=19.156 err=
+20:11:18.311   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=1830096 lag_seconds=19.156 err=
+20:11:19.340   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=1913040 lag_seconds=19.156 err=
+20:11:20.361   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=2004568 lag_seconds=19.156 err=
+20:11:21.382   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=2093384 lag_seconds=19.156 err=
+20:11:22.485   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=2177328 lag_seconds=19.156 err=
+20:11:23.507   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=2264472 lag_seconds=19.156 err=
+20:11:24.522   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=2360944 lag_seconds=19.156 err=
+20:11:25.537   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=2459720 lag_seconds=19.156 err=
+20:11:26.555   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=2541152 lag_seconds=19.156 err=
+20:11:27.570   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=2627536 lag_seconds=0.000 err=
+20:11:28.592   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=2711064 lag_seconds=0.000 err=
+20:11:29.608   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=2789072 lag_seconds=0.000 err=
+20:11:30.622   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=2881632 lag_seconds=0.000 err=
+20:11:31.641   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=2969008 lag_seconds=0.000 err=
+20:11:32.664   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=3045752 lag_seconds=0.000 err=
+20:11:33.688   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=3120760 lag_seconds=0.000 err=
+20:11:34.706   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=3203528 lag_seconds=0.000 err=
+20:11:35.725   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=3278536 lag_seconds=0.000 err=
+20:11:36.833   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=3388744 lag_seconds=0.000 err=
+20:11:37.863   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=3479968 lag_seconds=0.000 err=
+20:11:38.897   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=3568664 lag_seconds=0.000 err=
+20:11:39.924   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=3642912 lag_seconds=0.000 err=
+20:11:40.985   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=3729304 lag_seconds=0.000 err=
+20:11:42.000   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=3803936 lag_seconds=0.000 err=
+20:11:43.017   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=3898760 lag_seconds=0.000 err=
+20:11:44.034   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=3984448 lag_seconds=0.000 err=
+20:11:45.048   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=4059928 lag_seconds=0.000 err=
+20:11:46.063   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=4140248 lag_seconds=0.000 err=
+20:11:47.079   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=4218384 lag_seconds=0.000 err=
+20:11:48.110   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=4303480 lag_seconds=0.000 err=
+20:11:49.127   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=4394208 lag_seconds=0.000 err=
+20:11:50.144   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=4483640 lag_seconds=0.000 err=
+20:11:51.162   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=4563800 lag_seconds=0.000 err=
+20:11:52.180   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=4643584 lag_seconds=0.000 err=
+20:11:53.199   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=4723736 lag_seconds=0.000 err=
+20:11:54.215   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=4804744 lag_seconds=0.000 err=
+20:11:55.232   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=4908416 lag_seconds=0.000 err=
+20:11:56.249   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=4998720 lag_seconds=0.000 err=
+20:11:57.281   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=5093440 lag_seconds=0.000 err=
+20:11:58.304   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=5175552 lag_seconds=0.000 err=
+20:11:59.823   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=5304408 lag_seconds=0.000 err=
+20:12:00.840   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=5400408 lag_seconds=0.000 err=
+20:12:01.858   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=5499576 lag_seconds=0.000 err=
+20:12:02.871   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=5581120 lag_seconds=0.000 err=
+20:12:03.890   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=5662688 lag_seconds=0.000 err=
+20:12:04.906   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=5752968 lag_seconds=0.000 err=
+20:12:05.925   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=5837032 lag_seconds=0.000 err=
+20:12:06.945   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=5933560 lag_seconds=0.000 err=
+20:12:07.968   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=6028360 lag_seconds=0.000 err=
+20:12:08.985   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=6113792 lag_seconds=0.000 err=
+20:12:09.999   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=6194968 lag_seconds=0.000 err=
+20:12:11.015   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=6290328 lag_seconds=0.000 err=
+20:12:12.030   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=6376224 lag_seconds=0.000 err=
+20:12:13.051   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=6487472 lag_seconds=0.000 err=
+20:12:14.065   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=6590040 lag_seconds=0.000 err=
+20:12:15.083   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=6685320 lag_seconds=0.000 err=
+20:12:16.099   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=6799144 lag_seconds=0.000 err=
+20:12:17.121   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=6884616 lag_seconds=0.000 err=
+20:12:18.137   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=6968416 lag_seconds=0.000 err=
+20:12:19.157   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=7067176 lag_seconds=0.000 err=
+20:12:20.172   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=7160944 lag_seconds=0.000 err=
+20:12:21.189   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=7240584 lag_seconds=0.000 err=
+20:12:22.205   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=7322200 lag_seconds=0.000 err=
+20:12:23.225   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=4854488 lag_seconds=22.415 err=
+20:12:24.248   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=4936720 lag_seconds=22.415 err=
+20:12:25.276   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=5034360 lag_seconds=22.415 err=
+20:12:26.293   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=5127760 lag_seconds=22.415 err=
+20:12:27.319   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=5208104 lag_seconds=22.415 err=
+20:12:28.338   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=5286664 lag_seconds=22.415 err=
+20:12:29.352   phase=COPYING dir=IMPORT relations=2/3 lag_bytes=5380160 lag_seconds=22.415 err=
+20:12:30.365   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=5457520 lag_seconds=22.415 err=
+20:12:31.379   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=5560600 lag_seconds=22.415 err=
+20:12:32.394   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=5646928 lag_seconds=22.415 err=
+20:12:33.408   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=5735896 lag_seconds=22.415 err=
+20:12:34.424   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=5815984 lag_seconds=22.415 err=
+20:12:35.439   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=5894016 lag_seconds=22.415 err=
+20:12:36.454   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=5974264 lag_seconds=22.415 err=
+20:12:37.467   phase=COPYING dir=IMPORT relations=3/3 lag_bytes=6297024 lag_seconds=22.415 err=
+20:12:38.482   phase=IMPORTING dir=IMPORT relations=3/3 lag_bytes=6418600 lag_seconds=22.415 err=
+20:12:38.482 wait done: IMPORTING
+20:13:44.382 > ALTER MIGRATION m_b1_baseline PHASE EXPORT WHEN (lag_bytes < '1 MiB') WITH (wait_timeout = '120s');
+20:14:14.384 < ERROR 30.002 s: ERROR: rpc error: code = DeadlineExceeded desc = context deadline exceeded (SQLSTATE XX000)
+20:14:20.193 > SELECT * FROM multigres.stat_migration WHERE migration_name = 'm_b1_baseline';
+20:14:20.195 < ERROR 0.001 s: ERROR: no migrator is currently reachable (shard primary unavailable) (SQLSTATE XX000)
+20:20:32.601 > ALTER MIGRATION m_b1_baseline PHASE EXPORT WHEN (lag_bytes < '64 MiB') WITH (wait_timeout = '120s');
+20:21:02.603 < ERROR 30.002 s: ERROR: rpc error: code = DeadlineExceeded desc = context deadline exceeded (SQLSTATE XX000)
+20:21:08.814 > SELECT * FROM multigres.stat_migration WHERE migration_name = 'm_b1_baseline';
+20:21:08.816   [1796242247375897217 m_b1_baseline src_b1_baseline (postgres,default,0-inf) FAILED IMPORT 0 0 0 0.000 advance slot "mt_sub_1796242247375897217" to 0/EC05DBD8: context canceled]
+20:21:08.816 < ok SELECT 1 (1 rows, 0.003 s)

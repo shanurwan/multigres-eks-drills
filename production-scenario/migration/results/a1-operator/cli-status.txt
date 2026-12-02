@@ -1,0 +1,1 @@
+19:40:34 MIGRATION_PHASE_IMPORTING "ready_relations":"3","lag_bytes":"3159760",

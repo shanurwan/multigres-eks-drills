@@ -1,0 +1,41 @@
+{
+  "accounts": 1000,
+  "accounts_off_ledger": 0,
+  "balance_sum": 1000000,
+  "balance_sum_expected": 1000000,
+  "by_endpoint": {
+    "source": {
+      "ok": 51736
+    }
+  },
+  "cutover_no_ack_seconds": 0,
+  "errors": {},
+  "events": 51736,
+  "first_ack_gateway": "",
+  "last_ack_gateway": "",
+  "last_ack_source": "20:14:24.530",
+  "longest_no_ack_from": "20:11:09.971",
+  "longest_no_ack_seconds": 0.057,
+  "max_order_id": 3086600,
+  "orders": {
+    "Acked": 38808,
+    "AckedMissing": 0,
+    "IDMismatch": 0,
+    "Ambiguous": 0,
+    "AmbiguousPresent": 0,
+    "Failed": 0,
+    "FailedPresent": 0
+  },
+  "run": "b1-baseline",
+  "side": "target",
+  "source_ack_after_gw": "",
+  "transfers": {
+    "Acked": 12928,
+    "AckedMissing": 0,
+    "IDMismatch": 0,
+    "Ambiguous": 0,
+    "AmbiguousPresent": 0,
+    "Failed": 0,
+    "FailedPresent": 0
+  }
+}
