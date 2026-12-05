@@ -12,7 +12,7 @@ Multigres can run zone-spread on GKE, but not as shipped, and it fails over the 
 - **No acknowledged write was lost** in any of the 19 verified runs: pod kill, hard reset, VM delete, zone loss, node pool replacement, switchover, firewall cut and disk fill.
 - **Failover time depends on how the primary dies, not on the cloud.** A clean shutdown (VM delete, zone loss through the instance group, node pool replacement) stops writes for 2 to 4 s. A crash, with no signal to the pooler, takes about 20 s (F5).
 - **The tail is longer than 20 s.** In one of three hard resets two orchestrators started the first election together, split the vote, and writes stopped for 120 s (F6). The first election attempt has no jitter.
-- **A default install is open inside the cluster.** No NetworkPolicies; every component port answered from an unrelated namespace (F7).
+- **A default install is open inside the cluster.** No NetworkPolicies (the optional `spec.networkPolicy` covers the admin components only); every component port answered from an unrelated namespace (F7).
 - **Some EKS drills do not port directly.** GCP firewall rules leave open connections alone, so the "partition" here only refused new connections, and Multigres did not notice it. A GCE VM delete is a clean shutdown, not a crash.
 
 ## Environment
@@ -155,11 +155,13 @@ Also from these runs: in node-reset-4 Postgres was promoted at +19.6 s and write
 
 **Evidence.** After the drills the operator had created no NetworkPolicy in the cluster namespace ([`results/g9-netpol/policies.txt`](results/g9-netpol/policies.txt) is empty). A pod in a new, unrelated namespace connected to all 35 service ports the operator exposes ([`results/g9-netpol/probe.txt`](results/g9-netpol/probe.txt)): etcd client and peer ports (2379, 2380), each pooler's Postgres (5432) and gRPC ports, each multiorch, multiadmin and the gateways. multiorch logs "multipooler gRPC TLS is not configured" at start.
 
+The operator does have an opt-in `spec.networkPolicy` (off by default, so not set here). When enabled it creates ingress policies for multiadmin and multiadmin-web only ([`BuildAdminNetworkPolicies`](https://github.com/multigres/multigres-operator/blob/main/pkg/cluster-handler/controller/multigrescluster/builders_global.go)); etcd, the poolers, multiorch and the gateways stay open either way.
+
 **What this is not.** A reachability test only. Authentication on etcd, Postgres and the gRPC services was not tested, and nothing was sent beyond a TCP connect.
 
 **Impact.** Dataplane V2 enforces NetworkPolicies, but there are none to enforce. Any workload in the cluster can reach the topology store and the poolers directly, bypassing the gateway. For a shared or multi-tenant cluster that is a hardening gap.
 
-**Proposed fix.** An optional, operator-managed set of policies (gateway open to clients; everything else limited to the cluster's own components), off by default if it has to be, plus a documented list of the ports each component needs.
+**Proposed fix.** Extend the existing `spec.networkPolicy` from the admin components to the data plane: gateway open to clients, etcd and the poolers limited to the cluster's own components. Plus a documented list of the ports each component needs.
 
 ## Drill results
 
