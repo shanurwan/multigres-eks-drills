@@ -1,0 +1,15 @@
+gs://mg-gke-lab-5e91-backups-6fb562/:
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/:
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/:
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/archive/:
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/archive/multigres/:
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/archive/multigres/archive.info
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/archive/multigres/archive.info.copy
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/archive/multigres/17-1/:
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/archive/multigres/17-1/0000000100000000/:
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/archive/multigres/17-1/0000000100000000/000000010000000000000001-2bdefcaa2e3b0a71ac861488ef9c922fd50734e9.zst
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/archive/multigres/17-1/0000000100000000/000000010000000000000002-ae0ea5144fc5fa82a028157ad57d8b7573f12d3a.zst
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/backup/:
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/backup/multigres/:
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/backup/multigres/backup.info
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/backup/multigres/backup.info.copy

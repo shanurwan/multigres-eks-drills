@@ -1,0 +1,77 @@
+== from namespace multigres-demo
+open demo-az1-multigateway-8d59bb63:15100
+open demo-az1-multigateway-8d59bb63:15170
+open demo-az1-multigateway-8d59bb63:5432
+open demo-az2-multigateway-225ffbee:15100
+open demo-az2-multigateway-225ffbee:15170
+open demo-az2-multigateway-225ffbee:5432
+open demo-az3-multigateway-9d51cd81:15100
+open demo-az3-multigateway-9d51cd81:15170
+open demo-az3-multigateway-9d51cd81:5432
+open demo-global-topo:2379
+open demo-global-topo-headless:2379
+open demo-global-topo-headless:2380
+open demo-multiadmin:18000
+open demo-multiadmin:18070
+open demo-multiadmin-web:18100
+open demo-multigateway:5432
+open demo-multigateway-replica:5433
+open demo-postgres-default-0-inf-multiorch-az1-5175f405:15300
+open demo-postgres-default-0-inf-multiorch-az1-5175f405:15370
+open demo-postgres-default-0-inf-multiorch-az2-77786e6e:15300
+open demo-postgres-default-0-inf-multiorch-az2-77786e6e:15370
+open demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7:15300
+open demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7:15370
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:15200
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:15270
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:5432
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:9187
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:15200
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:15270
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:5432
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:9187
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:15200
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:15270
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:5432
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:9187
+pod "probe" deleted from multigres-demo namespace
+== from namespace netpol-probe
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+warning: couldn't attach to pod/probe, falling back to streaming logs: Internal error occurred: unable to upgrade connection: container probe not found in pod probe_netpol-probe
+open demo-az1-multigateway-8d59bb63:15100
+open demo-az1-multigateway-8d59bb63:15170
+open demo-az1-multigateway-8d59bb63:5432
+open demo-az2-multigateway-225ffbee:15100
+open demo-az2-multigateway-225ffbee:15170
+open demo-az2-multigateway-225ffbee:5432
+open demo-az3-multigateway-9d51cd81:15100
+open demo-az3-multigateway-9d51cd81:15170
+open demo-az3-multigateway-9d51cd81:5432
+open demo-global-topo:2379
+open demo-global-topo-headless:2379
+open demo-global-topo-headless:2380
+open demo-multiadmin:18000
+open demo-multiadmin:18070
+open demo-multiadmin-web:18100
+open demo-multigateway:5432
+open demo-multigateway-replica:5433
+open demo-postgres-default-0-inf-multiorch-az1-5175f405:15300
+open demo-postgres-default-0-inf-multiorch-az1-5175f405:15370
+open demo-postgres-default-0-inf-multiorch-az2-77786e6e:15300
+open demo-postgres-default-0-inf-multiorch-az2-77786e6e:15370
+open demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7:15300
+open demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7:15370
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:15200
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:15270
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:5432
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:9187
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:15200
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:15270
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:5432
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:9187
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:15200
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:15270
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:5432
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:9187
+pod "probe" deleted from netpol-probe namespace

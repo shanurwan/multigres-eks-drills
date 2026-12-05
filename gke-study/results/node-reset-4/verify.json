@@ -1,0 +1,36 @@
+{
+  "run": "node-reset-4",
+  "attempts": 133555,
+  "acked": 133472,
+  "failed": 75,
+  "ambiguous": 8,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "21:21:15.040",
+  "last_event": "21:27:14.978",
+  "outages": [
+    {
+      "from": "21:22:16.478",
+      "to": "21:22:36.600",
+      "seconds": 20.122063,
+      "errors_in_window": 80,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "context deadline exceeded": 69,
+    "i/o timeout": 6,
+    "timeout: context deadline exceeded": 8
+  },
+  "ok_latency_ms": {
+    "p100": 228,
+    "p50": 6,
+    "p95": 11,
+    "p99": 25
+  }
+}

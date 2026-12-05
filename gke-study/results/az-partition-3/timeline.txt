@@ -1,0 +1,8 @@
+2026-12-05T06:35:25.565Z writer start (6m)
+2026-12-05T06:35:26.354Z isolated-zone writer start (6m, through demo-az1-multigateway-8d59bb63)
+2026-12-05T06:36:27.434Z fault: partition asia-southeast1-a (tag mg-asia-southeast1-a cut off from 10.20.0.0/20,10.24.0.0/14,10.28.0.0/20) for 240s
+2026-12-05T06:40:48.839Z heal: delete the deny rules
+2026-12-05T06:40:54.427Z waiting for the writer to finish
+2026-12-05T06:41:28.636Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-05T06:42:14.201Z shard Healthy
+2026-12-05T06:42:51.866Z done: results/az-partition-3

@@ -1,0 +1,7 @@
+2026-12-04T20:52:44.988Z writer start (6m)
+2026-12-04T20:53:45.596Z fault: multigres cluster switch-primary (graceful)
+2026-12-04T20:53:49.628Z switch-primary returned
+2026-12-04T20:53:49.629Z waiting for the writer to finish
+2026-12-04T20:58:49.934Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T20:58:50.653Z shard Healthy
+2026-12-04T20:59:19.648Z done: results/switchover-1

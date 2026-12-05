@@ -1,0 +1,3 @@
+Warning: Immediate deletion does not wait for confirmation that the running resource has been terminated. The resource may continue to run on the cluster indefinitely.
+pod "demo-postgres-default-0-inf-pool-default-az2-7166e172-0" force deleted from multigres-demo namespace
+deleted uid=8f05929e-32b9-41a7-956e-b10d3f31506e

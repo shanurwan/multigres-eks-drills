@@ -1,0 +1,24 @@
+{
+  "run": "disk-full-2",
+  "attempts": 143107,
+  "acked": 143107,
+  "failed": 0,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "06:51:35.185",
+  "last_event": "06:57:35.145",
+  "outages": null,
+  "error_kinds": {},
+  "ok_latency_ms": {
+    "p100": 307,
+    "p50": 8,
+    "p95": 16,
+    "p99": 26
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "run": "az-partition-3-iso",
+  "attempts": 35405,
+  "acked": 35405,
+  "failed": 0,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "06:35:27.122",
+  "last_event": "06:41:27.036",
+  "outages": null,
+  "error_kinds": {},
+  "ok_latency_ms": {
+    "p100": 286,
+    "p50": 10,
+    "p95": 37,
+    "p99": 67
+  }
+}

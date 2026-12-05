@@ -1,0 +1,6 @@
+2026-12-04T17:15:36.732Z writer start (6m)
+2026-12-04T17:16:45.895Z fault: force-delete primary pod demo-postgres-default-0-inf-pool-default-az2-7166e172-0 (uid 379da350-0a4a-4a5d-abcd-35c60acecca8)
+2026-12-04T17:16:50.579Z waiting for the writer to finish
+2026-12-04T17:21:46.470Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T17:21:50.970Z shard Healthy
+2026-12-04T17:25:57.852Z done: results/pod-kill-2

@@ -1,0 +1,40 @@
+== 2026-12-05T06:36:40.828Z node gke-multigres-lab-z-a-ecbfbce6-sm2n Ready=True
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n unknown
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c unknown
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs unknown
+== 2026-12-05T06:37:18.237Z node gke-multigres-lab-z-a-ecbfbce6-sm2n Ready=True
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n unknown
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c unknown
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs unknown
+== 2026-12-05T06:37:56.900Z node gke-multigres-lab-z-a-ecbfbce6-sm2n Ready=True
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n unknown
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:38:17.759Z node gke-multigres-lab-z-a-ecbfbce6-sm2n Ready=True
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n unknown
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:38:39.246Z node gke-multigres-lab-z-a-ecbfbce6-sm2n Ready=True
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n unknown
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:39:00.589Z node gke-multigres-lab-z-a-ecbfbce6-sm2n Ready=True
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n unknown
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:39:23.340Z node gke-multigres-lab-z-a-ecbfbce6-sm2n Ready=True
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n unknown
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:39:45.114Z node gke-multigres-lab-z-a-ecbfbce6-sm2n Ready=True
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n unknown
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:40:07.750Z node gke-multigres-lab-z-a-ecbfbce6-sm2n Ready=True
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n unknown
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:40:28.326Z node gke-multigres-lab-z-a-ecbfbce6-sm2n Ready=True
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n unknown
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby

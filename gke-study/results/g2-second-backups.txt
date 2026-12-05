@@ -1,0 +1,10 @@
+== incremental 17:01:14
+                                    <?xml version='1.0' encoding='UTF-8'?><Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><Details>No such object: mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/backup/multigres/latest</Details></Error>
+2026-12-04 17:01:23.750 P00   INFO: backup command end: aborted with exception [039]
+
+command terminated with exit code 1
+== full 17:01:23
+                                    <?xml version='1.0' encoding='UTF-8'?><Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><Details>No such object: mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/backup/multigres/latest</Details></Error>
+2026-12-04 17:01:32.779 P00   INFO: backup command end: aborted with exception [039]
+
+command terminated with exit code 1

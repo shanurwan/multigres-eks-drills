@@ -1,0 +1,6 @@
+KIND               NAME                                   PHASE
+MultigresCluster   demo                                   Progressing
+Cell               demo-az1-551ac1e8                      Progressing
+Cell               demo-az2-c7223123                      Progressing
+Cell               demo-az3-a11fb6ba                      Progressing
+Shard              demo-postgres-default-0-inf-bedd096a   Progressing

@@ -1,0 +1,9 @@
+ImageRolloutPending=False UpToDate: Operator-managed components use default image set da576050201d
+TopologyReady=True TopoConnected: Topology server reachable
+Available=False AggregatedStatus: Aggregation of cell availability
+PVCTerminating=False NoMountedPVCBeingDeleted: No shard pod mounts a PVC that is being deleted
+Available=False NotAllPodsReady: 0/3 pods ready
+StorageSpecIgnored=False NoStorageChangeIgnored: No PVC is keeping a value that differs from the spec
+StorageClassValid=True StorageClassFound: All explicitly configured StorageClasses are present
+PostureConsistent=Unknown AwaitingPoolerRegistration: Waiting for multipoolers to register in topology
+RollingUpdate=False PodsUpToDate: All pods up to date in pool default

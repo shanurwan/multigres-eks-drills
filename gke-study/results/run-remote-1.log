@@ -1,0 +1,16 @@
+=== start 19:11:35 on runner
+=== node-reset 1 19:11:35
+moving the writer to asia-southeast1-a (primary in asia-southeast1-c)
+pod/ackcheck created
+pod/ackcheck condition met
+writer ready in asia-southeast1-a on gke-multigres-lab-z-a-ecbfbce6-tct4
+primary=asia-southeast1-c writer=asia-southeast1-a
+2026-12-04T19:12:28.693Z writer start (6m)
+2026-12-04T19:13:30.893Z fault: hard reset VM gke-multigres-lab-z-c-423d8835-xws1 (asia-southeast1-c), no shutdown
+2026-12-04T19:13:33.749Z VM gke-multigres-lab-z-c-423d8835-xws1 reset
+2026-12-04T19:14:02.643Z node gke-multigres-lab-z-c-423d8835-xws1 back with boot ID 9984e23c
+2026-12-04T19:14:02.647Z waiting for the writer to finish
+error: Internal error occurred: error sending request: Post "https://10.20.0.7:10250/exec/multigres-demo/ackcheck/ackcheck?command=sh&command=-c&command=pgrep+-f+%27ackcheck+run+-run+node-reset-1+%27+%3E%2Fdev%2Fnull&error=1&output=1": dial timeout, backstop
+2026-12-04T19:14:33.408Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T19:15:53.323Z shard Healthy
+2026-12-04T19:15:54.180Z verify failed (see verify.err)

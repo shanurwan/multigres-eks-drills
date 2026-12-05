@@ -1,0 +1,2 @@
+pool=z-c machine=e2-standard-2->n2d-standard-2
+operation-1796416327255-a171c737-4f7b-435a-aba0-6f4998a22ce9

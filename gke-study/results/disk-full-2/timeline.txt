@@ -1,0 +1,9 @@
+2026-12-05T06:51:34.083Z writer start (6m)
+2026-12-05T06:52:35.687Z fault: fill demo-postgres-default-0-inf-pool-default-az1-4b646709-0's data volume with 13003 MiB, leaving 64 MiB
+2026-12-05T06:55:52.193Z fix: grow the pool volumes to 15Gi through the MultigresCluster
+2026-12-05T06:55:53.821Z pvc data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 capacity: 15Gi
+2026-12-05T06:57:40.661Z waiting for the writer to finish
+2026-12-05T06:57:41.316Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-05T06:57:41.975Z shard Healthy
+2026-12-05T06:57:45.461Z fill file removed
+2026-12-05T06:58:18.393Z done: results/disk-full-2

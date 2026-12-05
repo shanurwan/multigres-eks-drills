@@ -1,0 +1,65 @@
+=== start 06:22:02 on runner
+=== leftover writers finished 06:22:03
+=== az-outage 3 06:22:03
+primary=asia-southeast1-b writer=asia-southeast1-a
+2026-12-05T06:22:17.516Z writer start (6m)
+2026-12-05T06:23:18.824Z fault: instance group gke-multigres-lab-z-b-ddce6052-grp (asia-southeast1-b) to 0, nothing drained
+2026-12-05T06:25:07.745Z instances in asia-southeast1-b deleted
+2026-12-05T06:29:08.171Z restore: instance group gke-multigres-lab-z-b-ddce6052-grp back to 1
+2026-12-05T06:29:47.991Z zone asia-southeast1-b has a Ready node again
+2026-12-05T06:29:47.994Z waiting for the writer to finish
+2026-12-05T06:29:48.822Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-05T06:33:45.799Z shard Healthy
+2026-12-05T06:34:22.322Z done: results/az-outage-3
+  "acked": 134910,
+  "failed": 19,
+  "ambiguous": 1,
+  "lost_acked": 0,
+=== az-partition 3 06:34:23
+moving the writer to asia-southeast1-b (primary in asia-southeast1-a)
+pod/ackcheck created
+pod/ackcheck condition met
+writer ready in asia-southeast1-b on gke-multigres-lab-z-b-ddce6052-ht5c
+primary=asia-southeast1-a writer=asia-southeast1-b
+2026-12-05T06:35:25.565Z writer start (6m)
+2026-12-05T06:35:26.354Z isolated-zone writer start (6m, through demo-az1-multigateway-8d59bb63)
+2026-12-05T06:36:27.434Z fault: partition asia-southeast1-a (tag mg-asia-southeast1-a cut off from 10.20.0.0/20,10.24.0.0/14,10.28.0.0/20) for 240s
+2026-12-05T06:40:48.839Z heal: delete the deny rules
+2026-12-05T06:40:54.427Z waiting for the writer to finish
+2026-12-05T06:41:28.636Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-05T06:42:14.201Z shard Healthy
+2026-12-05T06:42:51.866Z done: results/az-partition-3
+  "acked": 140812,
+  "failed": 0,
+  "ambiguous": 0,
+  "lost_acked": 0,
+=== az-partition 4 06:42:52
+primary=asia-southeast1-a writer=asia-southeast1-b
+2026-12-05T06:43:48.751Z writer start (6m)
+2026-12-05T06:43:49.503Z isolated-zone writer start (6m, through demo-az1-multigateway-8d59bb63)
+2026-12-05T06:44:51.012Z fault: partition asia-southeast1-a (tag mg-asia-southeast1-a cut off from 10.20.0.0/20,10.24.0.0/14,10.28.0.0/20) for 240s
+2026-12-05T06:49:20.204Z heal: delete the deny rules
+2026-12-05T06:49:26.928Z waiting for the writer to finish
+2026-12-05T06:49:49.922Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-05T06:50:32.872Z shard Healthy
+2026-12-05T06:51:15.608Z done: results/az-partition-4
+  "acked": 142024,
+  "failed": 0,
+  "ambiguous": 0,
+  "lost_acked": 0,
+=== disk-full 2 06:51:16
+primary=asia-southeast1-a writer=asia-southeast1-b
+2026-12-05T06:51:34.083Z writer start (6m)
+2026-12-05T06:52:35.687Z fault: fill demo-postgres-default-0-inf-pool-default-az1-4b646709-0's data volume with 13003 MiB, leaving 64 MiB
+2026-12-05T06:55:52.193Z fix: grow the pool volumes to 15Gi through the MultigresCluster
+2026-12-05T06:55:53.821Z pvc data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 capacity: 15Gi
+2026-12-05T06:57:40.661Z waiting for the writer to finish
+2026-12-05T06:57:41.316Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-05T06:57:41.975Z shard Healthy
+2026-12-05T06:57:45.461Z fill file removed
+2026-12-05T06:58:18.393Z done: results/disk-full-2
+  "acked": 143107,
+  "failed": 0,
+  "ambiguous": 0,
+  "lost_acked": 0,
+=== done 06:58:19

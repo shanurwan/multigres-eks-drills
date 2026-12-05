@@ -23,7 +23,7 @@
 # az-partition also starts a second writer inside the cut-off zone (pod ackcheck-iso), writing
 # through that zone's own gateway, to see whether the isolated side acknowledges anything.
 # Environment: WRITE_FOR (default 6m), FAULT_AT (default 60 s), AZ_HOLD (default 240 s),
-# AWS_PROFILE / AWS_REGION for the node and zone drills, RESULTS_DIR (default results/;
+# AWS_PROFILE / AWS_REGION for the node and zone drills (CLOUD=gcp: see ../gke-study/scripts/gcp-faults.sh), RESULTS_DIR (default results/;
 # ../production-scenario uses its own).
 set -euo pipefail
 export MSYS_NO_PATHCONV=1   # Git Bash on Windows: do not rewrite /paths passed to kubectl
@@ -58,7 +58,7 @@ if [[ "$drill" == az-* ]] && [ "$target_zone" = "$writer_zone" ]; then
   echo "the writer runs in $writer_zone, the zone this drill breaks; move it first" >&2; exit 1
 fi
 # Only drills that take the primary's node away need the writer elsewhere.
-if [[ "$drill" =~ ^(node-drain|node-terminate|ng-upgrade|node-isolate)$ ]] && [ "${ISOLATE_TARGET:-primary}" != operator ] && [ "$primary_node" = "$(kubectl -n $ns get pod ackcheck -o jsonpath='{.spec.nodeName}')" ]; then
+if [[ "$drill" =~ ^(node-drain|node-terminate|node-reset|ng-upgrade|node-isolate)$ ]] && [ "${ISOLATE_TARGET:-primary}" != operator ] && [ "$primary_node" = "$(kubectl -n $ns get pod ackcheck -o jsonpath='{.spec.nodeName}')" ]; then
   echo "the writer shares the primary's node; move it to another zone first" >&2; exit 1
 fi
 kubectl -n $ns get pods -o wide > "$out/pods-before.txt"
@@ -166,7 +166,16 @@ storage_observe() {
     sleep 10
   done
 }
-case "$drill" in
+# CLOUD=gcp: the five cloud faults come from ../gke-study/scripts/gcp-faults.sh; the rest are the same.
+fault_case="$drill"
+if [ "${CLOUD:-aws}" = gcp ] && [[ " node-terminate node-reset az-down az-outage az-partition ng-upgrade " == *" $drill "* ]]; then
+  # shellcheck source=../../gke-study/scripts/gcp-faults.sh
+  . "$here/../gke-study/scripts/gcp-faults.sh"
+  "gcp_${drill//-/_}"
+  fault_case=gcp-done
+fi
+case "$fault_case" in
+  gcp-done) ;;
   pod-kill)
     uid="$(kubectl -n $ns get pod "$primary_pod" -o jsonpath='{.metadata.uid}')"
     log "fault: force-delete primary pod $primary_pod (uid $uid)"
@@ -406,9 +415,9 @@ YAML
     pexec fallocate -l "${fill_mb}M" /var/lib/pooler/drill-fill
     echo "filled pod=$primary_pod file=/var/lib/pooler/drill-fill mib=$fill_mb left_mib=$leave_mb at $(now)" >> "$out/fault.txt"
     disk_watch() {
-      { echo "== $(now) $1"; pexec df -m /var/lib/pooler 2>&1 | tail -1
-        kubectl -n $ns get pod "$primary_pod" --no-headers 2>&1
-        "$here/scripts/primary.sh" 2>&1; } >> "$out/disk-observe.txt"
+      { echo "== $(now) $1"; { pexec df -m /var/lib/pooler 2>&1 || true; } | tail -1
+        kubectl -n $ns get pod "$primary_pod" --no-headers 2>&1 || true
+        "$here/scripts/primary.sh" 2>&1 || true; } >> "$out/disk-observe.txt"   # observation only: never end the drill
     }
     end=$(( $(date +%s) + hold ))
     while [ "$(date +%s)" -lt "$end" ]; do disk_watch full; sleep 10; done
@@ -682,7 +691,20 @@ esac
 
 # ---- after --------------------------------------------------------------------
 log "waiting for the writer to finish"
-while kubectl -n $ns exec ackcheck -- sh -c "pgrep -f 'ackcheck run -run $run ' >/dev/null"; do sleep 5; done
+# "running"/"done" from inside the pod; an exec error (no output) means unknown, not done:
+# during a node fault the API server can fail to reach even a healthy node for a while.
+# [a]ckcheck keeps pgrep from matching the sh -c that runs it.
+writer_state() { kubectl -n $ns exec "$1" -- sh -c "pgrep -f '[a]ckcheck run -run $2 ' >/dev/null && echo running || echo done" 2>/dev/null; }
+wait_writer() {
+  local deadline=$(( $(date +%s) + 1200 )) st
+  while :; do
+    st="$(writer_state "$1" "$2" || true)"   # set -e: a failed exec must not end the run
+    [ "$st" = done ] && return 0
+    [ "$(date +%s)" -gt "$deadline" ] && { log "writer $1 state unknown after 20 min"; return 1; }
+    sleep 5
+  done
+}
+wait_writer ackcheck "$run"
 log "writer finished; waiting for the shard to be Healthy (up to 15 min)"
 kubectl -n $ns wait shard --all --for=jsonpath='{.status.phase}'=Healthy --timeout=15m >/dev/null 2>&1 \
   && log "shard Healthy" || log "shard NOT Healthy after 15 min"
@@ -690,7 +712,7 @@ kubectl -n $ns exec ackcheck -- /ackcheck verify -run "$run" -out "/tmp/$run" > 
 # Relative path: kubectl cp reads "C:/..." as pod:path on Windows.
 (cd "$results_dir" && kubectl -n $ns cp "ackcheck:/tmp/$run" "$run/ackcheck" >/dev/null)
 if [ "$drill" = az-partition ]; then
-  while kubectl -n $ns exec ackcheck-iso -- sh -c "pgrep -f 'ackcheck run -run $run-iso ' >/dev/null"; do sleep 5; done
+  wait_writer ackcheck-iso "$run-iso"
   kubectl -n $ns exec ackcheck-iso -- /ackcheck verify -run "$run-iso" -out "/tmp/$run-iso" > "$out/verify-iso.json" 2> "$out/verify-iso.err" || log "isolated writer verify failed (see verify-iso.err)"
   (cd "$results_dir" && kubectl -n $ns cp "ackcheck-iso:/tmp/$run-iso" "$run/ackcheck-iso" >/dev/null)
 fi

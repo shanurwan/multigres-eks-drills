@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    multigres.com/default-backup-key-prefix: clusters/200cb690-3b0d-4f16-aa8e-b6d42387efc1
+    pv.kubernetes.io/bind-completed: "yes"
+    pv.kubernetes.io/bound-by-controller: "yes"
+    volume.beta.kubernetes.io/storage-provisioner: pd.csi.storage.gke.io
+    volume.kubernetes.io/selected-node: gke-multigres-lab-z-a-ecbfbce6-sm2n
+    volume.kubernetes.io/storage-provisioner: pd.csi.storage.gke.io
+  creationTimestamp: "2026-12-04T20:50:14Z"
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app.kubernetes.io/component: shard-pool
+    app.kubernetes.io/instance: demo
+    app.kubernetes.io/managed-by: multigres-operator
+    app.kubernetes.io/name: multigres
+    app.kubernetes.io/part-of: multigres
+    multigres.com/cell: az1
+    multigres.com/cluster: demo
+    multigres.com/database: postgres
+    multigres.com/pool: default
+    multigres.com/shard: 0-inf
+    multigres.com/tablegroup: default
+  name: data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0
+  namespace: multigres-demo
+  ownerReferences:
+  - apiVersion: multigres.com/v1alpha1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Shard
+    name: demo-postgres-default-0-inf-bedd096a
+    uid: 69f1aca0-1a37-4f2e-b088-b4e8cbb521b6
+  resourceVersion: "1796417415643583016"
+  uid: 4ba1b297-9a8d-4615-93d4-fd9783b01843
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 15Gi
+  storageClassName: multigres-pd
+  volumeMode: Filesystem
+  volumeName: pvc-4ba1b297-9a8d-4615-93d4-fd9783b01843
+status:
+  accessModes:
+  - ReadWriteOnce
+  capacity:
+    storage: 15Gi
+  phase: Bound

@@ -1,0 +1,34 @@
+{
+  "run": "pod-kill-2",
+  "attempts": 140486,
+  "acked": 140478,
+  "failed": 0,
+  "ambiguous": 8,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 7,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "17:15:41.709",
+  "last_event": "17:21:41.675",
+  "outages": [
+    {
+      "from": "17:16:50.899",
+      "to": "17:16:53.597",
+      "seconds": 2.697977,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "timeout: context deadline exceeded": 8
+  },
+  "ok_latency_ms": {
+    "p100": 1099,
+    "p50": 8,
+    "p95": 13,
+    "p99": 31
+  }
+}

@@ -1,0 +1,4 @@
+NAME                                  STATUS   ROLES    AGE     VERSION               ZONE-ID
+gke-multigres-lab-z-a-ecbfbce6-tct4   Ready    <none>   6m45s   v1.35.8-gke.1796000   asia-southeast1-a
+gke-multigres-lab-z-b-ddce6052-k2p1   Ready    <none>   6m54s   v1.35.8-gke.1796000   asia-southeast1-b
+gke-multigres-lab-z-c-423d8835-xws1   Ready    <none>   6m54s   v1.35.8-gke.1796000   asia-southeast1-c

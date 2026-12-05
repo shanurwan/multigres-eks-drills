@@ -1,0 +1,16 @@
+NAME                                                              READY   STATUS    RESTARTS   AGE     IP           NODE                                  NOMINATED NODE   READINESS GATES
+ackcheck                                                          1/1     Running   0          31m     10.24.0.13   gke-multigres-lab-z-c-423d8835-xws1   <none>           <none>
+demo-az1-multigateway-8d59bb63-67f56645b8-46w9k                   1/1     Running   0          52m     10.24.1.8    gke-multigres-lab-z-a-ecbfbce6-tct4   <none>           <none>
+demo-az2-multigateway-225ffbee-6c67447bdd-sqfxp                   1/1     Running   0          52m     10.24.2.10   gke-multigres-lab-z-b-ddce6052-k2p1   <none>           <none>
+demo-az3-multigateway-9d51cd81-75f985b5cb-n2nth                   1/1     Running   0          52m     10.24.0.10   gke-multigres-lab-z-c-423d8835-xws1   <none>           <none>
+demo-global-topo-0                                                1/1     Running   0          52m     10.24.1.6    gke-multigres-lab-z-a-ecbfbce6-tct4   <none>           <none>
+demo-global-topo-1                                                1/1     Running   0          52m     10.24.2.9    gke-multigres-lab-z-b-ddce6052-k2p1   <none>           <none>
+demo-global-topo-2                                                1/1     Running   0          52m     10.24.0.9    gke-multigres-lab-z-c-423d8835-xws1   <none>           <none>
+demo-multiadmin-6d8599cd84-vlr2w                                  1/1     Running   0          52m     10.24.1.5    gke-multigres-lab-z-a-ecbfbce6-tct4   <none>           <none>
+demo-multiadmin-web-545f684bf7-9pwnh                              1/1     Running   0          52m     10.24.1.4    gke-multigres-lab-z-a-ecbfbce6-tct4   <none>           <none>
+demo-postgres-default-0-inf-multiorch-az1-5175f405-69fbc46v5zsj   1/1     Running   0          51m     10.24.1.7    gke-multigres-lab-z-a-ecbfbce6-tct4   <none>           <none>
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-5d9cb895r87v   1/1     Running   0          51m     10.24.2.11   gke-multigres-lab-z-b-ddce6052-k2p1   <none>           <none>
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-69c4479kftbl   1/1     Running   0          51m     10.24.0.11   gke-multigres-lab-z-c-423d8835-xws1   <none>           <none>
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0           3/3     Running   0          29m     10.24.1.10   gke-multigres-lab-z-a-ecbfbce6-tct4   <none>           1/1
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0           3/3     Running   0          17m     10.24.2.13   gke-multigres-lab-z-b-ddce6052-k2p1   <none>           1/1
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           3/3     Running   0          5m56s   10.24.0.14   gke-multigres-lab-z-c-423d8835-xws1   <none>           1/1

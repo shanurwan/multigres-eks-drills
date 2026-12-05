@@ -1,0 +1,128 @@
+Updated [https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/zones/asia-southeast1-a/instanceGroupManagers/gke-multigres-lab-z-a-ecbfbce6-grp].
+---
+baseInstanceName: gke-multigres-lab-z-a-ecbfbce6
+creationTimestamp: '2026-12-04T08:38:11.167-08:00'
+currentActions:
+  abandoning: 0
+  creating: 0
+  creatingWithoutRetries: 0
+  deleting: 1
+  none: 0
+  recreating: 0
+  refreshing: 0
+  restarting: 0
+  resuming: 0
+  starting: 0
+  stopping: 0
+  suspending: 0
+  verifying: 0
+fingerprint: wwDxoQB4kjo=
+id: '9141575796500943516'
+instanceGroup: https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/zones/asia-southeast1-a/instanceGroups/gke-multigres-lab-z-a-ecbfbce6-grp
+instanceLifecyclePolicy:
+  defaultActionOnFailure: REPAIR
+  forceUpdateOnRepair: YES
+  onFailedHealthCheck: DEFAULT_ACTION
+instanceTemplate: https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/regions/asia-southeast1/instanceTemplates/gke-multigres-lab-z-a-0c0cd27e
+kind: compute#instanceGroupManager
+listManagedInstancesResults: PAGINATED
+name: gke-multigres-lab-z-a-ecbfbce6-grp
+satisfiesPzi: true
+satisfiesPzs: true
+selfLink: https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/zones/asia-southeast1-a/instanceGroupManagers/gke-multigres-lab-z-a-ecbfbce6-grp
+standbyPolicy:
+  mode: MANUAL
+status:
+  allInstancesConfig:
+    effective: true
+  isStable: false
+  stateful:
+    hasStatefulConfig: false
+    perInstanceConfigs:
+      allEffective: true
+  versionTarget:
+    isReached: false
+targetSize: 0
+targetSizePolicy:
+  mode: INDIVIDUAL
+targetStoppedSize: 0
+targetSuspendedSize: 0
+updatePolicy:
+  maxSurge:
+    calculated: 1
+    fixed: 1
+  maxUnavailable:
+    calculated: 1
+    fixed: 1
+  minimalAction: REPLACE
+  replacementMethod: SUBSTITUTE
+  type: OPPORTUNISTIC
+versions:
+- instanceTemplate: https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/regions/asia-southeast1/instanceTemplates/gke-multigres-lab-z-a-0c0cd27e
+  targetSize:
+    calculated: 0
+zone: https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/zones/asia-southeast1-a
+Updated [https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/zones/asia-southeast1-a/instanceGroupManagers/gke-multigres-lab-z-a-ecbfbce6-grp].
+---
+baseInstanceName: gke-multigres-lab-z-a-ecbfbce6
+creationTimestamp: '2026-12-04T08:38:11.167-08:00'
+currentActions:
+  abandoning: 0
+  creating: 1
+  creatingWithoutRetries: 0
+  deleting: 0
+  none: 0
+  recreating: 0
+  refreshing: 0
+  restarting: 0
+  resuming: 0
+  starting: 0
+  stopping: 0
+  suspending: 0
+  verifying: 0
+fingerprint: wwDxoQB4kjo=
+id: '9141575796500943516'
+instanceGroup: https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/zones/asia-southeast1-a/instanceGroups/gke-multigres-lab-z-a-ecbfbce6-grp
+instanceLifecyclePolicy:
+  defaultActionOnFailure: REPAIR
+  forceUpdateOnRepair: YES
+  onFailedHealthCheck: DEFAULT_ACTION
+instanceTemplate: https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/regions/asia-southeast1/instanceTemplates/gke-multigres-lab-z-a-0c0cd27e
+kind: compute#instanceGroupManager
+listManagedInstancesResults: PAGINATED
+name: gke-multigres-lab-z-a-ecbfbce6-grp
+satisfiesPzi: true
+satisfiesPzs: true
+selfLink: https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/zones/asia-southeast1-a/instanceGroupManagers/gke-multigres-lab-z-a-ecbfbce6-grp
+standbyPolicy:
+  mode: MANUAL
+status:
+  allInstancesConfig:
+    effective: true
+  isStable: false
+  stateful:
+    hasStatefulConfig: false
+    perInstanceConfigs:
+      allEffective: true
+  versionTarget:
+    isReached: true
+targetSize: 1
+targetSizePolicy:
+  mode: INDIVIDUAL
+targetStoppedSize: 0
+targetSuspendedSize: 0
+updatePolicy:
+  maxSurge:
+    calculated: 1
+    fixed: 1
+  maxUnavailable:
+    calculated: 1
+    fixed: 1
+  minimalAction: REPLACE
+  replacementMethod: SUBSTITUTE
+  type: OPPORTUNISTIC
+versions:
+- instanceTemplate: https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/regions/asia-southeast1/instanceTemplates/gke-multigres-lab-z-a-0c0cd27e
+  targetSize:
+    calculated: 1
+zone: https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/zones/asia-southeast1-a

@@ -20,6 +20,7 @@ This is an independent test lab, not an official Multigres or Supabase project, 
 - **A disabled KMS key, or an exhausted EBS resize budget, changes nothing in the cluster's status.** Running volumes kept working with the key off, but a replaced standby could not get a volume until it was back; the fifth resize in 24 hours was refused by AWS with the shard `Healthy` ([storage](storage/README.md#ebs-modification-budget)).
 - **One small database is 10 pods, 7 volumes and 1,200m CPU requested, half of it its own control plane.** A 2-vCPU node held one idle tenant; the second ran out of CPU requests, also with one etcd shared by all tenants. The operator's minimal one-zone sample does not start at all as shipped ([fleet](fleet/README.md), [multigres-operator#684](https://github.com/multigres/multigres-operator/issues/684)).
 - **Backups restore completely** (3,033,361 of 3,033,361 acknowledged writes, one restore), but on a quiet database the newest restorable write can be hours old, because `archive_timeout` is 0 ([restore check](restore-check/README.md)).
+- **On GKE it needs two workarounds before it starts, and a crash can stall failover for 2 minutes.** Cells placed by zone select an AWS-only node label, and backups to Google Cloud Storage through its S3 API fail, so the cluster never bootstraps. Once running, 19 verified runs lost no acknowledged write; in one of three hard VM resets two multiorchs split the first election and writes stopped for 120 s ([GKE study](gke-study/REPORT.md)).
 
 Each claim links to the write-up, and each write-up links to the raw run folders: every write's record, the verification, the logs.
 
@@ -54,6 +55,7 @@ Each claim links to the write-up, and each write-up links to the raw run folders
 | [Durability](durability/README.md), [alerts](alerts/README.md), [EBS budget and KMS](storage/README.md#ebs-modification-budget) | `8913fb8a` | `b73d9f40` | 1 Dec 2026 |
 | [Fleet](fleet/README.md) | `8913fb8a` | `b73d9f40` | 2 Dec 2026 |
 | [Live migration](production-scenario/migration/README.md) | `468d5f0` ([install manifest](production-scenario/migration/results/_versions/operator-install.yaml)), off from run b1 on | `95b4e62` (`sha256:d680b23c…`), `pgctld` `sha256:2740834e…` | 2 Dec 2026 |
+| [GKE study](gke-study/REPORT.md) (GKE 1.35, `asia-southeast1`) | `f61f1370` (`sha256:2455a22b…`) | `d272fa9` | 4–5 Dec 2026 |
 
 EKS with Kubernetes 1.35, three `m7i-flex.large` nodes, one per zone, in `ap-southeast-2`. Multigres is alpha; the results hold for these builds.
 

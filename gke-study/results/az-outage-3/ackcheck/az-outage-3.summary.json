@@ -1,0 +1,41 @@
+{
+  "run": "az-outage-3",
+  "attempts": 134930,
+  "acked": 134910,
+  "failed": 19,
+  "ambiguous": 1,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {
+    "canceling the wait for synchronous replication and terminating connection due to administrator command": 2
+  },
+  "ambiguous_present": 1,
+  "failed_present": 2,
+  "unexpected_rows": 0,
+  "first_event": "06:22:18.186",
+  "last_event": "06:28:18.127",
+  "outages": [
+    {
+      "from": "06:23:21.533",
+      "to": "06:23:23.484",
+      "seconds": 1.950944,
+      "errors_in_window": 13,
+      "first_error": "57P01 terminating connection due to administrator command"
+    }
+  ],
+  "error_kinds": {
+    "08006 connection to server lost": 3,
+    "57P01 terminating connection due to administrator command": 2,
+    "57P03 the database system is shutting down": 3,
+    "connection refused": 5,
+    "context deadline exceeded": 6,
+    "timeout: read tcp 10.24.1.12:45762-\u003e10.28.3.80:5432: i/o timeout": 1
+  },
+  "ok_latency_ms": {
+    "p100": 1842,
+    "p50": 8,
+    "p95": 26,
+    "p99": 52
+  }
+}

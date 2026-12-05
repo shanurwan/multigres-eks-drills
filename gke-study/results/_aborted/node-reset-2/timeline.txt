@@ -1,0 +1,5 @@
+2026-12-04T19:21:13.280Z writer start (6m)
+2026-12-04T19:22:20.699Z fault: hard reset VM gke-multigres-lab-z-b-ddce6052-k2p1 (asia-southeast1-b), no shutdown
+2026-12-04T19:22:25.949Z VM gke-multigres-lab-z-b-ddce6052-k2p1 reset
+2026-12-04T19:22:53.038Z node gke-multigres-lab-z-b-ddce6052-k2p1 back with boot ID 5f774ab9
+2026-12-04T19:22:53.048Z waiting for the writer to finish

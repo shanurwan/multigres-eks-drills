@@ -1,0 +1,2 @@
+filled pod=demo-postgres-default-0-inf-pool-default-az1-4b646709-0 file=/var/lib/pooler/drill-fill mib=8418 left_mib=64 at 2026-12-04T20:46:57.275Z
+multigrescluster.multigres.com/demo patched

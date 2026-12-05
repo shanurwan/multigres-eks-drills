@@ -1,0 +1,24 @@
+{
+  "run": "az-partition-3",
+  "attempts": 140812,
+  "acked": 140812,
+  "failed": 0,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "06:35:26.417",
+  "last_event": "06:41:26.385",
+  "outages": null,
+  "error_kinds": {},
+  "ok_latency_ms": {
+    "p100": 282,
+    "p50": 9,
+    "p95": 23,
+    "p99": 36
+  }
+}

@@ -1,0 +1,248 @@
+=== start 19:57:46 on runner
+=== leftover writers finished 20:02:15
+=== az-outage 2 20:02:15
+primary=asia-southeast1-a writer=asia-southeast1-b
+2026-12-04T20:02:31.372Z writer start (6m)
+2026-12-04T20:03:35.875Z fault: instance group gke-multigres-lab-z-a-ecbfbce6-grp (asia-southeast1-a) to 0, nothing drained
+2026-12-04T20:05:29.848Z instances in asia-southeast1-a deleted
+2026-12-04T20:09:30.928Z restore: instance group gke-multigres-lab-z-a-ecbfbce6-grp back to 1
+2026-12-04T20:10:33.351Z zone asia-southeast1-a has a Ready node again
+2026-12-04T20:10:33.355Z waiting for the writer to finish
+2026-12-04T20:10:34.411Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T20:14:06.477Z shard Healthy
+2026-12-04T20:14:10.347Z verify failed (see verify.err)
+2026-12-04T20:15:20.266Z done: results/az-outage-2
+  "acked": 0,
+  "failed": 73940,
+  "ambiguous": 0,
+  "lost_acked": 0,
+=== az-partition 1 20:15:21
+primary=asia-southeast1-c writer=asia-southeast1-b
+2026-12-04T20:15:45.071Z writer start (6m)
+2026-12-04T20:15:45.803Z isolated-zone writer start (6m, through demo-az3-multigateway-9d51cd81)
+2026-12-04T20:16:47.379Z fault: partition asia-southeast1-c (tag mg-asia-southeast1-c cut off from 10.20.0.0/20,10.24.0.0/14,10.28.0.0/20) for 240s
+2026-12-04T20:21:06.013Z heal: delete the deny rules
+2026-12-04T20:21:12.343Z waiting for the writer to finish
+2026-12-04T20:21:47.161Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T20:22:30.902Z shard Healthy
+2026-12-04T20:22:37.218Z verify failed (see verify.err)
+2026-12-04T20:23:13.795Z done: results/az-partition-1
+  "acked": 0,
+  "failed": 26721,
+  "ambiguous": 4,
+  "lost_acked": 0,
+=== az-partition 2 20:23:15
+primary=asia-southeast1-c writer=asia-southeast1-b
+2026-12-04T20:24:09.039Z writer start (6m)
+2026-12-04T20:24:09.570Z isolated-zone writer start (6m, through demo-az3-multigateway-9d51cd81)
+2026-12-04T20:25:10.587Z fault: partition asia-southeast1-c (tag mg-asia-southeast1-c cut off from 10.20.0.0/20,10.24.0.0/14,10.28.0.0/20) for 240s
+2026-12-04T20:29:40.055Z heal: delete the deny rules
+2026-12-04T20:29:45.851Z waiting for the writer to finish
+2026-12-04T20:30:14.629Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T20:30:15.118Z shard Healthy
+2026-12-04T20:30:16.233Z verify failed (see verify.err)
+2026-12-04T20:30:18.080Z isolated writer verify failed (see verify-iso.err)
+2026-12-04T20:30:46.568Z done: results/az-partition-2
+  "acked": 0,
+  "failed": 23997,
+  "ambiguous": 0,
+  "lost_acked": 0,
+=== ng-upgrade 1 20:30:48
+primary=asia-southeast1-c writer=asia-southeast1-b
+2026-12-04T20:31:05.415Z writer start (6m)
+2026-12-04T20:32:06.605Z fault: node pool z-c (asia-southeast1-c) surge replacement, machine type e2-standard-2 -> n2d-standard-2
+2026-12-04T20:35:47.072Z node pool z-c update finished
+2026-12-04T20:35:47.074Z waiting for the writer to finish
+2026-12-04T20:37:06.664Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T20:37:07.191Z shard Healthy
+2026-12-04T20:37:36.451Z done: results/ng-upgrade-1
+  "acked": 139525,
+  "failed": 6,
+  "ambiguous": 5,
+  "lost_acked": 0,
+=== ng-upgrade 2 20:37:37
+moving the writer to asia-southeast1-a (primary in asia-southeast1-b)
+pod/ackcheck created
+pod/ackcheck condition met
+writer ready in asia-southeast1-a on gke-multigres-lab-z-a-ecbfbce6-sm2n
+primary=asia-southeast1-b writer=asia-southeast1-a
+2026-12-04T20:38:29.590Z writer start (6m)
+2026-12-04T20:39:30.773Z fault: node pool z-b (asia-southeast1-b) surge replacement, machine type e2-standard-2 -> n2d-standard-2
+2026-12-04T20:44:31.200Z node pool z-b update finished
+2026-12-04T20:44:31.202Z waiting for the writer to finish
+2026-12-04T20:44:31.798Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T20:44:32.279Z shard Healthy
+2026-12-04T20:45:01.309Z done: results/ng-upgrade-2
+  "acked": 132697,
+  "failed": 0,
+  "ambiguous": 8,
+  "lost_acked": 0,
+=== disk-full 1 20:45:02
+moving the writer to asia-southeast1-b (primary in asia-southeast1-a)
+pod/ackcheck created
+pod/ackcheck condition met
+writer ready in asia-southeast1-b on gke-multigres-lab-z-b-ddce6052-tw0d
+primary=asia-southeast1-a writer=asia-southeast1-b
+2026-12-04T20:45:55.540Z writer start (6m)
+2026-12-04T20:46:56.685Z fault: fill demo-postgres-default-0-inf-pool-default-az1-4b646709-0's data volume with 8418 MiB, leaving 64 MiB
+2026-12-04T20:50:10.144Z fix: grow the pool volumes to 15Gi through the MultigresCluster
+2026-12-04T20:50:27.916Z pvc data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 capacity: 15Gi
+disk-full 1 exited 1
+=== switchover 1 20:50:29
+moving the writer to asia-southeast1-a (primary in asia-southeast1-b)
+pod/ackcheck created
+pod/ackcheck condition met
+writer ready in asia-southeast1-a on gke-multigres-lab-z-a-ecbfbce6-sm2n
+primary=asia-southeast1-b writer=asia-southeast1-a
+2026-12-04T20:52:44.988Z writer start (6m)
+2026-12-04T20:53:45.596Z fault: multigres cluster switch-primary (graceful)
+2026-12-04T20:53:49.628Z switch-primary returned
+2026-12-04T20:53:49.629Z waiting for the writer to finish
+2026-12-04T20:58:49.934Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T20:58:50.653Z shard Healthy
+2026-12-04T20:59:19.648Z done: results/switchover-1
+  "acked": 136856,
+  "failed": 7,
+  "ambiguous": 8,
+  "lost_acked": 0,
+=== switchover 2 20:59:20
+moving the writer to asia-southeast1-b (primary in asia-southeast1-a)
+pod/ackcheck created
+pod/ackcheck condition met
+writer ready in asia-southeast1-b on gke-multigres-lab-z-b-ddce6052-tw0d
+primary=asia-southeast1-a writer=asia-southeast1-b
+2026-12-04T21:00:12.405Z writer start (6m)
+2026-12-04T21:01:13.015Z fault: multigres cluster switch-primary (graceful)
+2026-12-04T21:01:16.768Z switch-primary returned
+2026-12-04T21:01:16.769Z waiting for the writer to finish
+2026-12-04T21:06:17.260Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T21:06:17.832Z shard Healthy
+2026-12-04T21:06:44.686Z done: results/switchover-2
+  "acked": 141748,
+  "failed": 0,
+  "ambiguous": 8,
+  "lost_acked": 0,
+=== switchover 3 21:06:45
+primary=asia-southeast1-c writer=asia-southeast1-b
+2026-12-04T21:07:00.853Z writer start (6m)
+2026-12-04T21:08:01.542Z fault: multigres cluster switch-primary (graceful)
+2026-12-04T21:08:04.887Z switch-primary returned
+2026-12-04T21:08:04.888Z waiting for the writer to finish
+2026-12-04T21:13:02.272Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T21:13:02.850Z shard Healthy
+2026-12-04T21:13:29.720Z done: results/switchover-3
+  "acked": 140544,
+  "failed": 8,
+  "ambiguous": 8,
+  "lost_acked": 0,
+=== node-terminate 1 21:13:30
+moving the writer to asia-southeast1-a (primary in asia-southeast1-b)
+pod/ackcheck created
+pod/ackcheck condition met
+writer ready in asia-southeast1-a on gke-multigres-lab-z-a-ecbfbce6-sm2n
+primary=asia-southeast1-b writer=asia-southeast1-a
+2026-12-04T21:14:21.931Z writer start (6m)
+2026-12-04T21:15:22.888Z fault: delete VM gke-multigres-lab-z-b-ddce6052-tw0d (asia-southeast1-b)
+2026-12-04T21:17:17.563Z VM gke-multigres-lab-z-b-ddce6052-tw0d deleted
+2026-12-04T21:17:17.566Z waiting for the writer to finish
+2026-12-04T21:20:27.441Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T21:20:28.022Z shard Healthy
+2026-12-04T21:20:58.040Z done: results/node-terminate-1
+  "acked": 134362,
+  "failed": 13,
+  "ambiguous": 0,
+  "lost_acked": 0,
+=== node-reset 4 21:20:59
+primary=asia-southeast1-c writer=asia-southeast1-a
+2026-12-04T21:21:14.242Z writer start (6m)
+2026-12-04T21:22:15.716Z fault: hard reset VM gke-multigres-lab-z-c-423d8835-z8qs (asia-southeast1-c), no shutdown
+2026-12-04T21:22:18.262Z VM gke-multigres-lab-z-c-423d8835-z8qs reset
+2026-12-04T21:22:40.281Z node gke-multigres-lab-z-c-423d8835-z8qs back with boot ID cd28b9d4
+2026-12-04T21:22:40.284Z waiting for the writer to finish
+2026-12-04T21:27:15.694Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T21:27:16.249Z shard Healthy
+2026-12-04T21:27:44.674Z done: results/node-reset-4
+  "acked": 133472,
+  "failed": 75,
+  "ambiguous": 8,
+  "lost_acked": 0,
+=== netpol 21:27:45
+No resources found in multigres-demo namespace.
+== from namespace multigres-demo
+open demo-az1-multigateway-8d59bb63:15100
+open demo-az1-multigateway-8d59bb63:15170
+open demo-az1-multigateway-8d59bb63:5432
+open demo-az2-multigateway-225ffbee:15100
+open demo-az2-multigateway-225ffbee:15170
+open demo-az2-multigateway-225ffbee:5432
+open demo-az3-multigateway-9d51cd81:15100
+open demo-az3-multigateway-9d51cd81:15170
+open demo-az3-multigateway-9d51cd81:5432
+open demo-global-topo:2379
+open demo-global-topo-headless:2379
+open demo-global-topo-headless:2380
+open demo-multiadmin:18000
+open demo-multiadmin:18070
+open demo-multiadmin-web:18100
+open demo-multigateway:5432
+open demo-multigateway-replica:5433
+open demo-postgres-default-0-inf-multiorch-az1-5175f405:15300
+open demo-postgres-default-0-inf-multiorch-az1-5175f405:15370
+open demo-postgres-default-0-inf-multiorch-az2-77786e6e:15300
+open demo-postgres-default-0-inf-multiorch-az2-77786e6e:15370
+open demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7:15300
+open demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7:15370
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:15200
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:15270
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:5432
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:9187
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:15200
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:15270
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:5432
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:9187
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:15200
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:15270
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:5432
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:9187
+pod "probe" deleted from multigres-demo namespace
+== from namespace netpol-probe
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+warning: couldn't attach to pod/probe, falling back to streaming logs: Internal error occurred: unable to upgrade connection: container probe not found in pod probe_netpol-probe
+open demo-az1-multigateway-8d59bb63:15100
+open demo-az1-multigateway-8d59bb63:15170
+open demo-az1-multigateway-8d59bb63:5432
+open demo-az2-multigateway-225ffbee:15100
+open demo-az2-multigateway-225ffbee:15170
+open demo-az2-multigateway-225ffbee:5432
+open demo-az3-multigateway-9d51cd81:15100
+open demo-az3-multigateway-9d51cd81:15170
+open demo-az3-multigateway-9d51cd81:5432
+open demo-global-topo:2379
+open demo-global-topo-headless:2379
+open demo-global-topo-headless:2380
+open demo-multiadmin:18000
+open demo-multiadmin:18070
+open demo-multiadmin-web:18100
+open demo-multigateway:5432
+open demo-multigateway-replica:5433
+open demo-postgres-default-0-inf-multiorch-az1-5175f405:15300
+open demo-postgres-default-0-inf-multiorch-az1-5175f405:15370
+open demo-postgres-default-0-inf-multiorch-az2-77786e6e:15300
+open demo-postgres-default-0-inf-multiorch-az2-77786e6e:15370
+open demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7:15300
+open demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7:15370
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:15200
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:15270
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:5432
+open demo-postgres-default-0-inf-pool-default-az1-headless-4416b9be:9187
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:15200
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:15270
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:5432
+open demo-postgres-default-0-inf-pool-default-az2-headless-d4f1b6bf:9187
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:15200
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:15270
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:5432
+open demo-postgres-default-0-inf-pool-default-az3-headless-4cf5fb4c:9187
+pod "probe" deleted from netpol-probe namespace
+=== done 21:27:57

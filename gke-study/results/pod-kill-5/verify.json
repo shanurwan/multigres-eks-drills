@@ -1,0 +1,36 @@
+{
+  "run": "pod-kill-5",
+  "attempts": 133485,
+  "acked": 133395,
+  "failed": 82,
+  "ambiguous": 8,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "17:50:16.867",
+  "last_event": "17:56:16.829",
+  "outages": [
+    {
+      "from": "17:51:26.161",
+      "to": "17:51:47.365",
+      "seconds": 21.203967,
+      "errors_in_window": 90,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "57P03 no writable primary is currently available": 18,
+    "context deadline exceeded": 64,
+    "timeout: context deadline exceeded": 8
+  },
+  "ok_latency_ms": {
+    "p100": 1092,
+    "p50": 8,
+    "p95": 14,
+    "p99": 28
+  }
+}

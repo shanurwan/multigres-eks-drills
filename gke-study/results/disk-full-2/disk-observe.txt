@@ -1,0 +1,102 @@
+== 2026-12-05T06:52:36.378Z full
+/dev/sdd           15015 14935        65 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:52:54.523Z full
+/dev/sdd           15015 14936        64 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:53:11.422Z full
+/dev/sdd           15015 14936        64 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:53:29.521Z full
+/dev/sdd           15015 14937        63 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:53:46.525Z full
+/dev/sdd           15015 14938        62 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:54:04.853Z full
+/dev/sdd           15015 14939        61 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:54:21.653Z full
+/dev/sdd           15015 14939        61 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:54:38.546Z full
+/dev/sdd           15015 14940        60 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:54:57.325Z full
+/dev/sdd           15015 14940        60 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:55:15.461Z full
+/dev/sdd           15015 14941        59 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:55:33.164Z full
+/dev/sdd           15015 14941        59 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:55:53.822Z grown
+/dev/sdd           15015 14942        58 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:56:11.859Z grown
+/dev/sdd           15015 14942        57 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:56:29.316Z grown
+/dev/sdd           15015 14943        57 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:56:47.212Z grown
+/dev/sdd           15015 14943        56 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:57:03.979Z grown
+/dev/sdd           15015 14944        56 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby
+== 2026-12-05T06:57:22.635Z grown
+/dev/sdd           15015 14944        55 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0   3/3   Running   0     10h
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n primary
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-ht5c standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs standby

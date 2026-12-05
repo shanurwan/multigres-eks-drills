@@ -1,0 +1,6 @@
+storageclass.storage.k8s.io/multigres-pd serverside-applied
+namespace/multigres-demo serverside-applied
+Warning: cell 'az1': no nodes currently match topology.k8s.aws/zone-id=asia-southeast1-a; pods will be Pending until matching nodes are available
+Warning: cell 'az2': no nodes currently match topology.k8s.aws/zone-id=asia-southeast1-b; pods will be Pending until matching nodes are available
+Warning: cell 'az3': no nodes currently match topology.k8s.aws/zone-id=asia-southeast1-c; pods will be Pending until matching nodes are available
+multigrescluster.multigres.com/demo serverside-applied

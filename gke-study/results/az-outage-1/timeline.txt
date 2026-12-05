@@ -1,0 +1,9 @@
+2026-12-04T19:36:00.942Z writer start (6m)
+2026-12-04T19:37:08.434Z fault: instance group gke-multigres-lab-z-c-423d8835-grp (asia-southeast1-c) to 0, nothing drained
+2026-12-04T19:39:03.147Z instances in asia-southeast1-c deleted
+2026-12-04T19:43:04.118Z restore: instance group gke-multigres-lab-z-c-423d8835-grp back to 1
+2026-12-04T19:43:46.938Z zone asia-southeast1-c has a Ready node again
+2026-12-04T19:43:46.964Z waiting for the writer to finish
+2026-12-04T19:43:49.928Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T19:47:25.607Z shard Healthy
+2026-12-04T19:48:56.469Z done: results/az-outage-1

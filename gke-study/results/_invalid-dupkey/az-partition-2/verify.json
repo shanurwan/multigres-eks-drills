@@ -1,0 +1,24 @@
+{
+  "run": "az-partition-2",
+  "attempts": 23997,
+  "acked": 0,
+  "failed": 23997,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 23997,
+  "unexpected_rows": 116622,
+  "first_event": "20:24:09.628",
+  "last_event": "20:30:09.614",
+  "outages": null,
+  "error_kinds": {
+    "23505 duplicate key value violates unique constraint \"ackcheck_pkey\"": 22945,
+    "connection reset by peer": 1,
+    "context deadline exceeded": 909,
+    "i/o timeout": 142
+  },
+  "ok_latency_ms": {}
+}

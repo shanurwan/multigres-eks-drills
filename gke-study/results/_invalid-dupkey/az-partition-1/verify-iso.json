@@ -1,0 +1,28 @@
+{
+  "run": "az-partition-1-iso",
+  "attempts": 25502,
+  "acked": 7526,
+  "failed": 17976,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 17976,
+  "unexpected_rows": 0,
+  "first_event": "20:15:47.023",
+  "last_event": "20:21:46.954",
+  "outages": null,
+  "error_kinds": {
+    "23505 duplicate key value violates unique constraint \"ackcheck_pkey\"": 17770,
+    "context deadline exceeded": 102,
+    "i/o timeout": 104
+  },
+  "ok_latency_ms": {
+    "p100": 105,
+    "p50": 7,
+    "p95": 17,
+    "p99": 32
+  }
+}

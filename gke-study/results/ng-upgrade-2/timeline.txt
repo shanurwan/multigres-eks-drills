@@ -1,0 +1,7 @@
+2026-12-04T20:38:29.590Z writer start (6m)
+2026-12-04T20:39:30.773Z fault: node pool z-b (asia-southeast1-b) surge replacement, machine type e2-standard-2 -> n2d-standard-2
+2026-12-04T20:44:31.200Z node pool z-b update finished
+2026-12-04T20:44:31.202Z waiting for the writer to finish
+2026-12-04T20:44:31.798Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T20:44:32.279Z shard Healthy
+2026-12-04T20:45:01.309Z done: results/ng-upgrade-2

@@ -1,0 +1,4 @@
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/backup/multigres/backup.info
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/backup/multigres/backup.info.copy
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/backup/multigres/20261204-165815F/
+gs://mg-gke-lab-5e91-backups-6fb562/multigres-demo/multigres/backup/multigres/backup.history/

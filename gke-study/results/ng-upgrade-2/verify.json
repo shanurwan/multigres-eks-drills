@@ -1,0 +1,34 @@
+{
+  "run": "ng-upgrade-2",
+  "attempts": 132705,
+  "acked": 132697,
+  "failed": 0,
+  "ambiguous": 8,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 5,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "20:38:30.250",
+  "last_event": "20:44:30.214",
+  "outages": [
+    {
+      "from": "20:40:30.672",
+      "to": "20:40:34.382",
+      "seconds": 3.710296,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "timeout: context deadline exceeded": 8
+  },
+  "ok_latency_ms": {
+    "p100": 2017,
+    "p50": 9,
+    "p95": 28,
+    "p99": 57
+  }
+}

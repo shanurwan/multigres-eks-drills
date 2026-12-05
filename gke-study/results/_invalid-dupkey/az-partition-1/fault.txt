@@ -1,0 +1,14 @@
+Creating firewall...
+..Created [https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/global/firewalls/cut-in-az-partition-1].
+done.
+NAME                   NETWORK  DIRECTION  PRIORITY  ALLOW  DENY  DISABLED
+cut-in-az-partition-1  mg-lab   INGRESS    100              all   False
+Creating firewall...
+..Created [https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/global/firewalls/cut-out-az-partition-1].
+done.
+NAME                    NETWORK  DIRECTION  PRIORITY  ALLOW  DENY  DISABLED
+cut-out-az-partition-1  mg-lab   EGRESS     100              all   False
+partitioned tag=mg-asia-southeast1-c at 2026-12-04T20:17:00.990Z
+Deleted [https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/global/firewalls/cut-in-az-partition-1].
+Deleted [https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/global/firewalls/cut-out-az-partition-1].
+healed at 2026-12-04T20:21:12.341Z

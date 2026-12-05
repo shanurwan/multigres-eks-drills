@@ -1,0 +1,4 @@
+2026-12-04T20:45:55.540Z writer start (6m)
+2026-12-04T20:46:56.685Z fault: fill demo-postgres-default-0-inf-pool-default-az1-4b646709-0's data volume with 8418 MiB, leaving 64 MiB
+2026-12-04T20:50:10.144Z fix: grow the pool volumes to 15Gi through the MultigresCluster
+2026-12-04T20:50:27.916Z pvc data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0 capacity: 15Gi

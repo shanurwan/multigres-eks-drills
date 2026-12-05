@@ -1,0 +1,37 @@
+{
+  "run": "ng-upgrade-1",
+  "attempts": 139536,
+  "acked": 139525,
+  "failed": 6,
+  "ambiguous": 5,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 2,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "20:31:06.082",
+  "last_event": "20:37:06.050",
+  "outages": [
+    {
+      "from": "20:33:08.527",
+      "to": "20:33:11.989",
+      "seconds": 3.462199,
+      "errors_in_window": 9,
+      "first_error": "MTF01 planned failover in progress"
+    }
+  ],
+  "error_kinds": {
+    "57P03 database is temporarily unavailable; please retry": 2,
+    "MTF01 planned failover in progress": 1,
+    "context deadline exceeded": 3,
+    "timeout: context deadline exceeded": 5
+  },
+  "ok_latency_ms": {
+    "p100": 1570,
+    "p50": 8,
+    "p95": 16,
+    "p99": 34
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "run": "switchover-1",
+  "attempts": 136871,
+  "acked": 136856,
+  "failed": 7,
+  "ambiguous": 8,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 5,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "20:52:45.719",
+  "last_event": "20:58:45.668",
+  "outages": [
+    {
+      "from": "20:53:46.941",
+      "to": "20:53:51.507",
+      "seconds": 4.565972,
+      "errors_in_window": 10,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "context deadline exceeded": 7,
+    "timeout: context deadline exceeded": 8
+  },
+  "ok_latency_ms": {
+    "p100": 2551,
+    "p50": 8,
+    "p95": 20,
+    "p99": 42
+  }
+}

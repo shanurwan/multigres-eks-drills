@@ -1,0 +1,8 @@
+2026-12-04T21:21:14.242Z writer start (6m)
+2026-12-04T21:22:15.716Z fault: hard reset VM gke-multigres-lab-z-c-423d8835-z8qs (asia-southeast1-c), no shutdown
+2026-12-04T21:22:18.262Z VM gke-multigres-lab-z-c-423d8835-z8qs reset
+2026-12-04T21:22:40.281Z node gke-multigres-lab-z-c-423d8835-z8qs back with boot ID cd28b9d4
+2026-12-04T21:22:40.284Z waiting for the writer to finish
+2026-12-04T21:27:15.694Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T21:27:16.249Z shard Healthy
+2026-12-04T21:27:44.674Z done: results/node-reset-4

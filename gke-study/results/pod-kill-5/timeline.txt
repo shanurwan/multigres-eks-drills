@@ -1,0 +1,4 @@
+2026-12-04T17:50:11.748Z writer start (6m)
+2026-12-04T17:51:21.035Z fault: force-delete primary pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 (uid accaa9df-cf8e-4460-835e-d7df58aedffc)
+2026-12-04T17:51:25.735Z waiting for the writer to finish
+2026-12-04T18:06:28.697Z writer finished (runner was stopped by the host; post-run steps done by hand)

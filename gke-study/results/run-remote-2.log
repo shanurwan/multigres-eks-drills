@@ -1,0 +1,57 @@
+=== start 19:20:34 on runner
+=== node-reset 2 19:20:34
+primary=asia-southeast1-b writer=asia-southeast1-a
+2026-12-04T19:21:13.280Z writer start (6m)
+2026-12-04T19:22:20.699Z fault: hard reset VM gke-multigres-lab-z-b-ddce6052-k2p1 (asia-southeast1-b), no shutdown
+2026-12-04T19:22:25.949Z VM gke-multigres-lab-z-b-ddce6052-k2p1 reset
+2026-12-04T19:22:53.038Z node gke-multigres-lab-z-b-ddce6052-k2p1 back with boot ID 5f774ab9
+2026-12-04T19:22:53.048Z waiting for the writer to finish
+node-reset 2 exited 1
+=== node-reset 3 19:23:45
+moving the writer to asia-southeast1-b (primary in asia-southeast1-a)
+pod/ackcheck created
+pod/ackcheck condition met
+writer ready in asia-southeast1-b on gke-multigres-lab-z-b-ddce6052-k2p1
+primary=asia-southeast1-a writer=asia-southeast1-b
+2026-12-04T19:26:26.526Z writer start (6m)
+2026-12-04T19:27:28.509Z fault: hard reset VM gke-multigres-lab-z-a-ecbfbce6-tct4 (asia-southeast1-a), no shutdown
+2026-12-04T19:27:31.392Z VM gke-multigres-lab-z-a-ecbfbce6-tct4 reset
+2026-12-04T19:28:10.157Z node gke-multigres-lab-z-a-ecbfbce6-tct4 back with boot ID 6a02618c
+2026-12-04T19:28:10.160Z waiting for the writer to finish
+2026-12-04T19:32:30.643Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T19:32:32.708Z shard Healthy
+2026-12-04T19:35:06.150Z done: results/node-reset-3
+  "acked": 95595,
+  "failed": 4233,
+  "ambiguous": 8,
+  "lost_acked": 0,
+=== az-outage 1 19:35:09
+primary=asia-southeast1-c writer=asia-southeast1-b
+2026-12-04T19:36:00.942Z writer start (6m)
+2026-12-04T19:37:08.434Z fault: instance group gke-multigres-lab-z-c-423d8835-grp (asia-southeast1-c) to 0, nothing drained
+2026-12-04T19:39:03.147Z instances in asia-southeast1-c deleted
+2026-12-04T19:43:04.118Z restore: instance group gke-multigres-lab-z-c-423d8835-grp back to 1
+2026-12-04T19:43:46.938Z zone asia-southeast1-c has a Ready node again
+2026-12-04T19:43:46.964Z waiting for the writer to finish
+2026-12-04T19:43:49.928Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T19:47:25.607Z shard Healthy
+2026-12-04T19:48:56.469Z done: results/az-outage-1
+  "acked": 139734,
+  "failed": 19,
+  "ambiguous": 0,
+  "lost_acked": 0,
+=== az-outage 2 19:48:58
+primary=asia-southeast1-a writer=asia-southeast1-b
+2026-12-04T19:50:24.210Z writer start (6m)
+failure-drill/scripts/drill.sh: line 173: ./failure-drill/../gke-study/scripts/gcp-faults.sh: No such file or directory
+az-outage 2 exited 1
+=== az-partition 1 19:51:31
+primary=asia-southeast1-a writer=asia-southeast1-b
+2026-12-04T19:52:40.442Z writer start (6m)
+2026-12-04T19:52:41.402Z isolated-zone writer start (6m, through demo-az1-multigateway-8d59bb63)
+failure-drill/scripts/drill.sh: line 173: ./failure-drill/../gke-study/scripts/gcp-faults.sh: No such file or directory
+az-partition 1 exited 1
+=== az-partition 2 19:53:47
+primary=asia-southeast1-a writer=asia-southeast1-b
+2026-12-04T19:56:04.381Z writer start (6m)
+2026-12-04T19:56:06.683Z isolated-zone writer start (6m, through demo-az1-multigateway-8d59bb63)

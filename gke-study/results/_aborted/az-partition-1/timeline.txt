@@ -1,0 +1,2 @@
+2026-12-04T19:52:40.442Z writer start (6m)
+2026-12-04T19:52:41.402Z isolated-zone writer start (6m, through demo-az1-multigateway-8d59bb63)

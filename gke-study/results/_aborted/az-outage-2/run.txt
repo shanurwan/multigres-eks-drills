@@ -1,0 +1,8 @@
+drill=az-outage run=2 writer_zone=asia-southeast1-b target_zone=asia-southeast1-a
+primary_before=demo-postgres-default-0-inf-pool-default-az1-4b646709-0 zone=asia-southeast1-a node=gke-multigres-lab-z-a-ecbfbce6-tct4
+operator_image=ghcr.io/multigres/multigres-operator@sha256:2455a22b8ecad65a175e5bce2fb0cc4acef1e3fcbbca7f53f32f74237693a5a7
+multipooler=ghcr.io/multigres/multigres@sha256:4908d50e2872be8a4022de23c1a74d41fdcbdbe3d9c3f293caa31d34ffdabfbd
+postgres-exporter=quay.io/prometheuscommunity/postgres-exporter@sha256:ac5ec343104fae0e2d84a27bb8d69b38430a11910c5382cad85d478d2bab713e
+postgres=ghcr.io/multigres/pgctld@sha256:b8220a966e596c531346a6e676a72852b954f63d5ab8c1168c8eec0a047df0c5
+kubernetes=v1.35.9
+write_for=6m fault_at=60s az_hold=240s

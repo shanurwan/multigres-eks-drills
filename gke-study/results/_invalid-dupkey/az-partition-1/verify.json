@@ -1,0 +1,25 @@
+{
+  "run": "az-partition-1",
+  "attempts": 26725,
+  "acked": 0,
+  "failed": 26721,
+  "ambiguous": 4,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 4,
+  "failed_present": 26721,
+  "unexpected_rows": 112106,
+  "first_event": "20:15:45.869",
+  "last_event": "20:21:45.845",
+  "outages": null,
+  "error_kinds": {
+    "23505 duplicate key value violates unique constraint \"ackcheck_pkey\"": 22176,
+    "57P03 no writable primary is currently available": 3530,
+    "context deadline exceeded": 912,
+    "i/o timeout": 103,
+    "timeout: context deadline exceeded": 4
+  },
+  "ok_latency_ms": {}
+}

@@ -1,0 +1,4 @@
+project_id      = "mg-gke-lab-xxxx"          # printed by ../scripts/bootstrap.sh
+billing_account = "XXXXXX-XXXXXX-XXXXXX"
+admin_cidrs     = ["203.0.113.7/32"]           # your public IP: curl -s https://ifconfig.me
+# aws_zone_label = true                        # REPORT.md F1: set true for the second apply

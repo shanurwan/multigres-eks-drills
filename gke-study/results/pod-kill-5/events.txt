@@ -1,0 +1,71 @@
+LAST SEEN   TYPE      REASON              OBJECT                                                        MESSAGE
+50m         Normal    Killing             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Stopping container postgres-exporter
+50m         Normal    Killing             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Stopping container postgres
+50m         Normal    Killing             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Stopping container multipooler
+50m         Normal    Scheduled           pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az2-7166e172-0 to gke-multigres-lab-z-b-ddce6052-k2p1
+50m         Normal    Started             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container started
+50m         Normal    Created             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container created
+50m         Normal    Pulled              pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container image "ghcr.io/multigres/pgctld@sha256:b8220a966e596c531346a6e676a72852b954f63d5ab8c1168c8eec0a047df0c5" already present on machine and can be accessed by the pod
+50m         Normal    Created             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container created
+50m         Normal    Started             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container started
+50m         Normal    Started             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container started
+50m         Normal    Pulled              pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine and can be accessed by the pod
+50m         Normal    Created             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container created
+50m         Normal    Pulled              pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container image "ghcr.io/multigres/multigres@sha256:4908d50e2872be8a4022de23c1a74d41fdcbdbe3d9c3f293caa31d34ffdabfbd" already present on machine and can be accessed by the pod
+50m         Warning   Unhealthy           pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+39m         Normal    PodCreated          shard/demo-postgres-default-0-inf-bedd096a                    Created pod demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 for pool default
+39m         Normal    Scheduled           pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 to gke-multigres-lab-z-c-423d8835-xws1
+39m         Normal    Killing             pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   Stopping container multipooler
+39m         Normal    Killing             pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   Stopping container postgres-exporter
+39m         Normal    Killing             pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   Stopping container postgres
+39m         Warning   PoolEmpty           shard/demo-postgres-default-0-inf-bedd096a                    Pool default in cell az3 has 0 ready replicas
+39m         Warning   BackupCheckFailed   shard/demo-postgres-default-0-inf-bedd096a                    Failed to check backup health: querying backups from primary multipooler-az3-p-08de2cdd: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 10.24.0.12:15270: connect: connection refused"
+39m         Normal    Created             pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   Container created
+39m         Normal    Pulled              pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   Container image "ghcr.io/multigres/pgctld@sha256:b8220a966e596c531346a6e676a72852b954f63d5ab8c1168c8eec0a047df0c5" already present on machine and can be accessed by the pod
+39m         Normal    Started             pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   Container started
+39m         Normal    Pulled              pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   Container image "ghcr.io/multigres/multigres@sha256:4908d50e2872be8a4022de23c1a74d41fdcbdbe3d9c3f293caa31d34ffdabfbd" already present on machine and can be accessed by the pod
+39m         Normal    Created             pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   Container created
+39m         Normal    Started             pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   Container started
+39m         Normal    Pulled              pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine and can be accessed by the pod
+39m         Normal    Created             pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   Container created
+39m         Normal    Started             pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   Container started
+39m         Warning   Unhealthy           pod/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+27m         Normal    Scheduled           pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az2-7166e172-0 to gke-multigres-lab-z-b-ddce6052-k2p1
+27m         Normal    Killing             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Stopping container multipooler
+27m         Normal    PodCreated          shard/demo-postgres-default-0-inf-bedd096a                    Created pod demo-postgres-default-0-inf-pool-default-az2-7166e172-0 for pool default
+27m         Normal    Killing             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Stopping container postgres
+27m         Normal    Killing             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Stopping container postgres-exporter
+27m         Normal    Pulled              pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container image "ghcr.io/multigres/pgctld@sha256:b8220a966e596c531346a6e676a72852b954f63d5ab8c1168c8eec0a047df0c5" already present on machine and can be accessed by the pod
+27m         Normal    Created             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container created
+27m         Warning   PoolEmpty           shard/demo-postgres-default-0-inf-bedd096a                    Pool default in cell az2 has 0 ready replicas
+27m         Normal    Started             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container started
+27m         Normal    Created             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container created
+27m         Normal    Started             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container started
+27m         Normal    Pulled              pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine and can be accessed by the pod
+27m         Normal    Started             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container started
+27m         Normal    Pulled              pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container image "ghcr.io/multigres/multigres@sha256:4908d50e2872be8a4022de23c1a74d41fdcbdbe3d9c3f293caa31d34ffdabfbd" already present on machine and can be accessed by the pod
+27m         Normal    Created             pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Container created
+27m         Warning   Unhealthy           pod/demo-postgres-default-0-inf-pool-default-az2-7166e172-0   Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+16m         Normal    PhaseChange         shard/demo-postgres-default-0-inf-bedd096a                    Transitioned from 'Healthy' to 'Progressing'
+16m         Normal    Scheduled           pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0   Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az1-4b646709-0 to gke-multigres-lab-z-a-ecbfbce6-tct4
+16m         Normal    PhaseChange         multigrescluster/demo                                         Transitioned from 'Healthy' to 'Progressing'
+16m         Normal    PhaseChange         tablegroup/demo-postgres-default-c91a52d0                     Transitioned from 'Healthy' to 'Progressing'
+16m         Normal    PodCreated          shard/demo-postgres-default-0-inf-bedd096a                    Created pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 for pool default
+16m         Normal    Killing             pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0   Stopping container postgres
+16m         Normal    Killing             pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0   Stopping container multipooler
+16m         Normal    Killing             pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0   Stopping container postgres-exporter
+16m         Normal    Created             pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0   Container created
+16m         Normal    Pulled              pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0   Container image "ghcr.io/multigres/pgctld@sha256:b8220a966e596c531346a6e676a72852b954f63d5ab8c1168c8eec0a047df0c5" already present on machine and can be accessed by the pod
+16m         Normal    Started             pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0   Container started
+16m         Normal    Created             pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0   Container created
+16m         Normal    Pulled              pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0   Container image "ghcr.io/multigres/multigres@sha256:4908d50e2872be8a4022de23c1a74d41fdcbdbe3d9c3f293caa31d34ffdabfbd" already present on machine and can be accessed by the pod
+16m         Normal    Started             pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0   Container started
+16m         Normal    Created             pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0   Container created
+16m         Normal    Pulled              pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0   Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine and can be accessed by the pod
+16m         Normal    Started             pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0   Container started
+16m         Warning   Unhealthy           pod/demo-postgres-default-0-inf-pool-default-az1-4b646709-0   Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+15m         Normal    BackupHealthy       shard/demo-postgres-default-0-inf-bedd096a                    Last full backup completed at 2026-12-04T16:58:16Z
+14m         Warning   PoolEmpty           shard/demo-postgres-default-0-inf-bedd096a                    Pool default in cell az1 has 0 ready replicas
+14m         Normal    PhaseChange         shard/demo-postgres-default-0-inf-bedd096a                    Transitioned from 'Progressing' to 'Healthy'
+14m         Normal    PhaseChange         tablegroup/demo-postgres-default-c91a52d0                     Transitioned from 'Progressing' to 'Healthy'
+14m         Normal    PhaseChange         multigrescluster/demo                                         Transitioned from 'Progressing' to 'Healthy'

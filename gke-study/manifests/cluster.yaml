@@ -1,0 +1,73 @@
+# The same 3-cell cluster as ../../failure-drill/manifests/cluster.yaml, on GKE.
+# Differences from the EKS manifest, each one discussed in ../REPORT.md:
+#   - cells use zoneId = the GCE zone name; the operator turns that into a node
+#     selector on topology.k8s.aws/zone-id, which GKE nodes only carry if
+#     terraform's aws_zone_label is true.
+#   - storage: GKE's own pd-balanced class (standard-rwo) is already the
+#     default; this class only adds the explicit name the drills use.
+#   - backups: GCS through its S3 API with an HMAC key in a Secret, because
+#     the operator's only keyless option is IRSA (AWS). useEnvCredentials is
+#     needed: with a Secret alone pgBackRest's key type is "auto", which only
+#     tries EC2 instance metadata.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: multigres-pd
+provisioner: pd.csi.storage.gke.io
+parameters:
+  type: pd-balanced
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: multigres-demo
+---
+apiVersion: multigres.com/v1alpha1
+kind: MultigresCluster
+metadata:
+  name: demo
+  namespace: multigres-demo
+spec:
+  postgresPasswordSecretRef:
+    name: multigres-admin-password
+    key: password
+  pvcDeletionPolicy:
+    whenDeleted: Delete
+    whenScaled: Delete
+  durabilityPolicy: MULTI_CELL_AT_LEAST_2
+  cells:
+    - name: az1
+      zoneId: ZONE_1
+    - name: az2
+      zoneId: ZONE_2
+    - name: az3
+      zoneId: ZONE_3
+  databases:
+    - name: postgres
+      default: true
+      backup:
+        type: s3
+        s3:
+          bucket: BACKUP_BUCKET
+          region: GCP_REGION
+          endpoint: storage.googleapis.com
+          keyPrefix: multigres-demo
+          credentialsSecret: multigres-backup-hmac
+          useEnvCredentials: true
+      tablegroups:
+        - name: default
+          default: true
+          shards:
+            - name: "0-inf"
+              spec:
+                pools:
+                  default:
+                    type: readWrite
+                    cells: [az1, az2, az3]
+                    replicasPerCell: 1
+                    fsGroup: 999
+                    storage:
+                      size: 10Gi
+                      class: multigres-pd

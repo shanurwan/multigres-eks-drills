@@ -1,0 +1,36 @@
+{
+  "run": "node-terminate-1",
+  "attempts": 134375,
+  "acked": 134362,
+  "failed": 13,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "21:14:22.553",
+  "last_event": "21:20:22.504",
+  "outages": [
+    {
+      "from": "21:15:24.286",
+      "to": "21:15:26.323",
+      "seconds": 2.037858,
+      "errors_in_window": 13,
+      "first_error": "57P01 terminating connection due to administrator command"
+    }
+  ],
+  "error_kinds": {
+    "57P01 terminating connection due to administrator command": 7,
+    "57P03 the database system is shutting down": 1,
+    "connection refused": 5
+  },
+  "ok_latency_ms": {
+    "p100": 1802,
+    "p50": 7,
+    "p95": 17,
+    "p99": 57
+  }
+}

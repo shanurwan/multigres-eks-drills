@@ -1,0 +1,7 @@
+2026-12-04T21:14:21.931Z writer start (6m)
+2026-12-04T21:15:22.888Z fault: delete VM gke-multigres-lab-z-b-ddce6052-tw0d (asia-southeast1-b)
+2026-12-04T21:17:17.563Z VM gke-multigres-lab-z-b-ddce6052-tw0d deleted
+2026-12-04T21:17:17.566Z waiting for the writer to finish
+2026-12-04T21:20:27.441Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T21:20:28.022Z shard Healthy
+2026-12-04T21:20:58.040Z done: results/node-terminate-1

@@ -1,0 +1,8 @@
+2026-12-04T19:26:26.526Z writer start (6m)
+2026-12-04T19:27:28.509Z fault: hard reset VM gke-multigres-lab-z-a-ecbfbce6-tct4 (asia-southeast1-a), no shutdown
+2026-12-04T19:27:31.392Z VM gke-multigres-lab-z-a-ecbfbce6-tct4 reset
+2026-12-04T19:28:10.157Z node gke-multigres-lab-z-a-ecbfbce6-tct4 back with boot ID 6a02618c
+2026-12-04T19:28:10.160Z waiting for the writer to finish
+2026-12-04T19:32:30.643Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-04T19:32:32.708Z shard Healthy
+2026-12-04T19:35:06.150Z done: results/node-reset-3

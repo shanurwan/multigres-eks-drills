@@ -1,0 +1,1 @@
+rules=cut-in-az-partition-3,cut-out-az-partition-3 tag=mg-asia-southeast1-a (undo: gcloud compute firewall-rules delete cut-in-az-partition-3 cut-out-az-partition-3)

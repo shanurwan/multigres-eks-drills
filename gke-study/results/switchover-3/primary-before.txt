@@ -1,0 +1,3 @@
+asia-southeast1-a demo-postgres-default-0-inf-pool-default-az1-4b646709-0 gke-multigres-lab-z-a-ecbfbce6-sm2n standby
+asia-southeast1-b demo-postgres-default-0-inf-pool-default-az2-7166e172-0 gke-multigres-lab-z-b-ddce6052-tw0d standby
+asia-southeast1-c demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 gke-multigres-lab-z-c-423d8835-z8qs primary

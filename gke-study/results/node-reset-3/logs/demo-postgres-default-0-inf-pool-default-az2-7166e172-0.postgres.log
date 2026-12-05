@@ -1,0 +1,2 @@
+{"time":"2026-12-04T19:27:49.437789785Z","level":"INFO","msg":"gRPC StopRestoreCommand request","pidfile":"/var/lib/pooler/restore_command.pid","trace_id":"512bed5d7f0b040a49bc39fe95b60edd","span_id":"eab3b89bf585fe04","task":"PgCtld/StopRestoreCommand","client.address":"127.0.0.1"}
+{"time":"2026-12-04T19:29:28.681698928Z","level":"INFO","msg":"gRPC StopRestoreCommand request","pidfile":"/var/lib/pooler/restore_command.pid","trace_id":"84f685849c7b7a6f7e45eb5b2e787109","span_id":"01b3a3da618d119c","task":"PgCtld/StopRestoreCommand","client.address":"127.0.0.1"}

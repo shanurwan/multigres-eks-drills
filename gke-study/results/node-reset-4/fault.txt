@@ -1,0 +1,3 @@
+boot_id_before=9f8f0c13-cf4c-49e0-8aaa-c81e3bb99187
+Updated [https://www.googleapis.com/compute/v1/projects/mg-gke-lab-5e91/zones/asia-southeast1-c/instances/gke-multigres-lab-z-c-423d8835-z8qs].
+boot_id_after=cd28b9d4-3b28-4367-a90e-a97c35f03959
