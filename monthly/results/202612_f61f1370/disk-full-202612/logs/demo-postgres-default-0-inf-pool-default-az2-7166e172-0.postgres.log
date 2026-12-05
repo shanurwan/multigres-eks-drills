@@ -1,0 +1,5 @@
+{"time":"2026-12-05T14:46:24.358897372Z","level":"INFO","msg":"gRPC ReloadConfig request","trace_id":"324e169bba9db9fc1a96bf96f8351839","span_id":"618c833c88101649","task":"PgCtld/ReloadConfig","client.address":"127.0.0.1"}
+{"time":"2026-12-05T14:46:24.390873489Z","level":"INFO","msg":"reloading Postgres configuration","data_dir":"/var/lib/pooler/pg_data","trace_id":"324e169bba9db9fc1a96bf96f8351839","span_id":"618c833c88101649","task":"PgCtld/ReloadConfig","client.address":"127.0.0.1"}
+server signaled
+{"time":"2026-12-05T14:46:24.392058268Z","level":"INFO","msg":"Postgres configuration reloaded successfully"}
+{"time":"2026-12-05T14:46:28.101285545Z","level":"INFO","msg":"gRPC StopRestoreCommand request","pidfile":"/var/lib/pooler/restore_command.pid","trace_id":"6430b4567c0d16c2eec69697c5d9a127","span_id":"12185c9395ceb4dc","task":"PgCtld/StopRestoreCommand","client.address":"127.0.0.1"}

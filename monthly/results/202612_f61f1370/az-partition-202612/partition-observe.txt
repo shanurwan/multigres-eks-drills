@@ -1,0 +1,36 @@
+== 2026-12-05T14:05:51.675Z node ip-10-42-2-85.ap-southeast-2.compute.internal Ready=True
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal standby
+== 2026-12-05T14:06:19.412Z node ip-10-42-2-85.ap-southeast-2.compute.internal Ready=True
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal standby
+== 2026-12-05T14:06:47.289Z node ip-10-42-2-85.ap-southeast-2.compute.internal Ready=Unknown
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal unknown
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal standby
+== 2026-12-05T14:07:15.146Z node ip-10-42-2-85.ap-southeast-2.compute.internal Ready=Unknown
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal unknown
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal standby
+== 2026-12-05T14:07:42.877Z node ip-10-42-2-85.ap-southeast-2.compute.internal Ready=Unknown
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal standby
+== 2026-12-05T14:08:10.551Z node ip-10-42-2-85.ap-southeast-2.compute.internal Ready=Unknown
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal standby
+== 2026-12-05T14:08:39.422Z node ip-10-42-2-85.ap-southeast-2.compute.internal Ready=Unknown
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal standby
+== 2026-12-05T14:09:08.451Z node ip-10-42-2-85.ap-southeast-2.compute.internal Ready=Unknown
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal standby
+== 2026-12-05T14:09:37.603Z node ip-10-42-2-85.ap-southeast-2.compute.internal Ready=Unknown
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal primary
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal standby

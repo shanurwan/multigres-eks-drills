@@ -9,3 +9,4 @@ kubeconfig*
 .env
 /production-scenario/migration/tools/migcheck/migcheck
 .build/
+.monthly*

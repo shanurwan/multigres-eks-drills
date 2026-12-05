@@ -1,0 +1,28 @@
+{
+  "run": "az-partition-202612-iso",
+  "attempts": 21120,
+  "acked": 7352,
+  "failed": 13576,
+  "ambiguous": 192,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "14:04:38.412",
+  "last_event": "14:10:38.605",
+  "outages": null,
+  "error_kinds": {
+    "57P03 database is temporarily unavailable; please retry": 13467,
+    "context deadline exceeded": 109,
+    "timeout: context deadline exceeded": 192
+  },
+  "ok_latency_ms": {
+    "p100": 31,
+    "p50": 4,
+    "p95": 6,
+    "p99": 11
+  }
+}

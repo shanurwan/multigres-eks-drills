@@ -1,0 +1,40 @@
+{
+  "run": "disk-full-202612",
+  "attempts": 136775,
+  "acked": 58717,
+  "failed": 78058,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "14:41:20.681",
+  "last_event": "14:47:20.656",
+  "outages": [
+    {
+      "from": "14:42:54.783",
+      "to": "14:46:25.398",
+      "seconds": 210.61564,
+      "errors_in_window": 77788,
+      "first_error": "53100 could not extend file \"base/5/24582\": No space left on device"
+    }
+  ],
+  "error_kinds": {
+    "28P01 password authentication failed for user \"postgres\"": 5,
+    "53100 could not access status of transaction 0": 273,
+    "53100 could not extend file \"base/5/24576\": No space left on device": 76178,
+    "53100 could not extend file \"base/5/24582\": No space left on device": 1567,
+    "53100 could not write init file: No space left on device": 2,
+    "57P03 database is temporarily unavailable; please retry": 1,
+    "context deadline exceeded": 32
+  },
+  "ok_latency_ms": {
+    "p100": 1849,
+    "p50": 5,
+    "p95": 7,
+    "p99": 11
+  }
+}

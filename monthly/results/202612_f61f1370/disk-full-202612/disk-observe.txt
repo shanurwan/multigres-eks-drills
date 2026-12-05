@@ -1,0 +1,96 @@
+== 2026-12-05T14:42:23.377Z full
+/dev/nvme2n1        9980  9962         2 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   3/3   Running   0     40m
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal primary
+== 2026-12-05T14:42:47.522Z full
+/dev/nvme2n1        9980  9963         1 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   3/3   Running   0     40m
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal primary
+== 2026-12-05T14:43:11.271Z full
+/dev/nvme2n1        9980  9964         0 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   3/3   Running   0     41m
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal primary
+== 2026-12-05T14:43:35.296Z full
+/dev/nvme2n1        9980  9964         0 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   3/3   Running   0     41m
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal primary
+== 2026-12-05T14:43:59.768Z full
+/dev/nvme2n1        9980  9964         0 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   3/3   Running   0     42m
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal primary
+== 2026-12-05T14:44:23.557Z full
+/dev/nvme2n1        9980  9964         0 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   3/3   Running   0     42m
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal primary
+== 2026-12-05T14:44:47.399Z full
+/dev/nvme2n1        9980  9964         0 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   3/3   Running   0     42m
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal primary
+== 2026-12-05T14:45:11.318Z full
+/dev/nvme2n1        9980  9964         0 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   3/3   Running   0     43m
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal primary
+== 2026-12-05T14:45:38.861Z growing
+/dev/nvme2n1        9980  9964         0 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   3/3   Running   0     43m
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal standby
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal primary
+== 2026-12-05T14:46:03.539Z growing
+/dev/nvme2n1        9980  9964         0 100% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   3/3   Running   0     44m
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal unknown
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal primary
+== 2026-12-05T14:46:29.602Z grown
+/dev/nvme2n1       15015  9980      5020  67% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   3/3   Terminating   0     44m
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal primary
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal unknown
+== 2026-12-05T14:46:53.941Z grown
+/dev/nvme2n1       15015  9980      5020  67% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   2/3   Terminating   0     45m
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal primary
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal unknown
+== 2026-12-05T14:47:17.733Z grown
+/dev/nvme2n1       15015  9980      5020  67% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   3/3   Running   0     21s
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal primary
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal standby
+== 2026-12-05T14:47:41.423Z grown
+/dev/nvme2n1       15015  9999      5001  67% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   3/3   Running   0     45s
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal primary
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal standby
+== 2026-12-05T14:48:05.049Z grown
+/dev/nvme2n1       15015  9999      5001  67% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   3/3   Running   0     69s
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal primary
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal standby
+== 2026-12-05T14:48:30.687Z grown
+/dev/nvme2n1       15015  9999      5001  67% /var/lib/pooler
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0   3/3   Running   0     94s
+apse2-az1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 ip-10-42-2-85.ap-southeast-2.compute.internal primary
+apse2-az2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 ip-10-42-32-69.ap-southeast-2.compute.internal standby
+apse2-az3 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 ip-10-42-31-94.ap-southeast-2.compute.internal standby

@@ -1,0 +1,52 @@
+2026-12-05T13:47:54Z monthly run 202612, operator build f61f1370
+2026-12-05T14:00:35Z EKS ready: 3 nodes
+2026-12-05T14:03:25Z Multigres Healthy, primary: apse2-az1
+14:04:02 === az-partition run 202612  (primary in apse2-az1, writer in apse2-az2)
+2026-12-05T14:04:36.067Z writer start (6m)
+2026-12-05T14:04:37.245Z isolated-zone writer start (6m, through demo-az1-multigateway-8d59bb63)
+2026-12-05T14:05:50.670Z fault: partition apse2-az1 (subnet 10.42.0.0/20 cut off from 10.42.0.0/16) for 240s
+2026-12-05T14:10:06.223Z heal: subnet back on acl-0d587f725f6863b60
+2026-12-05T14:10:09.285Z waiting for the writer to finish
+2026-12-05T14:10:42.943Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-05T14:12:51.877Z shard Healthy
+2026-12-05T14:14:01.964Z done: /home/wan/eks-repo/monthly/results/202612_f61f1370/az-partition-202612
+  "acked": 29880,
+  "failed": 3050,
+  "ambiguous": 8,
+  "lost_acked": 0,
+14:14:15 moving writer from apse2-az2 to apse2-az1
+14:14:57 === node-isolate run 202612  (primary in apse2-az2, writer in apse2-az1)
+2026-12-05T14:15:17.506Z writer start (6m)
+2026-12-05T14:16:21.684Z setup: a second node in apse2-az2 (az3-20261205135744418200000022 to 2)
+2026-12-05T14:17:29.208Z setup: 2 Ready nodes in apse2-az2
+2026-12-05T14:17:47.368Z fault: isolate node ip-10-42-32-69.ap-southeast-2.compute.internal (i-0ff9ab491fec464b2) for 720s
+2026-12-05T14:30:03.635Z hold over; waiting for ip-10-42-32-69.ap-southeast-2.compute.internal to be Ready (up to 5 min)
+2026-12-05T14:30:04.783Z ip-10-42-32-69.ap-southeast-2.compute.internal Ready again
+2026-12-05T14:33:15.324Z waiting for the writer to finish
+2026-12-05T14:33:16.515Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-05T14:39:43.097Z shard Healthy
+2026-12-05T14:40:48.449Z done: /home/wan/eks-repo/monthly/results/202612_f61f1370/node-isolate-202612
+  "acked": 135583,
+  "failed": 76,
+  "ambiguous": 8,
+  "lost_acked": 0,
+14:41:00 === disk-full run 202612  (primary in apse2-az3, writer in apse2-az1)
+2026-12-05T14:41:19.101Z writer start (6m)
+2026-12-05T14:42:22.080Z fault: fill demo-postgres-default-0-inf-pool-default-az3-97695bdb-0's data volume with 9716 MiB, leaving 1 MiB
+2026-12-05T14:45:36.758Z fix: grow the pool volumes to 15Gi through the MultigresCluster
+2026-12-05T14:46:29.601Z pvc data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 capacity: 15Gi
+2026-12-05T14:48:56.232Z waiting for the writer to finish
+2026-12-05T14:48:57.602Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-05T14:48:58.751Z shard Healthy
+2026-12-05T14:49:04.452Z fill file removed
+2026-12-05T14:50:07.046Z done: /home/wan/eks-repo/monthly/results/202612_f61f1370/disk-full-202612
+  "acked": 58717,
+  "failed": 78058,
+  "ambiguous": 0,
+  "lost_acked": 0,
+operator build f61f1370
+az-partition-202612: acked 29880, lost 0, ambiguous 8, longest write gap 0.0 s; isolated side acked 7352, lost 0
+disk-full-202612: acked 58717, lost 0, ambiguous 0, longest write gap 210.6 s
+node-isolate-202612: acked 135583, lost 0, ambiguous 8, longest write gap 20.1 s
+2026-12-05T14:50:07Z teardown
+2026-12-05T15:01:23Z after teardown: eks clusters=0, pvc volumes=2

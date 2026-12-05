@@ -1,0 +1,10 @@
+2026-12-05T14:15:17.506Z writer start (6m)
+2026-12-05T14:16:21.684Z setup: a second node in apse2-az2 (az3-20261205135744418200000022 to 2)
+2026-12-05T14:17:29.208Z setup: 2 Ready nodes in apse2-az2
+2026-12-05T14:17:47.368Z fault: isolate node ip-10-42-32-69.ap-southeast-2.compute.internal (i-0ff9ab491fec464b2) for 720s
+2026-12-05T14:30:03.635Z hold over; waiting for ip-10-42-32-69.ap-southeast-2.compute.internal to be Ready (up to 5 min)
+2026-12-05T14:30:04.783Z ip-10-42-32-69.ap-southeast-2.compute.internal Ready again
+2026-12-05T14:33:15.324Z waiting for the writer to finish
+2026-12-05T14:33:16.515Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-05T14:39:43.097Z shard Healthy
+2026-12-05T14:40:48.449Z done: /home/wan/eks-repo/monthly/results/202612_f61f1370/node-isolate-202612

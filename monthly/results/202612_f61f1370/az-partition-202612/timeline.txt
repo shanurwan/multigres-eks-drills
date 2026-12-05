@@ -1,0 +1,8 @@
+2026-12-05T14:04:36.067Z writer start (6m)
+2026-12-05T14:04:37.245Z isolated-zone writer start (6m, through demo-az1-multigateway-8d59bb63)
+2026-12-05T14:05:50.670Z fault: partition apse2-az1 (subnet 10.42.0.0/20 cut off from 10.42.0.0/16) for 240s
+2026-12-05T14:10:06.223Z heal: subnet back on acl-0d587f725f6863b60
+2026-12-05T14:10:09.285Z waiting for the writer to finish
+2026-12-05T14:10:42.943Z writer finished; waiting for the shard to be Healthy (up to 15 min)
+2026-12-05T14:12:51.877Z shard Healthy
+2026-12-05T14:14:01.964Z done: /home/wan/eks-repo/monthly/results/202612_f61f1370/az-partition-202612
